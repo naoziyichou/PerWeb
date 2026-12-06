@@ -1,36 +1,54 @@
 # 个人网站 · naoziyichou.xin
 
-纯静态站，无构建步骤、无后端。GitHub Pages 托管，自定义域名 `naoziyichou.xin`。
+陈阳 · 探索记录。纯静态单页站点，无构建步骤、无后端、无第三方脚本，托管在 GitHub Pages。
 
 ## 目录
 
 ```
-index.html          入口（页面外壳，内容由 JS 注入）
-site/assets/        样式、脚本、图片
-site/content/       全部文案与页面内容（改这里）
-CNAME               GitHub Pages 自定义域名
-.nojekyll           关闭 Jekyll 处理
-artworks/           自带依赖与模型的互动作品
+index.html                整站内容（中文 / English 双语，手写 HTML）
+site/assets/style.css     纸张质感样式（配色取自《Following the Scent》美术方向）
+site/assets/site.js       语言切换、章节高亮、滚动淡入
+site/assets/*.png         页面用图（手绘概念板、村落地图草图）
+site/assets/img/          项目截图
+artworks/landscape-in-hand/  可在线体验的《掌中山水》作品（自带 p5.js / MediaPipe 依赖）
+CNAME                     自定义域名 naoziyichou.xin
+.nojekyll                 关闭 Jekyll 处理
 ```
 
-## 日常修改
+## 改内容
 
-- 改文案/项目内容：编辑 `site/content/site-pages.js`、`site/content/projects.js`
-- 换图片：放进 `site/assets/img/`，在内容里引用 `site/assets/img/文件名`
-- 《掌中山水》页面：`site/content/living-studio.js`；互动作品：`artworks/landscape-in-hand/`
-- NetArt 02 作品页：`https://naoziyichou.xin/#/work/landscape`。页面内嵌互动作品并允许摄像头；全屏或新窗口也可体验。
-- 提交推送后等 1~2 分钟，`https://naoziyichou.xin` 自动更新
+全部文案都在 `index.html` 里，按章节排列：
+
+| 章节 | 锚点 | 内容 |
+| --- | --- | --- |
+| 首页 | `#home` | 一句话定位、当前状态、概念板配图 |
+| 作品 | `#work` | Following the Scent、掌中山水、Kimodo 管线，以及两件暂未公开的作品 |
+| 方法 | `#method` | 限制 → 工具 → 过程 → 结果 → 反思；AI 与我的分工 |
+| 关于 | `#about` | 个人简介、关键词、事实卡 |
+| 联系 | `#contact` | 邮箱、GitHub、站点 |
+
+**双语怎么改**：每一段都是 `<span class="zh">…</span><span class="en" lang="en">…</span>` 配对，改中文只动 `.zh`，改英文只动 `.en`，两边都要保留。
+
+**临时撤下作品**：把对应的 `<article class="project">` 整块注释掉，再在「另外两件」区域补一张 `.unpub-card`——目前《风轮之旅》《刺桐旧梦》就是这样处理的（课程提交期内不公开）。
 
 ## 本地预览
 
-直接双击 `index.html`，或起一个静态服务：
+直接双击 `index.html` 即可（`file://` 下也能用）；起静态服务也可以：
 
 ```powershell
 npx serve .
 ```
 
-## 部署要点
+`?lang=en` 可以直接打开英文版并分享链接。
+
+## 部署
 
 - GitHub 仓库 Settings → Pages：Source = `Deploy from a branch`，分支 `main`，目录 `/ (root)`
 - Custom domain 填 `naoziyichou.xin`，勾选 `Enforce HTTPS`
-- 阿里云 DNS：`@` 四条 A 记录指向 `185.199.108.153 / .109.153 / .110.153 / .111.153`；`www` CNAME 指向 `naoziyichou.github.io`
+- 提交推送后等 1~2 分钟自动更新
+
+## 口径
+
+- 所有作品都写成「可演示原型」，不写「最终成品」。
+- 概念板、参考截图（如 Kimodo 项目主页）与实机画面分开标注。
+- 没有试玩数据的地方不写结论；课程提交期内两件作品保持未公开。

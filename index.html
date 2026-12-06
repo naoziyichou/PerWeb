@@ -1,72 +1,470 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
 <head>
-<meta charset="UTF-8">
-<script>
-if (location.protocol === 'http:' && /^(www\.)?naoziyichou\.xin$/i.test(location.hostname)) {
-  const secureURL = new URL(location.href);
-  secureURL.protocol = 'https:';
-  location.replace(secureURL.href);
-}
-</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>陈阳 · 探索记录</title>
-<meta name="description" content="陈阳的互动项目与设计记录：Following the Scent 狗狗捉迷藏，以及可以在线用手势塑形的掌中山水 Living Studio 作品。">
-<link rel="stylesheet" href="site/assets/style.css?v=20261108-netart02">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#faf4db" />
+<title>陈阳 · 探索记录 / Chen Yang — a working notebook</title>
+<meta name="description" content="陈阳的个人网站：动画与互动媒体背景，AI 工具链探索者。《Following the Scent》《掌中山水》与本地动作生成管线的过程记录。" />
+<link rel="stylesheet" href="site/assets/style.css" />
 </head>
 <body>
+<a class="skip-link" href="#main"><span class="zh">跳到正文</span><span class="en" lang="en">Skip to content</span></a>
 
-<div class="layout">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#home" aria-label="陈阳 · 回到顶部">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>
+        <span class="brand-name">陈阳 <span class="brand-sub">Chen Yang</span></span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="主要章节">
+      <a href="#home"><span class="zh">首页</span><span class="en" lang="en">Home</span></a>
+      <a href="#work"><span class="zh">作品</span><span class="en" lang="en">Work</span></a>
+      <a href="#method"><span class="zh">方法</span><span class="en" lang="en">Method</span></a>
+      <a href="#about"><span class="zh">关于</span><span class="en" lang="en">About</span></a>
+      <a href="#contact"><span class="zh">联系</span><span class="en" lang="en">Contact</span></a>
+    </nav>
+    <button class="lang-switch" id="langBtn" type="button" aria-label="切换中英文 / switch language">EN</button>
+  </div>
+</header>
 
-  <!-- ============================ 左侧：结构总览（目录） ============================ -->
-  <aside class="sidebar" id="sidebar">
-    <div class="side-head">
-      <a class="brand" href="#/home">
-        <span class="brand-mark" id="brandMark">阳</span>
-        <span id="brandName">陈阳</span>
-      </a>
-      <div class="brand-sub" id="brandSub">动画与互动媒体 · AI 工具链探索者</div>
+<main id="main">
+
+  <!-- 01 首页 ------------------------------------------------------------- -->
+  <section id="home" class="section hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="zh">探索记录 · 2026 年 12 月</span>
+          <span class="en" lang="en">A working notebook · December 2026</span>
+        </p>
+        <h1>
+          <span class="zh">陈阳<span class="dot">.</span></span>
+          <span class="en" lang="en">Chen Yang<span class="dot">.</span></span>
+        </h1>
+        <p class="lede">
+          <span class="zh">动画与互动媒体背景，AI 工具链探索者。</span>
+          <span class="en" lang="en">Animation and interactive media; an explorer of AI toolchains.</span>
+        </p>
+        <p class="intro">
+          <span class="zh">我不擅长建模，代码不精，审美也一般——但擅长用 AI Agent 把工具接成一条能跑的管线，再用它验证一个想法能不能被「体验」到。这个网站记录三个正在跑的原型，以及它们各自卡在哪里。</span>
+          <span class="en" lang="en">I am not much of a modeller, my code is plain, and my eye is ordinary — but I am good at wiring AI tools into a pipeline that actually runs, and using it to test whether an idea can be experienced. This site records three working prototypes and where each of them gets stuck.</span>
+        </p>
+        <div class="status-row" role="list">
+          <span role="listitem"><span class="zh">BNBU · 动画与互动媒体</span><span class="en" lang="en">BNBU · Animation &amp; Interactive Media</span></span>
+          <span role="listitem"><span class="zh">申请 PolyU IME · 2027</span><span class="en" lang="en">Applying to PolyU IME</span></span>
+          <span role="listitem"><span class="zh">3 件公开作品</span><span class="en" lang="en">3 projects on show</span></span>
+        </div>
+        <div class="hero-actions">
+          <a class="button" href="#work"><span class="zh">看作品</span><span class="en" lang="en">See the work</span></a>
+          <a class="button ghost" href="#method"><span class="zh">我怎么做</span><span class="en" lang="en">How I work</span></a>
+          <a class="button ghost" href="#about"><span class="zh">关于我</span><span class="en" lang="en">About me</span></a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="site/assets/dog-scent-storyboard-annotated.png" width="1586" height="992" alt="手绘概念板：狗嗅闻、选择气味、相遇与留下新气味。" />
+        <figcaption>
+          <span class="zh">早期手绘概念板：气味拖尾。后来被放弃了——拖尾会替玩家回答问题。</span>
+          <span class="en" lang="en">An early hand-drawn storyboard: scent trails. Later dropped — a trail answers the question for you.</span>
+        </figcaption>
+      </figure>
     </div>
-
-    <nav class="side-scroll" id="sideNav"><!-- app.js 生成 --></nav>
-
-    <div class="side-foot">
-      <span class="who" id="sideWho">陈阳</span>
-      <a href="#/contact">联系</a>
+    <div class="wrap hero-foot">
+      <span>
+        <span class="zh">更新于 2026-12-06 · 一页读完</span>
+        <span class="en" lang="en">Updated 6 Dec 2026 · one page, read it through</span>
+      </span>
+      <span>
+        <span class="zh">向下滚动 ↓</span>
+        <span class="en" lang="en">Scroll ↓</span>
+      </span>
     </div>
-  </aside>
+  </section>
 
-  <div class="scrim" id="scrim"></div>
+  <!-- 02 作品 ------------------------------------------------------------- -->
+  <section id="work" class="section">
+    <div class="wrap">
+      <p class="kicker">01 / <span class="zh">作品</span><span class="en" lang="en">Work</span></p>
+      <h2>
+        <span class="zh">三件作品，三种把想法<em>推到能跑</em>的方式。</span>
+        <span class="en" lang="en">Three pieces, three ways of pushing an idea <em>until it runs</em>.</span>
+      </h2>
+      <p class="section-intro">
+        <span class="zh">这里不展示「完整成品」。每一件都按「限制 → 工具 → 过程 → 结果 → 反思」写，写清楚它现在能跑什么、还不能跑什么。概念图、参考截图与实机画面会分开标注。</span>
+        <span class="en" lang="en">Nothing here is presented as a finished product. Each piece is written in the same order — limits, tools, process, result, reflection — and says what runs today and what still does not. Concept art, reference screenshots and real captures are labelled separately.</span>
+      </p>
 
-  <!-- ================================= 中间：正文 ================================= -->
-  <main class="main">
-    <div class="main-bar">
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="打开目录">☰</button>
-      <div class="crumb" id="crumbs"></div>
-      <div class="bar-actions">
-        <button class="chip" id="printBtn" type="button" onclick="window.print()">打印 / 存 PDF</button>
+      <article class="project">
+        <div class="project-head">
+          <span class="p-index">01</span>
+          <div>
+            <h3>Following the Scent · 狗狗捉迷藏</h3>
+            <p class="p-sub"><span class="zh">可玩切片 · Godot 4.7.2</span><span class="en" lang="en">A playable slice · Godot 4.7.2</span></p>
+          </div>
+          <span class="chip"><span class="zh">课程项目</span><span class="en" lang="en">Course project</span></span>
+        </div>
+        <div class="project-body">
+          <div class="p-text">
+            <p class="p-lead">
+              <span class="zh">它只告诉你方向，从不告诉你距离。</span>
+              <span class="en" lang="en">It only ever tells you a direction, never a distance.</span>
+            </p>
+            <dl class="p-meta">
+              <div>
+                <dt><span class="zh">我的角色</span><span class="en" lang="en">My role</span></dt>
+                <dd><span class="zh">规则与信息边界设计 · 程序化美术 · AI 辅助实现</span><span class="en" lang="en">Rules and information boundary, procedural art, AI-assisted implementation</span></dd>
+              </div>
+              <div>
+                <dt><span class="zh">工具</span><span class="en" lang="en">Tools</span></dt>
+                <dd>Godot 4.7.2 · GDScript · <span class="zh">无第三方素材</span><span class="en" lang="en">no third-party assets</span></dd>
+              </div>
+            </dl>
+            <ul class="p-notes">
+              <li>
+                <strong><span class="zh">限制</span><span class="en" lang="en">Limit</span></strong>
+                <span class="zh">期末交付前把范围压到可玩切片；不会建模、不会画贴图。</span>
+                <span class="en" lang="en">Scope cut to a playable slice before the deadline; no modelling and no textures.</span>
+              </li>
+              <li>
+                <strong><span class="zh">做法</span><span class="en" lang="en">Approach</span></strong>
+                <span class="zh">八个固定 45° 嗅探扇区、十秒冷却；AI 只靠视线与扇区做决定。</span>
+                <span class="en" lang="en">Eight fixed 45° sniff sectors and a ten-second cooldown; the AI reasons only from line of sight and those sectors.</span>
+              </li>
+              <li>
+                <strong><span class="zh">结果</span><span class="en" lang="en">Result</span></strong>
+                <span class="zh">1 人对抗 3 个规则 AI，12 秒准备 + 150 秒搜索，Windows 构建可试玩。</span>
+                <span class="en" lang="en">One human against three rule-based AI, 12 s of preparation and 150 s of search; a playable Windows build.</span>
+              </li>
+              <li>
+                <strong><span class="zh">反思</span><span class="en" lang="en">Reflection</span></strong>
+                <span class="zh">一旦给出距离，搜索就不再是一个决定。</span>
+                <span class="en" lang="en">Once the game gives you the distance, searching stops being a decision.</span>
+              </li>
+            </ul>
+          </div>
+          <figure>
+            <img src="site/assets/dog-village-map-sketch.png" width="1600" height="1600" loading="lazy" alt="手绘的狗狗村庄俯视草图：房屋、道路、池塘与藏身点。" />
+            <figcaption>
+              <span class="zh">手绘村落地图草图。最终场景是 56 × 44 米的纸片微缩村庄，11 个藏身点。</span>
+              <span class="en" lang="en">The hand-drawn village sketch. The final scene is a 56 × 44 m paper-diorama village with eleven hiding places.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <span class="p-index">02</span>
+          <div>
+            <h3>掌中山水 · Landscape in Hand</h3>
+            <p class="p-sub"><span class="zh">可在线塑形的粒子山水 · p5.js + MediaPipe</span><span class="en" lang="en">A particle landscape you can sculpt · p5.js + MediaPipe</span></p>
+          </div>
+          <span class="chip cool"><span class="zh">网络艺术 · 在线可玩</span><span class="en" lang="en">Net art · playable</span></span>
+        </div>
+        <div class="project-body">
+          <div class="p-text">
+            <p class="p-lead">
+              <span class="zh">捏起一座山，留下一片水。</span>
+              <span class="en" lang="en">Pinch a mountain; leave a lake behind.</span>
+            </p>
+            <dl class="p-meta">
+              <div>
+                <dt><span class="zh">我的角色</span><span class="en" lang="en">My role</span></dt>
+                <dd><span class="zh">互动设计 · 手势映射 · 视觉方向 · AI 辅助实现</span><span class="en" lang="en">Interaction design, gesture mapping, visual direction, AI-assisted implementation</span></dd>
+              </div>
+              <div>
+                <dt><span class="zh">工具</span><span class="en" lang="en">Tools</span></dt>
+                <dd>p5.js · MediaPipe Hands · WebGL</dd>
+              </div>
+            </dl>
+            <ul class="p-notes">
+              <li>
+                <strong><span class="zh">限制</span><span class="en" lang="en">Limit</span></strong>
+                <span class="zh">只能在浏览器里跑；没有摄像头的人也必须能用。</span>
+                <span class="en" lang="en">Browser only, and it has to work for someone without a camera.</span>
+              </li>
+              <li>
+                <strong><span class="zh">做法</span><span class="en" lang="en">Approach</span></strong>
+                <span class="zh">画面背后镜像摄像头，让身体成为作品的一部分；捏合抓取，上移造山、下移成谷，松开保留。</span>
+                <span class="en" lang="en">The camera feed is mirrored behind the terrain so the body becomes part of the piece; pinch to grab, move up to raise a ridge, down to press a valley, release to keep it.</span>
+              </li>
+              <li>
+                <strong><span class="zh">结果</span><span class="en" lang="en">Result</span></strong>
+                <span class="zh">在线可玩；水面与河流随新坡度重算；没有摄像头时用鼠标塑形。</span>
+                <span class="en" lang="en">Playable online; water and rivers recalculate along the new slope; a mouse fallback sculpts the same terrain.</span>
+              </li>
+              <li>
+                <strong><span class="zh">反思</span><span class="en" lang="en">Reflection</span></strong>
+                <span class="zh">手势与画面共用同一套镜像关系，人才敢把手伸进去。</span>
+                <span class="en" lang="en">Gesture and picture sharing one mirror relationship is what makes people dare to put a hand in.</span>
+              </li>
+            </ul>
+            <a class="p-link" href="artworks/landscape-in-hand/index.html" target="_blank" rel="noopener">
+              <span class="zh">打开作品 ↗</span><span class="en" lang="en">Open the piece ↗</span>
+            </a>
+          </div>
+          <figure class="dark">
+            <img src="site/assets/img/landscape-in-hand.webp" width="1200" height="833" loading="lazy" alt="《掌中山水》画面：深色背景上由粒子等高线构成的山水，右侧是手势控制面板。" />
+            <figcaption>
+              <span class="zh">作品画面。等高线地形由粒子组成，洼地积水、河流沿坡度寻找方向。</span>
+              <span class="en" lang="en">The piece: a particle contour terrain; water settles in the hollows and rivers follow the new slope.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <span class="p-index">03</span>
+          <div>
+            <h3><span class="zh">本地动作生成管线 · Kimodo</span><span class="en" lang="en">A local motion pipeline · Kimodo</span></h3>
+            <p class="p-sub"><span class="zh">从一句文本到引擎里的动画 · RTX 4060 8G</span><span class="en" lang="en">From one sentence to an engine-ready clip · RTX 4060 8 GB</span></p>
+          </div>
+          <span class="chip"><span class="zh">技术探索</span><span class="en" lang="en">Technical exploration</span></span>
+        </div>
+        <div class="project-body">
+          <div class="p-text">
+            <p class="p-lead">
+              <span class="zh">15.3 GB 的文本编码器，塞进 8 GB 的显存。</span>
+              <span class="en" lang="en">A 15.3 GB text encoder, inside 8 GB of VRAM.</span>
+            </p>
+            <dl class="p-meta">
+              <div>
+                <dt><span class="zh">我的角色</span><span class="en" lang="en">My role</span></dt>
+                <dd><span class="zh">环境搭建 · 依赖排查 · 显存取舍 · 骨架重定向 · 引擎导入</span><span class="en" lang="en">Setup, dependency hunting, memory trade-offs, retargeting, engine import</span></dd>
+              </div>
+              <div>
+                <dt><span class="zh">工具</span><span class="en" lang="en">Tools</span></dt>
+                <dd>Kimodo · PyTorch · Blender · UE 5.8</dd>
+              </div>
+            </dl>
+            <ul class="p-notes">
+              <li>
+                <strong><span class="zh">限制</span><span class="en" lang="en">Limit</span></strong>
+                <span class="zh">编码器就是装不下，没有「调小一点」的余地。</span>
+                <span class="en" lang="en">The encoder simply does not fit; there is no “just make it smaller”.</span>
+              </li>
+              <li>
+                <strong><span class="zh">做法</span><span class="en" lang="en">Approach</span></strong>
+                <span class="zh">把编码器挪到 CPU（约 16 GB 内存），SOMA77 重定向到 Tripo 骨架，修正 30/24 fps 的陷阱，命令行导入 UE。</span>
+                <span class="en" lang="en">Move the encoder to the CPU (~16 GB of RAM), retarget SOMA77 onto a Tripo rig, fix the 30/24 fps trap, import into UE from the command line.</span>
+              </li>
+              <li>
+                <strong><span class="zh">结果</span><span class="en" lang="en">Result</span></strong>
+                <span class="zh">一条脚本从提示词走到 AnimSequence，附 12 条踩坑记录。</span>
+                <span class="en" lang="en">One script from prompt to AnimSequence, with twelve pitfalls written down.</span>
+              </li>
+              <li>
+                <strong><span class="zh">反思</span><span class="en" lang="en">Reflection</span></strong>
+                <span class="zh">硬件不够的时候，「换设备」往往比「优化」有效。</span>
+                <span class="en" lang="en">When the hardware is the constraint, changing the device beats optimising the code.</span>
+              </li>
+            </ul>
+          </div>
+          <figure>
+            <img src="site/assets/img/kimodo-homepage.png" width="2559" height="1247" loading="lazy" alt="Kimodo 项目主页截图。" />
+            <figcaption>
+              <span class="zh">Kimodo（nv-tlabs）项目主页截图，参考来源，非本人作品。</span>
+              <span class="en" lang="en">The Kimodo (nv-tlabs) project page — a reference screenshot, not my work.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <div class="unpublished">
+        <h3><span class="zh">另外两件，暂时没有公开</span><span class="en" lang="en">Two more, not public yet</span></h3>
+        <p class="muted">
+          <span class="zh">因为课程提交的安排，这两件的案例页先撤下；等提交期结束会补回来。</span>
+          <span class="en" lang="en">Both case pages are taken down for a course submission and will return once that window closes.</span>
+        </p>
+        <div class="unpub-grid">
+          <div class="unpub-card">
+            <span class="chip off"><span class="zh">暂未公开</span><span class="en" lang="en">Unpublished</span></span>
+            <h4>《风轮之旅》Wheel of the Wind</h4>
+            <p><span class="zh">轮椅机甲的第三人称移动原型，UE 5.8：轮行、步足、滑翔、墙跑四种形态。设计 + 实现一人承担。</span><span class="en" lang="en">A third-person wheelchair-mecha movement prototype in UE 5.8: rolling, legs, gliding, wall-running. Designed and built solo.</span></p>
+          </div>
+          <div class="unpub-card">
+            <span class="chip off"><span class="zh">暂未公开</span><span class="en" lang="en">Unpublished</span></span>
+            <h4>《刺桐旧梦》Citong</h4>
+            <p><span class="zh">互动叙事序章「夜谒」，Godot 4.7：用 5 分钟双分支验证一个世界观能不能被「走进去」。</span><span class="en" lang="en">An interactive narrative prologue in Godot 4.7: five minutes and two branches to test whether a world can be walked into.</span></p>
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="content">
-      <article class="view" id="view"><!-- app.js 生成 --></article>
+  <!-- 03 方法 ------------------------------------------------------------- -->
+  <section id="method" class="section alt">
+    <div class="wrap">
+      <p class="kicker">02 / <span class="zh">方法</span><span class="en" lang="en">Method</span></p>
+      <h2>
+        <span class="zh">限制 → 工具 → 过程 → 结果 → <em>反思</em>。</span>
+        <span class="en" lang="en">Limits → tools → process → result → <em>reflection</em>.</span>
+      </h2>
+      <p class="section-intro">
+        <span class="zh">这是我把想法推到「能跑」的五步。每一步都要留下能检查的东西：一条命令、一张截图、一次报错，或者一句「这里我判断错了」。</span>
+        <span class="en" lang="en">Five steps for pushing an idea until it runs. Each one leaves behind something checkable: a command, a screenshot, an error, or a sentence admitting where I judged wrong.</span>
+      </p>
+
+      <ol class="loop">
+        <li>
+          <span class="n">01</span>
+          <h3><span class="zh">限制</span><span class="en" lang="en">Limits</span></h3>
+          <p><span class="zh">我缺什么？时间、显存、建模能力，还是一个说不清的东西。</span><span class="en" lang="en">What am I missing — time, VRAM, modelling skill, or something I cannot name yet?</span></p>
+        </li>
+        <li>
+          <span class="n">02</span>
+          <h3><span class="zh">工具</span><span class="en" lang="en">Tools</span></h3>
+          <p><span class="zh">哪个工具能补上这块短板？补不上，就换一条路。</span><span class="en" lang="en">Which tool covers the gap? If none does, take another route.</span></p>
+        </li>
+        <li>
+          <span class="n">03</span>
+          <h3><span class="zh">过程</span><span class="en" lang="en">Process</span></h3>
+          <p><span class="zh">只记能复现的步骤和真实的报错，不写「顺利完成」。</span><span class="en" lang="en">Record reproducible steps and real errors — never “it went smoothly”.</span></p>
+        </li>
+        <li>
+          <span class="n">04</span>
+          <h3><span class="zh">结果</span><span class="en" lang="en">Result</span></h3>
+          <p><span class="zh">写「现在能跑什么」，不写「完成了什么作品」。</span><span class="en" lang="en">Write what runs now, not which work is “finished”.</span></p>
+        </li>
+        <li>
+          <span class="n">05</span>
+          <h3><span class="zh">反思</span><span class="en" lang="en">Reflection</span></h3>
+          <p><span class="zh">哪一步是判断，哪一步只是运气。</span><span class="en" lang="en">Which step was a judgement, and which was just luck.</span></p>
+        </li>
+      </ol>
+
+      <div class="roles">
+        <div class="role-card">
+          <h3><span class="zh">AI 做了什么</span><span class="en" lang="en">What the AI did</span></h3>
+          <ul>
+            <li><span class="zh">写与重构代码，搭无头测试与演示脚本。</span><span class="en" lang="en">Wrote and refactored code; built the headless tests and demo scripts.</span></li>
+            <li><span class="zh">排查依赖与环境问题，跑通本地模型。</span><span class="en" lang="en">Tracked down dependency and environment problems; got the local model running.</span></li>
+            <li><span class="zh">起草文档与这段网站文案的初稿。</span><span class="en" lang="en">Drafted documentation, and the first draft of this site’s copy.</span></li>
+          </ul>
+        </div>
+        <div class="role-card mine">
+          <h3><span class="zh">我决定了什么</span><span class="en" lang="en">What I decided</span></h3>
+          <ul>
+            <li><span class="zh">规则与信息边界：只给方向、不给距离、不给拖尾。</span><span class="en" lang="en">The rules and the information boundary: direction only, no distance, no trail.</span></li>
+            <li><span class="zh">每一件作品的美术方向与范围取舍。</span><span class="en" lang="en">Each piece’s art direction, and what was cut from scope.</span></li>
+            <li><span class="zh">每一条验收标准；AI 的产出都对着构建和测试日志核过，而不是照着描述相信。</span><span class="en" lang="en">Every acceptance check. AI output was verified against builds and test logs, not taken on description.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="note">
+        <span class="zh">这套顺序不是效率最高的做法，但它让我在被显存、被 DDL、被自己的短板卡住的时候，还能留下一条别人能照着走的路。</span>
+        <span class="en" lang="en">This order is not the most efficient way to work, but when VRAM, deadlines or my own weak spots block me, it still leaves a path someone else can follow.</span>
+      </p>
     </div>
-  </main>
+  </section>
 
-  <!-- ============================ 右侧：当前页面小目录 ============================ -->
-  <aside class="toc">
-    <div class="toc-title">本页目录</div>
-    <div id="tocBody"></div>
-  </aside>
+  <!-- 04 关于 ------------------------------------------------------------- -->
+  <section id="about" class="section">
+    <div class="wrap about-grid">
+      <div>
+        <p class="kicker">03 / <span class="zh">关于</span><span class="en" lang="en">About</span></p>
+        <h2>
+          <span class="zh">路径不传统，但它是有逻辑的。</span>
+          <span class="en" lang="en">The path is unusual; it is not illogical.</span>
+        </h2>
+        <p>
+          <span class="zh">我是陈阳，北师香港浸会大学动画与互动媒体专业（2023–2027）。不擅长建模、代码不精、审美一般——但我热衷于用 AI Agent 搭工作流、把本地模型接进引擎，让脑子里的想法先跑起来，再谈它好不好。</span>
+          <span class="en" lang="en">I am Chen Yang, studying Animation and Interactive Media at BNBU (2023–2027). I am not much of a modeller, my code is plain and my eye is ordinary — but I enjoy wiring AI agents into workflows and plugging local models into an engine, so an idea can run first and be judged later.</span>
+        </p>
+        <p>
+          <span class="zh">我擅长<strong>叙事架构</strong>与<strong>世界观构建</strong>：结构、逻辑、信息释放的节奏。比起写漂亮的句子，我更在意「玩家在什么时刻拿到哪一点信息」——这也是《刺桐旧梦》和《Following the Scent》共同在验证的东西。</span>
+          <span class="en" lang="en">What I am good at is <strong>narrative architecture</strong> and <strong>world-building</strong>: structure, logic, the pacing at which information is released. More than a beautiful sentence, I care about which piece of information a player gets, and when — the question behind both <em>Citong</em> and <em>Following the Scent</em>.</span>
+        </p>
+        <p>
+          <span class="zh">我做过不完整的游戏切片，在 8G 显存的笔记本上部署过动作生成模型，也在学怎么让一只手的动作变成一片山水。这个网站记录这些，也记录它们各自卡在哪里。</span>
+          <span class="en" lang="en">I have built an unfinished game slice, deployed a motion-generation model on an 8 GB laptop, and am learning how a hand can become a landscape. This site records that, including where each attempt stalls.</span>
+        </p>
+        <p>
+          <span class="zh">现在：申请香港理工大学创新多媒体娱乐（IME）硕士；继续做互动叙事与具身智能方向的原型。</span>
+          <span class="en" lang="en">Right now: applying to the MSc in Innovative Multimedia Entertainment at PolyU, and continuing prototypes in interactive narrative and embodied interaction.</span>
+        </p>
+        <div class="tags" aria-label="关键词">
+          <span class="tag"><span class="zh">AI 工作流</span><span class="en" lang="en">AI workflows</span></span>
+          <span class="tag"><span class="zh">互动叙事</span><span class="en" lang="en">Interactive narrative</span></span>
+          <span class="tag"><span class="zh">技术原型</span><span class="en" lang="en">Technical prototypes</span></span>
+          <span class="tag"><span class="zh">具身智能</span><span class="en" lang="en">Embodied AI</span></span>
+          <span class="tag"><span class="zh">本地部署</span><span class="en" lang="en">Local deployment</span></span>
+          <span class="tag"><span class="zh">跨学科</span><span class="en" lang="en">Interdisciplinary</span></span>
+        </div>
+      </div>
+      <aside class="facts">
+        <h3><span class="zh">一眼看完</span><span class="en" lang="en">At a glance</span></h3>
+        <dl>
+          <div><dt><span class="zh">学校</span><span class="en" lang="en">School</span></dt><dd>BNBU</dd></div>
+          <div><dt><span class="zh">专业</span><span class="en" lang="en">Major</span></dt><dd><span class="zh">动画与互动媒体</span><span class="en" lang="en">Animation &amp; Interactive Media</span></dd></div>
+          <div><dt><span class="zh">在读</span><span class="en" lang="en">Years</span></dt><dd>2023 – 2027</dd></div>
+          <div><dt><span class="zh">申请</span><span class="en" lang="en">Applying</span></dt><dd>PolyU · IME</dd></div>
+          <div><dt><span class="zh">工具</span><span class="en" lang="en">Tools</span></dt><dd>Godot · UE · Blender · p5.js</dd></div>
+          <div><dt><span class="zh">语言</span><span class="en" lang="en">Languages</span></dt><dd><span class="zh">中文 · 英语（IELTS 6.0）</span><span class="en" lang="en">Chinese · English (IELTS 6.0)</span></dd></div>
+          <div><dt><span class="zh">作品</span><span class="en" lang="en">Projects</span></dt><dd><span class="zh">3 公开 · 2 暂未公开</span><span class="en" lang="en">3 public · 2 unpublished</span></dd></div>
+        </dl>
+        <p class="sig">
+          <span class="zh">陈阳 · 2330031033<br />动画与互动媒体 · BNBU</span>
+          <span class="en" lang="en">Chen Yang<br />Animation &amp; Interactive Media · BNBU</span>
+        </p>
+      </aside>
+    </div>
+  </section>
 
-</div>
+  <!-- 05 联系 ------------------------------------------------------------- -->
+  <section id="contact" class="section alt">
+    <div class="wrap">
+      <p class="kicker">04 / <span class="zh">联系</span><span class="en" lang="en">Contact</span></p>
+      <h2>
+        <span class="zh">如果你也在做类似的事，<em>欢迎写信</em>。</span>
+        <span class="en" lang="en">If you are working on something similar, <em>write to me</em>.</span>
+      </h2>
+      <p class="section-intro">
+        <span class="zh">想认识能一起做原型、聊工具与工作流的人，也想被直接指出哪里想错了。申请、合作、或者只是交换一份踩坑清单，都可以。</span>
+        <span class="en" lang="en">I would like to meet people who build prototypes together, argue about tools and workflows, and tell me plainly where I am wrong. Applications, collaboration, or just a list of pitfalls — all welcome.</span>
+      </p>
 
-<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:2085873101@qq.com">
+          <span class="k"><span class="zh">邮箱</span><span class="en" lang="en">Email</span></span>
+          <span class="v">2085873101@qq.com</span>
+          <p><span class="zh">最稳的渠道。</span><span class="en" lang="en">The reliable one.</span></p>
+        </a>
+        <a class="contact-card" href="https://github.com/naoziyichou" target="_blank" rel="noopener">
+          <span class="k">GitHub</span>
+          <span class="v">github.com/naoziyichou</span>
+          <p><span class="zh">原型、脚本与这个站点的源码。</span><span class="en" lang="en">Prototypes, scripts and this site’s source.</span></p>
+        </a>
+        <a class="contact-card" href="https://naoziyichou.xin">
+          <span class="k"><span class="zh">本站</span><span class="en" lang="en">This site</span></span>
+          <span class="v">naoziyichou.xin</span>
+          <p><span class="zh">纯静态页面，无跟踪脚本。</span><span class="en" lang="en">Plain static pages; no tracking scripts.</span></p>
+        </a>
+      </div>
 
-<script src="site/assets/uikit.js"></script>
-<script src="site/content/site-pages.js?v=20261108-course"></script>
-<script src="site/content/projects.js?v=20261108-course"></script>
-<script src="site/content/living-studio.js?v=20261108-netart02"></script>
-<script src="site/assets/app.js?v=20261108-course"></script>
+      <p class="note">
+        <span class="zh">这个站用手写 HTML 实现，纸张配色和排版都向《Following the Scent》的美术方向借了一点。</span>
+        <span class="en" lang="en">Hand-written HTML; the paper palette and typography borrow a little from the art direction of <em>Following the Scent</em>.</span>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>
+      <span class="zh">陈阳 · 2026 · 探索记录</span>
+      <span class="en" lang="en">Chen Yang · 2026 · a working notebook</span>
+    </span>
+    <span><a href="#home"><span class="zh">回到顶部 ↑</span><span class="en" lang="en">Back to top ↑</span></a></span>
+  </div>
+</footer>
+
+<script src="site/assets/site.js" defer></script>
 </body>
 </html>
