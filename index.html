@@ -49,13 +49,13 @@
           <span class="en" lang="en">Animation and interactive media; an explorer of AI toolchains.</span>
         </p>
         <p class="intro">
-          <span class="zh">我不擅长建模，代码不精，审美也一般——但擅长用 AI Agent 把工具接成一条能跑的管线，再用它验证一个想法能不能被「体验」到。这个网站记录三个正在跑的原型，以及它们各自卡在哪里。</span>
-          <span class="en" lang="en">I am not much of a modeller, my code is plain, and my eye is ordinary — but I am good at wiring AI tools into a pipeline that actually runs, and using it to test whether an idea can be experienced. This site records three working prototypes and where each of them gets stuck.</span>
+          <span class="zh">我不擅长建模，代码不精，审美也一般——但擅长用 AI Agent 把工具接成一条能跑的管线，再用它验证一个想法能不能被「体验」到。这个网站记录两个正在跑的原型，以及它们各自卡在哪里。</span>
+          <span class="en" lang="en">I am not much of a modeller, my code is plain, and my eye is ordinary — but I am good at wiring AI tools into a pipeline that actually runs, and using it to test whether an idea can be experienced. This site records two working prototypes and where each of them gets stuck.</span>
         </p>
         <div class="status-row" role="list">
           <span role="listitem"><span class="zh">BNBU · 动画与互动媒体</span><span class="en" lang="en">BNBU · Animation &amp; Interactive Media</span></span>
           <span role="listitem"><span class="zh">申请 PolyU IME · 2027</span><span class="en" lang="en">Applying to PolyU IME</span></span>
-          <span role="listitem"><span class="zh">3 件公开作品</span><span class="en" lang="en">3 projects on show</span></span>
+          <span role="listitem"><span class="zh">2 件公开作品</span><span class="en" lang="en">2 projects on show</span></span>
         </div>
         <div class="hero-actions">
           <a class="button" href="#work"><span class="zh">看作品</span><span class="en" lang="en">See the work</span></a>
@@ -73,8 +73,8 @@
     </div>
     <div class="wrap hero-foot">
       <span>
-        <span class="zh">更新于 2026-12-06 · 一页读完</span>
-        <span class="en" lang="en">Updated 6 Dec 2026 · one page, read it through</span>
+        <span class="zh">更新于 2026-12-07 · 一页读完</span>
+        <span class="en" lang="en">Updated 7 Dec 2026 · one page, read it through</span>
       </span>
       <span>
         <span class="zh">向下滚动 ↓</span>
@@ -88,8 +88,8 @@
     <div class="wrap">
       <p class="kicker">01 / <span class="zh">作品</span><span class="en" lang="en">Work</span></p>
       <h2>
-        <span class="zh">三件作品，三种把想法<em>推到能跑</em>的方式。</span>
-        <span class="en" lang="en">Three pieces, three ways of pushing an idea <em>until it runs</em>.</span>
+        <span class="zh">两件作品，两种把想法<em>推到能跑</em>的方式。</span>
+        <span class="en" lang="en">Two pieces, two ways of pushing an idea <em>until it runs</em>.</span>
       </h2>
       <p class="section-intro">
         <span class="zh">这里不展示「完整成品」。每一件都按「限制 → 工具 → 过程 → 结果 → 反思」写，写清楚它现在能跑什么、还不能跑什么。概念图、参考截图与实机画面会分开标注。</span>
@@ -212,64 +212,6 @@
             <figcaption>
               <span class="zh">作品画面。等高线地形由粒子组成，洼地积水、河流沿坡度寻找方向。</span>
               <span class="en" lang="en">The piece: a particle contour terrain; water settles in the hollows and rivers follow the new slope.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="project-head">
-          <span class="p-index">03</span>
-          <div>
-            <h3><span class="zh">本地动作生成管线 · Kimodo</span><span class="en" lang="en">A local motion pipeline · Kimodo</span></h3>
-            <p class="p-sub"><span class="zh">从一句文本到引擎里的动画 · RTX 4060 8G</span><span class="en" lang="en">From one sentence to an engine-ready clip · RTX 4060 8 GB</span></p>
-          </div>
-          <span class="chip"><span class="zh">技术探索</span><span class="en" lang="en">Technical exploration</span></span>
-        </div>
-        <div class="project-body">
-          <div class="p-text">
-            <p class="p-lead">
-              <span class="zh">15.3 GB 的文本编码器，塞进 8 GB 的显存。</span>
-              <span class="en" lang="en">A 15.3 GB text encoder, inside 8 GB of VRAM.</span>
-            </p>
-            <dl class="p-meta">
-              <div>
-                <dt><span class="zh">我的角色</span><span class="en" lang="en">My role</span></dt>
-                <dd><span class="zh">环境搭建 · 依赖排查 · 显存取舍 · 骨架重定向 · 引擎导入</span><span class="en" lang="en">Setup, dependency hunting, memory trade-offs, retargeting, engine import</span></dd>
-              </div>
-              <div>
-                <dt><span class="zh">工具</span><span class="en" lang="en">Tools</span></dt>
-                <dd>Kimodo · PyTorch · Blender · UE 5.8</dd>
-              </div>
-            </dl>
-            <ul class="p-notes">
-              <li>
-                <strong><span class="zh">限制</span><span class="en" lang="en">Limit</span></strong>
-                <span class="zh">编码器就是装不下，没有「调小一点」的余地。</span>
-                <span class="en" lang="en">The encoder simply does not fit; there is no “just make it smaller”.</span>
-              </li>
-              <li>
-                <strong><span class="zh">做法</span><span class="en" lang="en">Approach</span></strong>
-                <span class="zh">把编码器挪到 CPU（约 16 GB 内存），SOMA77 重定向到 Tripo 骨架，修正 30/24 fps 的陷阱，命令行导入 UE。</span>
-                <span class="en" lang="en">Move the encoder to the CPU (~16 GB of RAM), retarget SOMA77 onto a Tripo rig, fix the 30/24 fps trap, import into UE from the command line.</span>
-              </li>
-              <li>
-                <strong><span class="zh">结果</span><span class="en" lang="en">Result</span></strong>
-                <span class="zh">一条脚本从提示词走到 AnimSequence，附 12 条踩坑记录。</span>
-                <span class="en" lang="en">One script from prompt to AnimSequence, with twelve pitfalls written down.</span>
-              </li>
-              <li>
-                <strong><span class="zh">反思</span><span class="en" lang="en">Reflection</span></strong>
-                <span class="zh">硬件不够的时候，「换设备」往往比「优化」有效。</span>
-                <span class="en" lang="en">When the hardware is the constraint, changing the device beats optimising the code.</span>
-              </li>
-            </ul>
-          </div>
-          <figure>
-            <img src="site/assets/img/kimodo-homepage.png" width="2559" height="1247" loading="lazy" alt="Kimodo 项目主页截图。" />
-            <figcaption>
-              <span class="zh">Kimodo（nv-tlabs）项目主页截图，参考来源，非本人作品。</span>
-              <span class="en" lang="en">The Kimodo (nv-tlabs) project page — a reference screenshot, not my work.</span>
             </figcaption>
           </figure>
         </div>
@@ -407,7 +349,7 @@
           <div><dt><span class="zh">申请</span><span class="en" lang="en">Applying</span></dt><dd>PolyU · IME</dd></div>
           <div><dt><span class="zh">工具</span><span class="en" lang="en">Tools</span></dt><dd>Godot · UE · Blender · p5.js</dd></div>
           <div><dt><span class="zh">语言</span><span class="en" lang="en">Languages</span></dt><dd><span class="zh">中文 · 英语（IELTS 6.0）</span><span class="en" lang="en">Chinese · English (IELTS 6.0)</span></dd></div>
-          <div><dt><span class="zh">作品</span><span class="en" lang="en">Projects</span></dt><dd><span class="zh">3 公开 · 2 暂未公开</span><span class="en" lang="en">3 public · 2 unpublished</span></dd></div>
+          <div><dt><span class="zh">作品</span><span class="en" lang="en">Projects</span></dt><dd><span class="zh">2 公开 · 2 暂未公开</span><span class="en" lang="en">2 public · 2 unpublished</span></dd></div>
         </dl>
         <p class="sig">
           <span class="zh">陈阳 · 2330031033<br />动画与互动媒体 · BNBU</span>
