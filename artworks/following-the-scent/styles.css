@@ -334,7 +334,9 @@ h1 {
 }
 .video-frame video {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: auto;
+  /* 录屏已裁掉窗口标题栏与任务栏，实际比例是 1920 × 1002 */
+  aspect-ratio: 1920 / 1002;
   display: block;
   background: #1d241f;
 }
