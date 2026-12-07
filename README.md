@@ -8,8 +8,8 @@
 index.html                整站内容（中文 / English 双语，手写 HTML）
 site/assets/style.css     纸张质感样式（配色取自《Following the Scent》美术方向）
 site/assets/site.js       语言切换、章节高亮、滚动淡入
-site/assets/*.png         页面用图（手绘概念板）
-site/assets/img/          项目截图（含 Following the Scent 实机画面）
+site/assets/img/          页面与项目截图（首屏实机画面、掌中山水）
+artworks/following-the-scent/  完整项目页（index_zh.html / index.html）与素材、下载文件
 artworks/landscape-in-hand/  可在线体验的《掌中山水》作品（自带 p5.js / MediaPipe 依赖）
 CNAME                     自定义域名 naoziyichou.xin
 .nojekyll                 关闭 Jekyll 处理
