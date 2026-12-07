@@ -73,7 +73,7 @@
       <h2>Sniff for a clue.<br />Choose where to <em>look next</em>.</h2>
       <p class="section-intro">This 2 min 38 s capture plays one full round: choosing a side, the preparation countdown, hiding, sniffing, sprinting, and spectating as the seeker after being caught.</p>
 
-      <div class="decision"><h3>7 December update: a courtyard with routes through buildings</h3><p>The sheds now have two usable doorways each. The main house is hollow with aligned front and rear doors. Hedges, tree groups, flowerbeds and benches divide the open space. Passage and reachability checks passed; player experience still needs testing.</p><p>Both roles can sprint with Shift. Hiders use Q for a three-second visual cloak with a thirty-second cooldown; sniffing and capture still work. Only the seeker can sniff with Space or E.</p><p><a class="button" href="files/Windows_Game_2026-12-07.zip" download>Download Windows game · 7 December</a> <a class="text-link" href="files/Following_the_Scent_Presentation_EN.md">Presentation script</a></p></div><div class="shot-grid"><figure><img src="assets/courtyard_pass3.png" width="1440" height="1050" loading="lazy" alt="Latest courtyard, 7 December: grouped cover and connected paths."><figcaption>Latest courtyard, 7 December: grouped cover and connected paths.</figcaption></figure><figure><img src="assets/barn_through_pass3.png" width="1440" height="1050" loading="lazy" alt="Front and rear house doors are open; the room can be crossed in both directions."><figcaption>Front and rear house doors are open; the room can be crossed in both directions.</figcaption></figure></div>
+      <div class="decision"><h3>7 December update: a courtyard with routes through buildings</h3><p>The sheds now have two usable doorways each. The main house is hollow with aligned front and rear doors. Hedges, tree groups, flowerbeds and benches divide the open space. Passage and reachability checks passed. An informal session on 7 December is under Feedback; a proper player test is next.</p><p>Both roles can sprint with Shift. Hiders use Q for a three-second visual cloak with a sixteen-second cooldown; sniffing and capture still work. Only the seeker can sniff with Space or E.</p><p><a class="button" href="files/Windows_Game_2026-12-07.zip" download>Download Windows game · 7 December</a> <a class="text-link" href="files/Following_the_Scent_5min_2026-12-08.md">Presentation script · 5 min</a></p></div><div class="shot-grid"><figure><img src="assets/courtyard_pass3.png" width="1440" height="1050" loading="lazy" alt="Latest courtyard, 7 December: grouped cover and connected paths."><figcaption>Latest courtyard, 7 December: grouped cover and connected paths.</figcaption></figure><figure><img src="assets/barn_through_pass3.png" width="1440" height="1050" loading="lazy" alt="Front and rear house doors are open; the room can be crossed in both directions."><figcaption>Front and rear house doors are open; the room can be crossed in both directions.</figcaption></figure></div>
 <div class="video-block">
         <div class="video-frame">
           <video controls preload="metadata" poster="media/poster.png" playsinline>
@@ -144,7 +144,7 @@
           <div><dt>WASD</dt><dd>move in the direction shown by the camera</dd></div>
           <div><dt>Mouse</dt><dd>look around</dd></div>
           <div><dt>Space</dt><dd>sniff while seeking</dd></div>
-          <div><dt>Shift</dt><dd>sprint while stamina lasts</dd></div><div><dt>Q</dt><dd>cloak while hiding; 3 seconds, 30-second cooldown</dd></div><div><dt>Esc</dt><dd>pause, restart, change role or quit</dd></div>
+          <div><dt>Shift</dt><dd>sprint while stamina lasts</dd></div><div><dt>Q</dt><dd>cloak while hiding; 3 seconds, 16-second cooldown</dd></div><div><dt>Esc</dt><dd>pause, restart, change role or quit</dd></div>
           <div><dt>1 / 2</dt><dd>choose a role on the start screen</dd></div>
         </dl>
       </div>
@@ -298,7 +298,7 @@
         </ol>
       </div>
 
-      <p class="note">Automated checks cover the rules, hiding choices, escape behaviour, starting positions and role selection. They check how the code runs. The next step is to see how other people play.</p>
+      <p class="note">Automated checks cover the rules, hiding choices, escape behaviour, starting positions and role selection. They check how the code runs. One informal player session on 7 December is reported under Feedback; the observed test is next.</p>
     </div>
   </section>
 
@@ -308,22 +308,22 @@
       <p class="kicker">05 / Feedback</p>
       <h2>What I learned,<br />and what I will <em>test next</em>.</h2>
 
-      <!-- Editable before 12/8: if the 24 November consultation produced notes,
-           add them here as a third card and link the response to a build change. -->
       <div class="feedback-grid">
         <article>
           <h3>What led to changes</h3>
           <ol class="feedback-list">
+            <li><strong>First player feedback, 7 December.</strong> One player tried the 7 December build remotely and played both sides. They felt the game was already quite complete, but they never found the cloak key, and after the first catch they could not tell whether the catch had registered. Both are clarity problems, not rule problems.</li>
             <li><strong>My own playthroughs, 16 November.</strong> These led to the bigger map, more varied hiding choices and a screen for choosing a role.</li>
             <li><strong>Tutor discussion, 27 October.</strong> We agreed on two stages: a single-player course version, then a larger version with its own records and report.</li>
             <li><strong>A separate AI experiment in Week 7.</strong> I tried a local language model 30 times. Its answers followed the requested format, but it made different choices for the same scene. This stayed a separate experiment. The dogs in the game use rules written in code.</li>
           </ol>
         </article>
         <article>
-          <h3>Next: ask new players to try it</h3>
-          <p>I plan to ask three or four people to try both roles without explaining the sniff hint first. Consent forms, observation notes, interview questions and a game-event recorder are ready.</p>
-          <p>This playtest has not happened yet. I want to see whether players understand the direction hint, how they choose a route, and whether the round feels too easy or too hard.</p>
-          <p class="note">The next changes will be based on what players do and say during the test.</p>
+          <h3>Next: a proper player test</h3>
+          <p>That 7 December session was informal: one player, text chat, no consent form, observation notes or recording. It is not the planned study.</p>
+          <p>The planned study is still open: three or four people, both roles, without explaining the sniff hint first. I want to see whether the hint is understood, how routes are chosen, and whether a catch is readable.</p>
+          <p>Two changes come from the informal session: a short briefing screen before the round (controls, and what being caught means) and a clearer signal when a dog is caught. Neither is in the current build yet.</p>
+          <p class="note">These are presentation fixes; the rules stay as they are.</p>
         </article>
       </div>
     </div>
