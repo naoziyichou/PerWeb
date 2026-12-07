@@ -7,7 +7,7 @@
 ```
 index.html                整站内容（中文 / English 双语，手写 HTML）
 site/assets/style.css     纸张质感样式（配色取自《Following the Scent》美术方向）
-site/assets/site.js       语言切换、章节高亮、滚动淡入
+site/assets/site.js       语言切换、旧地址映射、章节高亮
 site/assets/img/          页面与项目截图（首屏实机画面、掌中山水）
 artworks/following-the-scent/  完整项目页（index_zh.html / index.html）与素材、下载文件
 artworks/landscape-in-hand/  可在线体验的《掌中山水》作品（自带 p5.js / MediaPipe 依赖）
@@ -21,7 +21,7 @@ CNAME                     自定义域名 naoziyichou.xin
 
 | 章节 | 锚点 | 内容 |
 | --- | --- | --- |
-| 首页 | `#home` | 一句话定位、当前状态、概念板配图 |
+| 首页 | `#home` | 一句话定位、当前状态、实机画面配图 |
 | 作品 | `#work` | Following the Scent、掌中山水，以及两件暂未公开的作品 |
 | 方法 | `#method` | 限制 → 工具 → 过程 → 结果 → 反思；AI 与我的分工 |
 | 关于 | `#about` | 个人简介、关键词、事实卡 |
