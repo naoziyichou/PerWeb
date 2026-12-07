@@ -564,6 +564,7 @@ h1 {
 .feedback-grid h3 { margin-top: 0; }
 .feedback-list { padding-left: 22px; }
 .feedback-list li { margin: 16px 0; color: var(--ink-soft); }
+.feedback-extra { margin-top: 30px; }
 
 /* About ----------------------------------------------------------------- */
 
