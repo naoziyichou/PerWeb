@@ -1,1 +1,369 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Following the Scent — Latest Build</title><style>body{background:#faf4db;color:#29392d;font:18px/1.7 system-ui;margin:0}main{max-width:1000px;margin:40px auto;padding:24px}h1{font-size:clamp(40px,8vw,76px);line-height:1.1}h2{margin-top:2em}img{width:100%;border-radius:8px}a{color:inherit}.zh{color:#667266}figure{margin:30px 0}figcaption{font-size:15px}li{margin:15px 0}</style><main><a href="../../index.html">← Chen Yang / 陈阳</a><p>Godot 4.7.2 · Windows · 7 December 2026</p><h1>Following the Scent</h1><p>Each sniff gives you a direction. The next move is yours.</p><p class="zh">一个寻找者，三个躲藏者。嗅闻给出方向，下一步由你决定。</p><p>A single-player dog hide-and-seek game: choose SEEK or HIDE. Rule-based AI controls the other three dogs. / 单人狗狗捉迷藏，可扮演寻找者或躲藏者，其余三只狗由规则AI控制。</p><figure><img src="courtyard.webp" width="1440" height="1050" alt="Latest courtyard with paths, grouped cover and open doorways"><figcaption>Actual Godot overview render, 7 December. / 12月7日Godot实际渲染。</figcaption></figure><h2>More ways through / 更多穿行路线</h2><p>Each shed has two usable doorways. The central house is hollow with open front and rear doors. Players can cross in either direction. Hedges, tree groups, flowerbeds and benches divide the open space while keeping connected routes.</p><p class="zh">两个棚屋各有两个门洞，中央房屋已中空，前后大门敞开，可双向穿行。绿篱、树丛、花坛和长椅划分空地，同时保留连通路线。</p><figure><img src="house.webp" width="1440" height="1050" alt="Open front doors with a clear view through the house to its rear exit"><figcaption>Front-to-back passage with matching collision. / 前后门洞真正贯通，碰撞同步开放。</figcaption></figure><h2>How to play / 玩法</h2><ul><li>One seeker and three hiders. Hiders get 12 seconds to prepare; the seeker then has 150 seconds to catch all three. One survivor wins for the hiding team.<br>一名寻找者、三名躲藏者。准备12秒，搜索150秒；抓到三名躲藏者即寻找者胜，任一躲藏者存活即躲藏方胜。</li><li>Seeker: Space or E gives a direction towards one uncaught hider for 2 seconds, followed by a 10-second cooldown. No distance, identity or trail.<br>寻找者：Space或E嗅闻，给出一名未被抓获的躲藏者方向，持续2秒，冷却10秒；不显示距离、身份或气味路径。</li><li>Hider: Q gives a 3-second visual cloak with a 30-second cooldown. Hiders cannot sniff. Sniffing and capture still work during the cloak.<br>躲藏者：Q视觉隐身3秒，冷却30秒；没有嗅闻能力，隐身仍可被嗅闻和抓捕。</li><li>WASD moves, mouse looks, Shift sprints while stamina lasts, Esc pauses.<br>WASD移动，鼠标看向，Shift冲刺消耗体力，Esc暂停。</li></ul><h2>Design and progress / 设计与进展</h2><p>I replaced scent trails with a direction hint so players must choose a route. The course version uses one human and three AI dogs; multiplayer remains a future extension. The soft palette and procedural paper-like forms keep the environment consistent.</p><p class="zh">用方向提示代替气味路径，让玩家自己选路。课程版采用一人加三只AI狗，多人联机留待后续扩展；柔和色板与程序化纸艺形体保持视觉统一。</p><h2>Checks and next steps / 验证与下一步</h2><p>The exported Windows build passes 48 automated rule checks. Capsule sweeps verify both directions through the house. All eleven original hiding places remain reachable. These verify code behaviour; a participant playtest has not been conducted. The new routes still need player testing.</p><p class="zh">导出的Windows版通过48项自动规则检查，已验证角色尺寸碰撞体双向穿屋、原有11个藏点可达。自动检查不能替代真人体验测试，真人试玩尚未进行。</p><p>AI assisted with code, tests, art construction and documentation. I chose the rules, information limits, visual direction and course scope.<br>AI协助实现、检查、美术构建和文档；我负责规则、信息边界、美术方向和课程范围。</p><p>Windows game and presentation materials are included in the December 8 course delivery.<br>Windows游戏及英文演讲稿已整理进12月8日课程交付包。</p></main></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#faf4db" />
+<meta name="description" content="A single-player dog hide-and-seek game. Choose to seek or hide, with AI controlling the other three dogs. Each sniff gives a brief direction hint." />
+<title>Following the Scent — Course Project</title>
+<link rel="alternate" hreflang="en" href="index.html" />
+<link rel="alternate" hreflang="zh-CN" href="index_zh.html" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#home" aria-label="Following the Scent — back to top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Following the Scent</span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#home">Home</a>
+      <a href="#project">Project</a>
+      <a href="#visual-journey">Visual Journey</a>
+      <a href="#idea-presentation">Idea Presentation</a>
+      <a href="#working-log">Working Log</a>
+      <a href="#feedback">Feedback</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="language-switch" role="group" aria-label="Language">
+      <a href="index.html" lang="en" hreflang="en" aria-current="page">English</a>
+      <a href="index_zh.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HOME -->
+  <section id="home" class="section hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">AIM3193 · Course Project · December 2026</p>
+        <h1>Following<br /><em>the Scent</em><span class="dot">.</span></h1>
+        <p class="lede">Each sniff gives you a direction. The next move is yours.</p>
+        <p class="intro">A single-player dog hide-and-seek game with one seeker and three hiders. Choose either role, with AI controlling the other three dogs. Sniff for a direction hint, then choose where to search.</p>
+        <div class="status-row" role="list">
+          <span role="listitem">Single-player prototype</span>
+          <span role="listitem">1 player + 3 AI dogs</span>
+          <span role="listitem">Made in Godot · Windows</span>
+        </div>
+        <div class="hero-actions">
+          <a class="button" href="#project">Watch the demo</a>
+          <a class="button ghost" href="#working-log">See the progress</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="assets/hero_start.png" width="1280" height="720" alt="Start screen with buttons to choose SEEK or HIDE." />
+        <figcaption>Choose whether to seek or hide before the round starts.</figcaption>
+      </figure>
+    </div>
+    <div class="wrap hero-foot">
+      <span>One seeker, three hiders · website updated 7 December 2026</span>
+      <span>Scroll to see the game and how it was made ↓</span>
+    </div>
+  </section>
+
+  <!-- PROJECT -->
+  <section id="project" class="section">
+    <div class="wrap">
+      <p class="kicker">01 / Project</p>
+      <h2>Sniff for a clue.<br />Choose where to <em>look next</em>.</h2>
+      <p class="section-intro">This 90-second video shows how to choose a role, use the sniff hint and catch a dog. The captions explain the main rules.</p>
+
+      <div class="decision"><h3>7 December update: a courtyard with routes through buildings</h3><p>The sheds now have two usable doorways each. The main house is hollow with aligned front and rear doors. Hedges, tree groups, flowerbeds and benches divide the open space. Passage and reachability checks passed; player experience still needs testing.</p><p>Both roles can sprint with Shift. Hiders use Q for a three-second visual cloak with a thirty-second cooldown; sniffing and capture still work. Only the seeker can sniff with Space or E.</p><p><a class="button" href="files/Windows_Game_2026-12-07.zip" download>Download Windows game · 7 December</a> <a class="text-link" href="files/Following_the_Scent_Presentation_EN.md">Presentation script</a></p></div><div class="shot-grid"><figure><img src="assets/courtyard_pass3.png" width="1440" height="1050" loading="lazy" alt="Latest courtyard, 7 December: grouped cover and connected paths."><figcaption>Latest courtyard, 7 December: grouped cover and connected paths.</figcaption></figure><figure><img src="assets/barn_through_pass3.png" width="1440" height="1050" loading="lazy" alt="Front and rear house doors are open; the room can be crossed in both directions."><figcaption>Front and rear house doors are open; the room can be crossed in both directions.</figcaption></figure></div>
+<div class="video-block">
+        <div class="video-frame">
+          <video controls preload="metadata" poster="media/poster.png" playsinline>
+            <source src="media/demo_90s.mp4" type="video/mp4" />
+            <p>Your browser cannot play this video. <a href="media/demo_90s.mp4">Download the 90-second video</a>.</p>
+          </video>
+        </div>
+        <p class="video-caption">Earlier build footage, recorded on 4 December; it predates the new courtyard, sprint and cloak. Latest images are below. Some shots use a scripted demo to show the rules. The edit includes still images and slow motion. This video has no sound; the game has three temporary sound effects.</p>
+        <p class="video-download"><a href="media/demo_90s.mp4" download>Download the 90-second video (4.9 MiB) →</a></p>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <h3>How to play</h3>
+          <table class="rules">
+            <tbody>
+              <tr><th>Choose a role</th><td>Seek three AI dogs, or hide with two AI teammates while an AI seeker looks for you.</td></tr>
+              <tr><th>Time</th><td>The hiders get 12 seconds to prepare. The seeker then has 150 seconds to find them.</td></tr>
+              <tr><th>Sniff</th><td>One of eight directions lights up for 2 seconds. Wait 10 seconds before sniffing again.</td></tr>
+              <tr><th>Win the round</th><td>The seeker must catch all three hiders before time runs out. If any hider remains, the hiding team wins.</td></tr>
+              <tr><th>Catch a dog</th><td>Get within 1.1 metres, with no wall or other cover between you and the dog.</td></tr>
+              <tr><th>Map</th><td>A small village, 56 × 44 metres, with 11 hiding places.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>What the sniff hint tells you</h3>
+          <ul class="checklist">
+            <li>It gives a direction, without a distance.</li>
+            <li>It does not say which dog it has picked.</li>
+            <li>There is no minimap or trail to follow.</li>
+            <li>The sniff sound does not point to the target.</li>
+          </ul>
+          <p class="note">The AI seeker uses the same sniff hint. It also checks places where it last saw a dog. AI hiders move away when the seeker is visible nearby or very close.</p>
+          <p class="note">The Windows game is in the delivery folder with this website.</p>
+          <h3>Still to improve</h3>
+          <ul class="checklist muted">
+            <li>After you are caught, you can watch the seeker. There are no other viewing controls yet.</li>
+            <li>Three temporary sound effects; no music yet.</li>
+            <li>The Windows version works on the development laptop. It still needs a test on another computer.</li>
+            <li>Multiplayer is planned for the final-year project.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="shot-grid">
+        <figure>
+          <img src="assets/seeker_search.png" width="1280" height="720" loading="lazy" alt="Orange seeker dog, green cover and a direction compass." />
+          <figcaption>Seeker view. The camera follows the dog. Walls and bushes can hide other dogs.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/sniff_burst.png" width="1280" height="720" loading="lazy" alt="Paper flecks around the dog’s nose while sniffing." />
+          <figcaption>Paper flecks appear around the nose when sniffing. The direction hint is shown on the compass.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/hider_hud.png" width="1280" height="720" loading="lazy" alt="Blue hider dog with the round timer and team count." />
+          <figcaption>Hider view. Watch the time, the team count and the warning when the seeker gets close.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/map_overview.png" width="1280" height="720" loading="lazy" alt="Overhead view of the village, cover and pond." />
+          <figcaption>The village from above, showing the cover and eleven hiding places.</figcaption>
+        </figure>
+      </div>
+
+      <div class="controls">
+        <h3>Controls</h3>
+        <dl>
+          <div><dt>WASD</dt><dd>move in the direction shown by the camera</dd></div>
+          <div><dt>Mouse</dt><dd>look around</dd></div>
+          <div><dt>Space</dt><dd>sniff while seeking</dd></div>
+          <div><dt>Shift</dt><dd>sprint while stamina lasts</dd></div><div><dt>Q</dt><dd>cloak while hiding; 3 seconds, 30-second cooldown</dd></div><div><dt>Esc</dt><dd>pause, restart, change role or quit</dd></div>
+          <div><dt>1 / 2</dt><dd>choose a role on the start screen</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISUAL JOURNEY -->
+  <section id="visual-journey" class="section alt">
+    <div class="wrap">
+      <p class="kicker">02 / Visual Journey</p>
+      <h2>From a test map to a <em>small village</em>.</h2>
+      <p class="section-intro">Five steps in development. I started with simple shapes to try the rules, then worked on the map, characters and colours.</p>
+
+      <ol class="timeline">
+        <li>
+          <div class="t-date">2026-11-01</div>
+          <div class="t-body">
+            <h3>First playable version</h3>
+            <p>A 38 × 30 metre test map with one AI hider. This version added movement, sniffing, catching and a round timer. It passed 29 automated rule checks.</p>
+            <img src="assets/greybox_search.png" width="1280" height="720" loading="lazy" alt="Early test map made with simple blocks." />
+          </div>
+        </li>
+        <li>
+          <div class="t-date">2026-11-09</div>
+          <div class="t-body">
+            <h3>Play as the hider too</h3>
+            <p>An AI seeker made it possible to play as a hider. It checks hiding places, uses the sniff hint and follows dogs it can see. When it loses sight of a dog, it checks the last place it saw it.</p>
+          </div>
+        </li>
+        <li>
+          <div class="t-date">2026-11-16</div>
+          <div class="t-body">
+            <h3>More space and a role choice</h3>
+            <p>The map grew to 56 × 44 metres with eleven hiding places. A start screen let the player choose a role. The AI also gained more varied hiding choices and a way to avoid recently used spots.</p>
+            <img src="assets/map_overview.png" width="1280" height="720" loading="lazy" alt="Overhead view of the larger village map." />
+          </div>
+        </li>
+        <li>
+          <div class="t-date">2026-11-17</div>
+          <div class="t-body">
+            <h3>Colours and movement</h3>
+            <p>A soft colour palette brings the map and menus together: cream backgrounds, green cover, blue hiders and an orange seeker. The compass uses yellow to highlight the sniff direction.</p>
+            <div class="t-pair">
+              <img src="assets/art_before.png" width="1280" height="720" loading="lazy" alt="Early map before the colour update." />
+              <img src="assets/hero_start.png" width="1280" height="720" loading="lazy" alt="Start screen using the updated colours." />
+            </div>
+            <p class="note">Left: an early test map. Right: the updated start screen and colour palette.</p>
+            <h4>Movement made in code</h4>
+            <p>The dogs are built from simple 3D shapes. Code makes them breathe, bounce, wag their tails and lower their noses to sniff. Small paper flecks appear during sniffing and catching. Player and AI dogs use the same animation system.</p>
+            <img src="assets/procedural_run.png" width="1280" height="720" loading="lazy" alt="Orange dog running, with a moving tail and paper flecks." />
+          </div>
+        </li>
+        <li>
+          <div class="t-date">2026-12-04</div>
+          <div class="t-body">
+            <h3>Three hiders and team results</h3>
+            <p>The game now has three hiders. AI teammates choose different hiding spots and try to stay apart. Yellow, pink and green collars help tell them apart. The seeker must catch all three to win. If you are caught while hiding, you can watch the seeker as your team keeps playing. Three temporary sound effects were also added.</p>
+            <img src="assets/hider_hud.png" width="1280" height="720" loading="lazy" alt="Hider view showing the three-dog team and different collar colours." />
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- IDEA PRESENTATION -->
+  <section id="idea-presentation" class="section">
+    <div class="wrap">
+      <p class="kicker">03 / Idea Presentation</p>
+      <h2>Turning the idea into a <em>playable game</em>.</h2>
+      <p class="section-intro">The October plan included multiplayer. For the course version, I focused on one player with AI so I could build and check the main rules first. The main idea stayed the same: use a direction hint to decide where to search.</p>
+
+      <div class="compare">
+        <div class="compare-card was">
+          <h3>October plan</h3>
+          <ul>
+            <li>One seeker and three hiders.</li>
+            <li>One to four players, with AI filling empty roles.</li>
+            <li>Four people playing together on a local network.</li>
+            <li>A village map with cover and hiding spots.</li>
+            <li>Early drawings and a written design plan.</li>
+          </ul>
+        </div>
+        <div class="compare-card now">
+          <h3>Current version</h3>
+          <ul>
+            <li>One player chooses a role; AI controls the other three dogs.</li>
+            <li>Team results, a camera to watch after capture, and three temporary sounds.</li>
+            <li>Multiplayer planned for the final-year project.</li>
+            <li>A 56 × 44 metre map with eleven hiding places.</li>
+            <li>A consistent visual style, role choice and animated dogs.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="compare-figures">
+        <figure>
+          <img src="assets/concept_board_october.png" width="1586" height="992" loading="lazy" alt="October drawings of sniffing, coloured trails and two dogs meeting." />
+          <figcaption>October drawing: coloured trails show where a smell might lead.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/hero_start.png" width="1280" height="720" loading="lazy" alt="Current start screen with two role choices." />
+          <figcaption>Current game: a brief direction hint, followed by a ten-second wait.</figcaption>
+        </figure>
+      </div>
+
+      <div class="decision">
+        <h3>Why I changed the plan</h3>
+        <p><strong>A direction hint instead of a trail.</strong> I wanted players to choose their own route. The hint gives them a place to start without showing an exact path.</p>
+        <p><strong>One player with AI first.</strong> I kept the four dogs and both playable roles. Using AI for the other roles let me focus on the game rules before adding multiplayer.</p>
+        <p><strong>Multiplayer as the next stage.</strong> The plan discussed with the tutor is to build a single-player course version, then extend it for the final-year project.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKING LOG -->
+  <section id="working-log" class="section alt">
+    <div class="wrap">
+      <p class="kicker">04 / Working Log</p>
+      <h2>What I tried,<br />and what I <em>changed</em>.</h2>
+      <p class="section-intro">These notes record the work, problems and changes. Two weekly logs are available as PDFs, with a later review linked below.</p>
+
+      <div class="log-grid">
+        <article class="log-card">
+          <p class="log-date">Week 10 · 17 November 2026</p>
+          <h3>More space and more hiding choices</h3>
+          <p>Playing the early version showed three problems: a small map, repeated hiding spots and no role choice. I enlarged the map, changed how AI picks a spot and added a start screen.</p>
+          <a class="text-link" href="files/Working_Log_Week10_2026-11-17.pdf">Download Week 10 log (PDF) →</a>
+        </article>
+        <article class="log-card">
+          <p class="log-date">Week 11 · 24 November 2026</p>
+          <h3>Short studies of movement and sniffing</h3>
+          <p>For the Video Art 02 and Interactive Art 02 assignments, I made a short video of the dogs moving and a step-by-step recording of sniffing. The main game rules stayed the same.</p>
+          <a class="text-link" href="files/Working_Log_Week11_2026-11-24.pdf">Download Week 11 log (PDF) →</a>
+        </article>
+        <article class="log-card">
+          <p class="log-date">4 December 2026</p>
+          <h3>Three hiders, team results and sound</h3>
+          <p>The game grew to three hiders with different hiding spots and team results. I also added a camera to watch after capture and three temporary sounds. The current version passes 48 automated checks of its rules.</p>
+          <a class="text-link" href="files/Closeout_2026-12-04.md">Read the build review →</a>
+        </article>
+      </div>
+
+      <div class="fixes">
+        <h3>A later fix: hiding dogs can escape</h3>
+        <p>A review found that AI hiders stopped checking for danger after reaching a hiding place. I fixed this so they could move away when the seeker approached. Five extra checks cover the change, including moving towards the new hiding spot.</p>
+        <h3>Three earlier changes</h3>
+        <ol>
+          <li><strong>Choose a role.</strong> The game used to start as the seeker every time. The start screen now lets you seek or hide.</li>
+          <li><strong>More room to search.</strong> The first map felt too small during my own playthroughs. It grew from 38 × 30 to 56 × 44 metres, with eleven hiding places.</li>
+          <li><strong>More varied hiding spots.</strong> AI chooses from several good options and avoids recently used spots. I also corrected an earlier explanation of why choices repeated; the technical review records the correction.</li>
+        </ol>
+      </div>
+
+      <p class="note">Automated checks cover the rules, hiding choices, escape behaviour, starting positions and role selection. They check how the code runs. The next step is to see how other people play.</p>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback" class="section">
+    <div class="wrap">
+      <p class="kicker">05 / Feedback</p>
+      <h2>What I learned,<br />and what I will <em>test next</em>.</h2>
+
+      <!-- Editable before 12/8: if the 24 November consultation produced notes,
+           add them here as a third card and link the response to a build change. -->
+      <div class="feedback-grid">
+        <article>
+          <h3>What led to changes</h3>
+          <ol class="feedback-list">
+            <li><strong>My own playthroughs, 16 November.</strong> These led to the bigger map, more varied hiding choices and a screen for choosing a role.</li>
+            <li><strong>Tutor discussion, 27 October.</strong> We agreed on two stages: a single-player course version, then a larger final-year project with its own records and report.</li>
+            <li><strong>A separate AI experiment in Week 7.</strong> I tried a local language model 30 times. Its answers followed the requested format, but it made different choices for the same scene. This stayed a separate experiment. The dogs in the game use rules written in code.</li>
+          </ol>
+        </article>
+        <article>
+          <h3>Next: ask new players to try it</h3>
+          <p>I plan to ask three or four people to try both roles without explaining the sniff hint first. Consent forms, observation notes, interview questions and a game-event recorder are ready.</p>
+          <p>This playtest has not happened yet. I want to see whether players understand the direction hint, how they choose a route, and whether the round feels too easy or too hard.</p>
+          <p class="note">The next changes will be based on what players do and say during the test.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section alt">
+    <div class="wrap about-grid">
+      <div>
+        <p class="kicker">06 / About</p>
+        <h2>My work,<br />with <em>AI help</em>.</h2>
+        <p>I am Chen Yang, and I made this project for AIM3193 at BNBU. The game uses Godot 4.7.2 and GDScript. The dogs, buildings and movement are made in code. The menus and map share a consistent set of colours.</p>
+        <p><strong>Where AI helped.</strong> An AI assistant helped write much of the game code, build tests and make recording and document tools. It also drafted text and ran the separate local-model experiment, whose design I reviewed.</p>
+        <p><strong>My decisions.</strong> I chose the rules, what sniffing should reveal, the visual style and what to finish for the course. The code and text were checked against the game and test logs.</p>
+        <p><strong>Next steps.</strong> Run the player test and try the Windows version on another computer. For the final-year project, I plan to add multiplayer and AI that remembers earlier events, then compare versions with more players.</p>
+      </div>
+      <aside class="facts">
+        <h3>Project facts</h3>
+        <dl>
+          <div><dt>Version</dt><dd>Windows prototype</dd></div>
+          <div><dt>Engine</dt><dd>Godot 4.7.2 · GDScript</dd></div>
+          <div><dt>Checks</dt><dd>48 automated rule checks</dd></div>
+          <div><dt>Players</dt><dd>1 player + 3 AI dogs</dd></div>
+          <div><dt>Sound</dt><dd>3 temporary sound effects</dd></div>
+          <div><dt>Course</dt><dd>AIM3193</dd></div>
+        </dl>
+        <p class="sig">Chen Yang · 2330031033<br />AIM3193 Teaching Living Studio · BNBU</p>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>Following the Scent · Course project · December 2026.</span>
+    <span><a href="#home">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>

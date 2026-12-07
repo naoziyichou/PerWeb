@@ -340,6 +340,8 @@ figure figcaption {
   letter-spacing: 0.06em;
 }
 .project-head h3 { margin: 0; }
+.p-project-link { margin: 6px 0 2px; }
+.p-project-link .p-link { margin-top: 0; font-size: 13.5px; }
 .p-sub {
   margin-top: 4px;
   font-size: 13.5px;
