@@ -671,3 +671,19 @@ h1 {
   .rules th, .rules td { display: block; border-top: 0; padding: 2px 0; }
   .rules tr { display: block; padding: 10px 0; border-top: 1px solid var(--line); }
 }
+
+/* Link back to the personal site ---------------------------------------- */
+.back-bar {
+  background: var(--paper-3);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.back-link {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+.back-link:hover { color: var(--ink); text-decoration: underline; }
