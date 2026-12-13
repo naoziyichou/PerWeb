@@ -35,6 +35,8 @@ CNAME                     自定义域名 naoziyichou.xin
 
 **《8号诊所》的图**：三张实机截图来自 Unity 工程 `Captures/`（`rule_board_refined_front.png` 裁掉四周空墙，`PPT_Anomalies/A01_Normal.png` 与 `A01_Anomaly.png` 是固定机位的正常/异常对照），转成 1000×562 的 webp 存在 `site/assets/img/bhd-*.webp`。工程里的 `audit_*.png` 是内部审查图，不往站上放。413 MB 的 Windows 包不挂在站点上，卡片里写明「需要可以单给」。
 
+**《8号诊所》的录像**：源文件是 `final\Clinic No.8 课堂展示\Clinic No.8 课堂展示.mp4`（1920×1080、HEVC、1 分 52 秒的窗口录屏）。上站版 `site/assets/video/clinic-no-8-walkthrough.mp4` 用 ffmpeg 裁掉窗口标题栏和任务栏（`crop=1896:972:12:48`），缩到 1280 宽、H.264 约 900kbps，约 13 MB；`<video>` 用 `preload="metadata"` 加封面图 `bhd-walkthrough-poster.webp`（取自开场主菜单），不点播放基本不占流量。重新转码时注意这台机器上没有 libx264，要用 `h264_nvenc`（剪映自带的那份 ffmpeg 里只有硬件编码器）。
+
 **小东西**：不够格占一张主卡片的练习放作品区末尾的 `.mini-shelf`（锚点 `#small-pieces`，两列小卡片，一张 120×80 缩略图加两行字）。现在里面只有《掌中山水》；要再加，复制一个 `<li>` 整块即可，两张卡会自动并排。
 
 **《风轮之旅》详情页**：中文 `artworks/wheel-of-the-wind/index_zh.html`（已按英文版校订），英文 `artworks/wheel-of-the-wind/index.html`（Copyedited 版）。两份都是单文件、图片与视频内嵌；改哪一版就改对应文件，不要互相覆盖。
