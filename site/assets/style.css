@@ -482,6 +482,62 @@ figure figcaption {
   font-size: 14px;
 }
 
+/* 小东西 ---------------------------------------------------------------- */
+
+.mini-shelf {
+  margin-top: 46px;
+  padding-top: 26px;
+  border-top: 1px dashed var(--line-strong);
+}
+.mini-shelf h3 { font-size: 20px; }
+.mini-intro {
+  margin-top: 8px;
+  max-width: 60ch;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.mini-grid {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.mini-item {
+  display: flex;
+  gap: 14px;
+  height: 100%;
+  padding: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--paper-2);
+  text-decoration: none;
+}
+.mini-item:hover { background: var(--straw-soft); }
+.mini-item img {
+  flex: 0 0 auto;
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.mini-text { min-width: 0; }
+.mini-item h4 { font-size: 16px; line-height: 1.3; }
+.mini-item p {
+  margin-top: 5px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.mini-tag {
+  display: inline-block;
+  margin-top: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  border-bottom: 2px solid var(--straw);
+}
+
 .project-video {
   display: block;
   width: 100%;
@@ -662,6 +718,7 @@ a.contact-card:hover { background: var(--straw-soft); }
   .hero-grid { grid-template-columns: 1fr; gap: 40px; }
   .hero-figure { transform: none; }
   .project-body { grid-template-columns: 1fr; gap: 24px; }
+  .mini-grid { grid-template-columns: 1fr; }
   .loop { grid-template-columns: repeat(2, 1fr); }
   .roles, .project-grid, .shot-grid { grid-template-columns: 1fr; }
   .about-grid { grid-template-columns: 1fr; gap: 34px; }
@@ -693,6 +750,7 @@ a.contact-card:hover { background: var(--straw-soft); }
   main section[id], main [id] { scroll-margin-top: 20px; }
   .project-body { padding: 20px; }
   .project-extra { padding: 4px 20px 24px; }
+  .mini-item img { width: 92px; height: 64px; }
   .loop { grid-template-columns: 1fr; }
   .p-meta > div { grid-template-columns: 74px 1fr; }
 }

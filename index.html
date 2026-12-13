@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#faf4db" />
 <title>陈阳 · 探索记录 / Chen Yang — a working notebook</title>
 <meta name="description" content="陈阳的个人网站：动画与互动媒体背景，AI 工具链探索者。作品包括《Following the Scent》《掌中山水》《风轮之旅》《刺桐旧梦》，以及参与制作的 Steam 游戏《星火燎原》。" />
-  <link rel="stylesheet" href="site/assets/style.css?v=20261213b" />
+  <link rel="stylesheet" href="site/assets/style.css?v=20261213c" />
 </head>
 <body>
 <a class="skip-link" href="#main"><span class="zh">跳到正文</span><span class="en" lang="en">Skip to content</span></a>
@@ -54,7 +54,7 @@
         </p>
         <div class="status-row" role="list">
           <span role="listitem"><span class="zh">BNBU · 动画与互动媒体</span><span class="en" lang="en">BNBU · Animation &amp; Interactive Media</span></span>
-          <span role="listitem"><span class="zh">4 件个人作品 · 1 段实习</span><span class="en" lang="en">4 personal projects · 1 internship</span></span>
+            <span role="listitem"><span class="zh">3 件主作品 · 1 段实习</span><span class="en" lang="en">3 main pieces · 1 internship</span></span>
         </div>
         <div class="hero-actions">
           <a class="button" href="#work"><span class="zh">看作品</span><span class="en" lang="en">See the work</span></a>
@@ -87,8 +87,8 @@
     <div class="wrap">
       <p class="kicker">01 / <span class="zh">作品</span><span class="en" lang="en">Work</span></p>
       <h2 class="work-heading">
-        <span class="zh">四件作品，一段实习：把想法<em>推到能跑</em>。</span>
-        <span class="en" lang="en">Four pieces and one internship, each pushed <em>until it runs</em>.</span>
+        <span class="zh">三件作品，一段实习：把想法<em>推到能跑</em>。</span>
+        <span class="en" lang="en">Three pieces and one internship, each pushed <em>until it runs</em>.</span>
       </h2>
       <p class="section-intro">
         <span class="zh">这里不展示「完整成品」。个人项目按「限制 → 工具 → 过程 → 结果 → 反思」写，写清楚它现在能跑什么、还不能跑什么；团队项目只写我参与的部分。概念图、参考截图与实机画面分开标注。</span>
@@ -159,70 +159,9 @@
         </div>
       </article>
 
-      <article class="project" id="landscape-in-hand">
-        <div class="project-head">
-          <span class="p-index">02</span>
-          <div>
-            <h3>掌中山水 · Landscape in Hand</h3>
-            <p class="p-sub"><span class="zh">可在线塑形的粒子山水 · p5.js + MediaPipe</span><span class="en" lang="en">A particle landscape you can sculpt · p5.js + MediaPipe</span></p>
-          </div>
-          <span class="chip cool"><span class="zh">网络艺术 · 在线可玩</span><span class="en" lang="en">Net art · playable</span></span>
-        </div>
-        <div class="project-body">
-          <div class="p-text">
-            <p class="p-lead">
-              <span class="zh">捏起一座山，留下一片水。</span>
-              <span class="en" lang="en">Pinch a mountain; leave a lake behind.</span>
-            </p>
-            <dl class="p-meta">
-              <div>
-                <dt><span class="zh">我的角色</span><span class="en" lang="en">My role</span></dt>
-                <dd><span class="zh">互动设计 · 手势映射 · 视觉方向 · AI 辅助实现</span><span class="en" lang="en">Interaction design, gesture mapping, visual direction, AI-assisted implementation</span></dd>
-              </div>
-              <div>
-                <dt><span class="zh">工具</span><span class="en" lang="en">Tools</span></dt>
-                <dd>p5.js · MediaPipe Hands · WebGL</dd>
-              </div>
-            </dl>
-            <ul class="p-notes">
-              <li>
-                <strong><span class="zh">限制</span><span class="en" lang="en">Limit</span></strong>
-                <span class="zh">只能在浏览器里跑；没有摄像头的人也必须能用。</span>
-                <span class="en" lang="en">Browser only, and it has to work for someone without a camera.</span>
-              </li>
-              <li>
-                <strong><span class="zh">做法</span><span class="en" lang="en">Approach</span></strong>
-                <span class="zh">画面背后镜像摄像头，让身体成为作品的一部分；捏合抓取，上移造山、下移成谷，松开保留。</span>
-                <span class="en" lang="en">The camera feed is mirrored behind the terrain so the body becomes part of the piece; pinch to grab, move up to raise a ridge, down to press a valley, release to keep it.</span>
-              </li>
-              <li>
-                <strong><span class="zh">结果</span><span class="en" lang="en">Result</span></strong>
-                <span class="zh">在线可玩；水面与河流随新坡度重算；没有摄像头时用鼠标塑形。</span>
-                <span class="en" lang="en">Playable online; water and rivers recalculate along the new slope; a mouse fallback sculpts the same terrain.</span>
-              </li>
-              <li>
-                <strong><span class="zh">反思</span><span class="en" lang="en">Reflection</span></strong>
-                <span class="zh">手势与画面共用同一套镜像关系，人才敢把手伸进去。</span>
-                <span class="en" lang="en">Gesture and picture sharing one mirror relationship is what makes people dare to put a hand in.</span>
-              </li>
-            </ul>
-            <a class="p-link" href="artworks/landscape-in-hand/index.html" target="_blank" rel="noopener">
-              <span class="zh">打开作品 ↗</span><span class="en" lang="en">Open the piece ↗</span>
-            </a>
-          </div>
-          <figure class="dark">
-            <img src="site/assets/img/landscape-in-hand.webp" width="1200" height="833" loading="lazy" alt="《掌中山水》画面：深色背景上由粒子等高线构成的山水，右侧是手势控制面板。" />
-            <figcaption>
-              <span class="zh">作品画面。等高线地形由粒子组成，洼地积水、河流沿坡度寻找方向。</span>
-              <span class="en" lang="en">The piece: a particle contour terrain; water settles in the hollows and rivers follow the new slope.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </article>
-
       <article class="project" id="wheel-of-the-wind">
         <div class="project-head">
-          <span class="p-index">03</span>
+          <span class="p-index">02</span>
           <div>
             <h3>《风轮之旅》Wheel of the Wind</h3>
             <p class="p-project-link">
@@ -339,7 +278,7 @@
 
       <article class="project" id="citong">
         <div class="project-head">
-          <span class="p-index">04</span>
+          <span class="p-index">03</span>
           <div>
             <h3>《刺桐旧梦》Citong</h3>
             <p class="p-sub"><span class="zh">叙事探索原型 · 侧视横向场景</span><span class="en" lang="en">A narrative exploration prototype · side-view scenes</span></p>
@@ -447,7 +386,7 @@
 
       <article class="project" id="spark-ignites">
         <div class="project-head">
-          <span class="p-index">05</span>
+          <span class="p-index">04</span>
           <div>
             <h3>星火燎原 SPARK IGNITES</h3>
             <p class="p-sub"><span class="zh">2.5D 像素 RPG · 抢先体验 · Steam</span><span class="en" lang="en">A 2.5D pixel RPG · Early Access · Steam</span></p>
@@ -504,6 +443,35 @@
           </figure>
         </div>
       </article>
+
+      <div class="mini-shelf" id="small-pieces">
+        <h3>
+          <span class="zh">小东西，一并放在这</span>
+          <span class="en" lang="en">Small pieces, kept small</span>
+        </h3>
+        <p class="mini-intro">
+          <span class="zh">这些是练习和试验，不占主作品的位置。能在线跑的直接点开。</span>
+          <span class="en" lang="en">Exercises and experiments, kept off the main shelf. Anything that runs online opens straight from here.</span>
+        </p>
+        <ul class="mini-grid">
+          <li>
+            <a class="mini-item" href="artworks/landscape-in-hand/index.html" target="_blank" rel="noopener">
+              <img src="site/assets/img/landscape-in-hand.webp" width="1200" height="833" loading="lazy" alt="《掌中山水》画面：深色背景上由粒子等高线构成的山水，右侧是手势控制面板。" />
+              <div class="mini-text">
+                <h4>掌中山水 · Landscape in Hand</h4>
+                <p>
+                  <span class="zh">浏览器里可塑形的粒子山水。捏合抓取，上移造山、下移成谷；没有摄像头就用鼠标塑形。</span>
+                  <span class="en" lang="en">A particle landscape you sculpt in the browser: pinch to grab, up to raise a ridge, down to press a valley; mouse fallback without a camera.</span>
+                </p>
+                <span class="mini-tag">
+                  <span class="zh">p5.js + MediaPipe · 可在线玩 ↗</span>
+                  <span class="en" lang="en">p5.js + MediaPipe · play online ↗</span>
+                </span>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -617,7 +585,7 @@
           <div><dt><span class="zh">工具</span><span class="en" lang="en">Tools</span></dt><dd>Godot · UE · Blender · p5.js</dd></div>
           <div><dt><span class="zh">语言</span><span class="en" lang="en">Languages</span></dt><dd><span class="zh">中文 · 英语（IELTS 6.0）</span><span class="en" lang="en">Chinese · English (IELTS 6.0)</span></dd></div>
           <div><dt><span class="zh">实习</span><span class="en" lang="en">Internship</span></dt><dd><span class="zh">游戏动画导演 · 2025</span><span class="en" lang="en">Game animation director · 2025</span></dd></div>
-          <div><dt><span class="zh">作品</span><span class="en" lang="en">Projects</span></dt><dd><span class="zh">4 件个人作品 · 1 段实习</span><span class="en" lang="en">4 personal · 1 internship</span></dd></div>
+            <div><dt><span class="zh">作品</span><span class="en" lang="en">Projects</span></dt><dd><span class="zh">主作品 3 件 · 小东西 1 件 · 1 段实习</span><span class="en" lang="en">3 main · 1 small · 1 internship</span></dd></div>
         </dl>
         <p class="sig">
           <span class="zh">陈阳 · 2330031033<br />动画与互动媒体 · BNBU</span>
@@ -677,6 +645,6 @@
   </div>
 </footer>
 
-  <script src="site/assets/site.js?v=20261213b" defer></script>
+  <script src="site/assets/site.js?v=20261213c" defer></script>
 </body>
 </html>
