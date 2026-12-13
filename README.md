@@ -8,8 +8,10 @@
 index.html                整站内容（中文 / English 双语，手写 HTML）
 site/assets/style.css     纸张质感样式（配色取自《Following the Scent》美术方向）
 site/assets/site.js       语言切换、旧地址映射、章节高亮
-site/assets/img/          页面与项目截图（首屏实机画面、掌中山水）
+site/assets/img/          页面与项目截图（首屏实机画面、四件个人项目、星火燎原官方图）
+site/assets/video/        风轮之旅 84 秒展示片
 artworks/following-the-scent/  完整项目页（index_zh.html / index.html）与素材、下载文件
+artworks/wheel-of-the-wind/   《风轮之旅》完整详情页（index_zh.html 中文 / index.html English；单文件内嵌图片与视频）
 artworks/landscape-in-hand/  可在线体验的《掌中山水》作品（自带 p5.js / MediaPipe 依赖）
 CNAME                     自定义域名 naoziyichou.xin
 .nojekyll                 关闭 Jekyll 处理
@@ -22,14 +24,16 @@ CNAME                     自定义域名 naoziyichou.xin
 | 章节 | 锚点 | 内容 |
 | --- | --- | --- |
 | 首页 | `#home` | 一句话定位、当前状态、实机画面配图 |
-| 作品 | `#work` | Following the Scent、掌中山水，以及两件暂未公开的作品 |
+| 作品 | `#work` | Following the Scent、掌中山水、风轮之旅、刺桐旧梦，以及实习参与的星火燎原 |
 | 方法 | `#method` | 限制 → 工具 → 过程 → 结果 → 反思；AI 与我的分工 |
 | 关于 | `#about` | 个人简介、关键词、事实卡 |
 | 联系 | `#contact` | 邮箱、GitHub、站点 |
 
 **双语怎么改**：每一段都是 `<span class="zh">…</span><span class="en" lang="en">…</span>` 配对，改中文只动 `.zh`，改英文只动 `.en`，两边都要保留。
 
-**临时撤下作品**：把对应的 `<article class="project">` 整块注释掉，再在「另外两件」区域补一张 `.unpub-card`——目前《风轮之旅》《刺桐旧梦》就是这样处理的（课程提交期内不公开）。
+**新增作品**：复制一个 `<article class="project">` 整块，改 `id`、序号、标题、图片与文案；四件个人项目的序号为 01–04，实习项目是 05。新增后同步首页状态、关于页「作品」数字和本文件的章节表。
+
+**《风轮之旅》详情页**：中文 `artworks/wheel-of-the-wind/index_zh.html`（已按英文版校订），英文 `artworks/wheel-of-the-wind/index.html`（Copyedited 版）。两份都是单文件、图片与视频内嵌；改哪一版就改对应文件，不要互相覆盖。
 
 ## 本地预览
 
@@ -49,6 +53,7 @@ npx serve .
 
 ## 口径
 
-- 所有作品都写成「可演示原型」，不写「最终成品」。
+- 所有个人作品都写成「可演示原型」，不写「最终成品」。
 - 概念板、参考截图与实机画面分开标注。
-- 没有试玩数据的地方不写结论；课程提交期内两件作品保持未公开。
+- 《星火燎原》是团队项目，只写实习期间参与的部分（剧情场面调度、任务触发点、道具与镜头设计），整体设计归团队；官方宣传图来自 [Steam 商店页](https://store.steampowered.com/app/3864890/)，仅用于说明参与项目。
+- 没有试玩数据的地方不写结论。

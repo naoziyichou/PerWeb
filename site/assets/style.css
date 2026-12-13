@@ -166,6 +166,9 @@ html[data-lang="en"] .zh { display: none !important; }
 .section.alt { background: var(--paper-3); }
 .section > .wrap > * + * { margin-top: 22px; }
 
+/* 锚点跳转时给吸顶导航留出位置 */
+main section[id], main [id] { scroll-margin-top: 84px; }
+
 .kicker {
   margin: 0;
   font-size: 12px;
@@ -319,6 +322,8 @@ figure figcaption {
 
 /* 作品 ------------------------------------------------------------------ */
 
+.work-heading { max-width: 34ch; }
+
 .project {
   margin-top: 44px;
   border: 1px solid var(--line-strong);
@@ -436,22 +441,62 @@ figure figcaption {
 }
 .p-link:hover { border-color: var(--terracotta); }
 
-.unpublished { margin-top: 22px; }
-.unpublished h3 { margin-bottom: 4px; }
-.unpub-grid {
+/* 作品扩展案例 ---------------------------------------------------------- */
+
+.project-extra {
+  padding: 4px 28px 30px;
+  border-top: 1px solid var(--line);
+}
+.project-extra > * + * { margin-top: 18px; }
+.project-extra h4 { font-size: 20px; margin: 30px 0 0; }
+.project-extra h4:first-child { margin-top: 20px; }
+.project-extra p { max-width: 76ch; color: var(--ink-soft); }
+.project-extra .note { color: var(--muted); }
+
+.project-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  margin-top: 16px;
+  gap: 28px;
 }
-.unpub-card {
-  padding: 20px 22px;
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius);
-  background: transparent;
+.project-grid h4 { margin-top: 0; }
+
+.p-link-row { margin-top: 18px; }
+.p-link-row .p-link { margin-top: 0; }
+
+.p-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
 }
-.unpub-card h4 { margin: 8px 0 6px; }
-.unpub-card p { font-size: 14px; color: var(--muted); }
+.p-list li {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+.p-list li strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.project-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: #000;
+}
+.project figure.official { border-color: rgba(78, 138, 168, 0.35); }
+
+.shot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.shot-grid figure { padding: 8px; }
+.shot-grid figcaption { font-size: 12px; }
 
 /* 方法 ------------------------------------------------------------------ */
 
@@ -617,7 +662,7 @@ a.contact-card:hover { background: var(--straw-soft); }
   .hero-figure { transform: none; }
   .project-body { grid-template-columns: 1fr; gap: 24px; }
   .loop { grid-template-columns: repeat(2, 1fr); }
-  .roles, .unpub-grid { grid-template-columns: 1fr; }
+  .roles, .project-grid, .shot-grid { grid-template-columns: 1fr; }
   .about-grid { grid-template-columns: 1fr; gap: 34px; }
   .contact-grid { grid-template-columns: 1fr; }
   .header-inner { flex-wrap: wrap; gap: 10px; }
@@ -644,7 +689,9 @@ a.contact-card:hover { background: var(--straw-soft); }
   .hero-foot { flex-direction: column; gap: 6px; }
   .project-head { flex-wrap: wrap; }
   .chip { margin-left: 0; }
+  main section[id], main [id] { scroll-margin-top: 20px; }
   .project-body { padding: 20px; }
+  .project-extra { padding: 4px 20px 24px; }
   .loop { grid-template-columns: 1fr; }
   .p-meta > div { grid-template-columns: 74px 1fr; }
 }
