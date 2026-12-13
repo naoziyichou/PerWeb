@@ -35,6 +35,8 @@ CNAME                     自定义域名 naoziyichou.xin
 
 **《风轮之旅》详情页**：中文 `artworks/wheel-of-the-wind/index_zh.html`（已按英文版校订），英文 `artworks/wheel-of-the-wind/index.html`（Copyedited 版）。两份都是单文件、图片与视频内嵌；改哪一版就改对应文件，不要互相覆盖。
 
+**样式表缓存**：`index.html` 里样式表和 `site.js` 都带版本号（当前 `?v=20261213b`）。改过这两个文件后，把版本号换成新值再提交——GitHub Pages 对每个文件都设十分钟缓存，不改版本号的话，访客在这十分钟里可能拿到「新 HTML + 旧样式」，页面会散架。
+
 ## 本地预览
 
 直接双击 `index.html` 即可（`file://` 下也能用）；起静态服务也可以：
