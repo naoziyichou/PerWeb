@@ -37,6 +37,8 @@ CNAME                     自定义域名 naoziyichou.xin
 
 **《8号诊所》的录像**：源文件是 `final\Clinic No.8 课堂展示\Clinic No.8 课堂展示.mp4`（1920×1080、HEVC、1 分 52 秒的窗口录屏）。上站版 `site/assets/video/clinic-no-8-walkthrough.mp4` 用 ffmpeg 裁掉窗口标题栏和任务栏（`crop=1896:972:12:48`），缩到 1280 宽、H.264 约 900kbps，约 13 MB；`<video>` 用 `preload="metadata"` 加封面图 `bhd-walkthrough-poster.webp`（取自开场主菜单），不点播放基本不占流量。重新转码时注意这台机器上没有 libx264，要用 `h264_nvenc`（剪映自带的那份 ffmpeg 里只有硬件编码器）。
 
+**《刺桐旧梦》的图**：主图与六张缩略图都是 Unity v2 工程 `E:\卧槽泉州\刺桐旧梦v2` 在 Play 模式下的实机截图（1920×1080，原始文件在 `E:\作品集\_shots\citong\`），缩成 1600×900 的 webp 存在 `site/assets/img/citong-*.webp`。重截时用工程里的 `Assets/Editor/SiteShots.cs`（`Unity.exe -projectPath <工程> -executeMethod SiteShots.Run`，环境变量 `SITESHOTS_OUT` 指定输出目录）。旧的九层街景合成图、黄昏光色对照图和四张 AI 概念试稿都已删除，需要时从 git 历史里取。
+
 **小东西**：不够格占一张主卡片的练习放作品区末尾的 `.mini-shelf`（锚点 `#small-pieces`，两列小卡片，一张 120×80 缩略图加两行字）。现在里面只有《掌中山水》；要再加，复制一个 `<li>` 整块即可，两张卡会自动并排。
 
 **《风轮之旅》详情页**：中文 `artworks/wheel-of-the-wind/index_zh.html`（已按英文版校订），英文 `artworks/wheel-of-the-wind/index.html`（Copyedited 版）。两份都是单文件、图片与视频内嵌；改哪一版就改对应文件，不要互相覆盖。
