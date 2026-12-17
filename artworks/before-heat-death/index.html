@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before Heat Death: Echoes · Chen Yang</title>
+<link rel="stylesheet" href="../../site/assets/style.css?v=20261213d">
+<style>.project-head h1{font-size:clamp(28px,4vw,46px);line-height:1.1;margin:0}.project-head>div{min-width:0;flex:1 1 280px}.back{font-weight:600;text-decoration:none}main.wrap{padding-bottom:60px}.project{margin:28px auto}#citong-story{scroll-margin-top:110px}</style></head>
+<body><header class="site-header"><div class="wrap header-inner">
+<a class="back zh" href="../../index.html?lang=zh#work"><span class="zh">← 陈阳 · 全部作品</span></a>
+<a class="back en" lang="en" href="../../index.html?lang=en#work">← Chen Yang · All projects</a>
+<button class="lang-switch" id="langBtn" type="button">EN</button></div></header>
+<main class="wrap"><article class="project" id="clinic-no-8">
+        <div class="project-head">
+          <span class="p-index">04</span>
+          <div>
+            <h1><span class="zh">Before Heat Death: Echoes</span><span class="en" lang="en">Before Heat Death: Echoes</span></h1>
+            <p class="p-sub"><span class="zh">第一人称空间循环观察解谜 · 灰盒原型</span><span class="en" lang="en">A first-person loop-observation puzzle · greybox prototype</span></p>
+          </div>
+          <span class="chip"><span class="zh">课程项目 · 三人团队</span><span class="en" lang="en">Course project · team of three</span></span>
+        </div>
+        <div class="project-body">
+          <div class="p-text">
+            <p class="p-lead">
+              <span class="zh">每一轮都是同一个诊所。哪里不对，就转身往回走。</span>
+              <span class="en" lang="en">Every loop is the same clinic. Spot what changed, and turn back.</span>
+            </p>
+            <dl class="p-meta">
+              <div>
+                <dt><span class="zh">我的角色</span><span class="en" lang="en">My role</span></dt>
+                <dd><span class="zh">制作人 · 循环规则 · 场景生成工具 · 自动断言 · 打包</span><span class="en" lang="en">Producer: loop rules, scene generator, automated assertions, build</span></dd>
+              </div>
+              <div>
+                <dt><span class="zh">工具</span><span class="en" lang="en">Tools</span></dt>
+                <dd>Unity 2023.2 · C# · <span class="zh">内置管线</span><span class="en" lang="en">built-in pipeline</span> · MPL-2.0</dd>
+              </div>
+            </dl>
+            <ul class="p-notes">
+              <li>
+                <strong><span class="zh">限制</span><span class="en" lang="en">Limit</span></strong>
+                <span class="zh">三个人、各自带一个 AI，每人每天 1–2 小时；玩法规格借《The Exit 8》的观察—判断—循环，美术只做到灰盒。</span>
+                <span class="en" lang="en">Three people, each with their own AI, one to two hours a day; the loop borrows The Exit 8's observe–judge–repeat structure, and the art stops at greybox.</span>
+              </li>
+              <li>
+                <strong><span class="zh">做法</span><span class="en" lang="en">Approach</span></strong>
+                <span class="zh">把循环判定从场景里剥出来，做成不依赖 Unity 的纯 C# 规则，用 9 条测试守住；场景生成器幂等，只重建自己的 __GREYBOX__ 根节点，没有该节点就拒绝覆盖手搭场景；33 条最终断言不重建场景即可复验；50% 抛硬币之外，连续两轮同类强制反转，防止背答案。</span>
+                <span class="en" lang="en">The loop decision was pulled out of the scene into pure C# that does not depend on Unity, guarded by nine tests; the scene generator is idempotent — it rebuilds only its own __GREYBOX__ root and refuses to overwrite a hand-built scene; 33 final assertions re-verify without rebuilding anything; beyond the 50% coin flip, two same-kind rounds in a row force a reversal so the answer cannot be memorised.</span>
+              </li>
+              <li>
+                <strong><span class="zh">结果</span><span class="en" lang="en">Result</span></strong>
+                <span class="zh">6 个异常、LOOP 00–08、结局与暂停菜单、三通道音频、1280×720 的 Windows 包都已接好；自动断言全绿，人工 Play Mode 手感验收还没做。</span>
+                <span class="en" lang="en">Six anomalies, loops 00–08, the ending and pause menu, three audio channels and a 1280×720 Windows build are all wired; the automated assertions pass, while the human play-mode check has not been done.</span>
+              </li>
+              <li>
+                <strong><span class="zh">反思</span><span class="en" lang="en">Reflection</span></strong>
+                <span class="zh">先让它可验证，再谈好不好玩。规则能自动断言之后，三个人才能每天各推一块而不互相踩。</span>
+                <span class="en" lang="en">Make it verifiable before making it fun: once the rules could assert themselves, three people could push one block a day each without standing on each other.</span>
+              </li>
+            </ul>
+            <p class="note">
+              <span class="zh">团队作品：循环规则、场景生成器、自动断言与打包是我做的；6 个异常与三通道音频由一位队友完成，剧情物品、界面与全部英文文字由另一位完成。工程基于 Steven Harmon 的 Unity First Person Interaction Toolkit（MPL-2.0）开发，原场景与脚本头部的许可声明保留。Windows 包 413 MB，站点不放下载，需要可以单给。</span>
+              <span class="en" lang="en">A team project: I built the loop rules, the scene generator, the automated assertions and the build; one teammate made the six anomalies and the three audio channels, the other wrote the story items, the interface and all English copy. It builds on Steven Harmon's Unity First Person Interaction Toolkit (MPL-2.0), keeping the original scene and script notices. The Windows build is 413 MB — not offered for download here, but available on request.</span>
+            </p>
+          </div>
+          <figure>
+            <img src="../../site/assets/img/bhd-rule-board.webp" width="860" height="600" loading="lazy" alt="诊所入口的规则牌：哪里不对就回头，一切正常就继续往前走。" />
+            <figcaption>
+              <span class="zh">入口的规则牌：哪里不对就回头，一切正常就往前走。整局只有这一条规则。</span>
+              <span class="en" lang="en">The rules board at the entrance: if something is off, turn back; if all is normal, keep going. That is the whole game.</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="project-extra">
+          <h4><span class="zh">课堂展示时的实机录像</span><span class="en" lang="en">A class-demo capture</span></h4>
+          <p><span class="zh">1 分 52 秒，剪了几个循环的片段：缺桶、候诊区多出的人影、药厂单据等。画面里的标签是录屏时加的说明，不是游戏内的提示。</span><span class="en" lang="en">1 min 52 s, cut from several loops: the missing bucket, the figure in the waiting area, the pharmacy records, and more. The labels in frame were added while recording; they are not in-game hints.</span></p>
+          <video class="project-video" controls playsinline preload="metadata" width="1280" height="656" poster="../../site/assets/img/bhd-walkthrough-poster.webp">
+            <source src="../../site/assets/video/clinic-no-8-walkthrough.mp4" type="video/mp4" />
+            <span class="zh">浏览器不支持内嵌播放。</span><span class="en" lang="en">Your browser cannot play this video inline.</span>
+          </video>
+          <p class="note"><span class="zh">录屏是 1280×720 的窗口画面，压到 720p 后约 13 MB；课件的幻灯片部分没有放上来。</span><span class="en" lang="en">The capture is a 1280×720 window, re-encoded to 720p at about 13 MB; the slide deck from the presentation is not included.</span></p>
+
+          <h4><span class="zh">同一机位，正常与异常</span><span class="en" lang="en">Same seat, normal and not</span></h4>
+          <p><span class="zh">每一轮回到同一个候诊区，看一遍，再决定往回还是往前。下面两张是同机位的实机截图。</span><span class="en" lang="en">Every loop returns to the same waiting area: look once, then decide whether to go back or go on. Both frames below are captures from the build at the same position.</span></p>
+          <div class="pair-grid">
+            <figure>
+              <img src="../../site/assets/img/bhd-clinic-normal.webp" width="1000" height="562" loading="lazy" alt="正常轮次的候诊区：饮水机旁空着，一排候诊椅。" />
+              <figcaption>
+                <span class="zh">正常轮次 · 饮水机旁空着。</span>
+                <span class="en" lang="en">A normal loop: nothing beside the water cooler.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <img src="../../site/assets/img/bhd-clinic-anomaly.webp" width="1000" height="562" loading="lazy" alt="异常轮次 A01：候诊区多出一张青色单人沙发。" />
+              <figcaption>
+                <span class="zh">A01 · 同一位置多出一张单人沙发。</span>
+                <span class="en" lang="en">A01: an extra armchair in the same spot.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+<a class="back zh" href="../../index.html?lang=zh#work">← 全部作品</a><a class="back en" lang="en" href="../../index.html?lang=en#work">← All projects</a></main>
+<script src="../../site/assets/site.js?v=20261213d"></script></body></html>
