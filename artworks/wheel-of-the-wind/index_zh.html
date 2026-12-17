@@ -26,7 +26,24 @@
 </style><style>
 .dsh-back-home{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-block;padding:10px 15px;border-radius:999px;background:#263a37;color:#fff8e9;font:600 12px/1 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:.02em;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.22)}
 .dsh-back-home:hover{background:#976d35;color:#fff}
-@media(max-width:620px){.dsh-back-home{right:10px;bottom:10px;padding:8px 12px;font-size:11px}}
+@media(max-width:1024px){
+  .dsh-back-home{top:6px;bottom:auto;right:5%;padding:9px 12px;font-size:11px;box-shadow:none}
+  .dsh-back-home span{display:none}
+  .rd-variant .site-header .brand{width:fit-content}
+  .rd-variant .site-header nav{gap:5px;padding-top:10px}
+}
+@media(min-width:621px) and (max-width:1024px){
+  .rd-variant .site-header{display:block;height:88px;padding:9px 5%}
+  .rd-variant .site-header .brand small,.rd-variant .header-note{display:none}
+  .rd-variant .site-header .brand-mark{font-size:26px}
+  .rd-variant .site-header nav{justify-content:space-between;font-size:12px}
+  .dsh-back-home{top:9px}
+}
+@media(max-width:355px){
+  .rd-variant .site-header .brand{font-size:15px;gap:5px}
+  .rd-variant .site-header nav{letter-spacing:0;gap:4px}
+  .dsh-back-home{padding-inline:9px}
+}
 @media print{.dsh-back-home{display:none!important}}
 </style><style>
 .hk-route{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1.08fr));gap:clamp(16px,2.2vw,36px);align-items:start;margin:28px 0 0}
