@@ -7,6 +7,24 @@
 <title>陈阳 · 探索记录 / Chen Yang — a working notebook</title>
 <meta name="description" content="陈阳的个人网站：动画与互动媒体背景，AI 工具链探索者。作品包括《Following the Scent》《掌中山水》《风轮之旅》《刺桐旧梦》，以及参与制作的 Steam 游戏《星火燎原》。" />
   <link rel="stylesheet" href="site/assets/style.css?v=20261213d" />
+<style>.hero-grid>.portrait{display:block;width:min(100%,410px);margin:0 auto;padding:0;background:none;border:0;cursor:pointer;touch-action:manipulation}
+.portrait svg{display:block;width:100%;overflow:visible}
+.portrait .head,.portrait .eyes,.portrait .drool{transform-origin:center;transform-box:fill-box}
+.portrait .head{animation:breathe 4s ease-in-out infinite}
+.portrait .pupil{transform:translate(-23px,-8px);transition:transform .13s ease-out}
+.portrait :is(.closed,.pink,.zzz,.drool){opacity:0;transition:opacity .14s}
+.portrait .eyes{transition:transform .085s}
+.portrait:is(.blink,.sleep) .eyes{transform:scaleY(.01);opacity:0}
+.portrait:is(.blink,.sleep) .closed,.portrait.sleep .zzz,.portrait:is(.shy,.happy) .pink,.portrait.happy .drool{opacity:1}
+.portrait .drool{transform-origin:top;transform:scaleY(0);transition:transform .26s}
+.portrait.happy .drool{transform:scaleY(1)}
+.portrait:is(.shy,.happy) .hand{animation:poke .78s ease-in-out infinite}
+.portrait.sleep .head{animation:nap 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-9px) rotate(-1deg)}}
+@keyframes nap{50%{transform:translateY(8px) rotate(4deg)}}
+@keyframes poke{50%{transform:translateX(5px)}}
+@media(max-width:1000px){.hero-grid>.portrait{width:min(65%,300px)}}
+@media(prefers-reduced-motion:reduce){.portrait *{animation:none!important;transition:none!important}}</style>
 </head>
 <body>
 <a class="skip-link" href="#main"><span class="zh">跳到正文</span><span class="en" lang="en">Skip to content</span></a>
@@ -62,13 +80,33 @@
           <a class="button ghost" href="#about"><span class="zh">关于我</span><span class="en" lang="en">About me</span></a>
         </div>
       </div>
-      <figure class="hero-figure">
-        <img src="artworks/following-the-scent/courtyard.webp" width="1440" height="1050" alt="12 月 7 日庭院俯视渲染：两座棚屋各有两个门洞，中央房屋前后贯通，绿篱与树丛把空地分成几条路线。" />
-        <figcaption>
-          <span class="zh">12 月 7 日实际渲染。两座棚屋各有两个门洞，中央房屋前后贯通；绿篱与树丛把空地分成几条路线。</span>
-          <span class="en" lang="en">Godot render, 7 December. Two doorways per shed, a hollow house you can run through, and hedges that split the open ground into routes.</span>
-        </figcaption>
-      </figure>
+      <button type="button" class="portrait" aria-label="和陈阳打个招呼 / Say hi to Chen Yang">
+<svg viewBox="80 40 920 910" aria-hidden="true">
+<defs>
+<path id="thumb" d="M352 805Q374 772 363 751C357 736 396 739 392 772Q389 794 400 798Q428 806 488 806Q501 806 496 821Q495 825 446 825Q429 825 433 841C445 890 421 901 370 893C329 887 329 826 352 805Z"/>
+<g id="cheek" fill="#ee927a"><ellipse rx="50" ry="21" opacity=".45"/><path d="M-24 7l7-15M-4 7l7-15M16 7l7-15" stroke="#ce735e" stroke-width="5" stroke-linecap="round"/></g>
+</defs>
+<g class="head" stroke="#2c2020" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#3b2929" stroke-width="6" d="M186 422Q157 645 260 677Q230 646 225 594Q250 660 304 682L271 627L739 567L648 744Q809 722 888 630Q862 685 806 720Q969 694 912 381Z"/>
+<path fill="#fcf0e7" stroke-width="12" d="M272 376L508 146L804 393Q781 516 722 644Q708 693 647 704Q452 760 266 624Q228 591 254 563Q279 539 272 503Z"/>
+<g class="eyes" stroke-width="4" fill="white">
+<circle cx="375" cy="440" r="74"/><circle cx="669" cy="458" r="81"/>
+<g fill="#2c2020" stroke="none"><circle class="pupil" cx="375" cy="440" r="44"/><circle class="pupil" cx="669" cy="458" r="43"/></g>
+</g>
+<path class="closed" d="M310 450Q372 492 438 450M598 466Q668 508 737 466" fill="none" stroke-width="11"/>
+<g class="pink" stroke="none"><use href="#cheek" x="356" y="552"/><use href="#cheek" x="654" y="566"/></g>
+<path class="drool" fill="#45cbed" stroke="none" d="M518 606L538 602V713H518Z"/>
+<path fill="#2c2020" stroke="none" d="M432 561C437 563 436 599 462 599C486 600 483 579 494 582C501 582 495 603 514 605C535 607 549 574 558 582C566 590 510 645 490 598C466 621 420 611 432 561Z"/>
+<path fill="#3b2929" stroke-width="6" d="M323 544Q263 488 273 406Q436 322 528 185Q563 303 781 454Q774 533 689 608Q807 627 860 531Q847 584 795 613Q945 548 912 376C881 221 736 91 545 94Q302 88 162 317L206 274Q108 474 237 514L219 481Q252 523 323 544Z"/>
+<path fill="#643d3c" stroke="none" d="M209 266Q274 166 424 119L397 133Q406 138 456 126Q349 166 293 230L350 174Q329 181 315 195Q348 163 376 153Q339 140 209 266M340 305L454 182L420 229L515 157L462 222L488 191Q442 265 340 305M540 141Q630 188 690 291L657 226L708 265L631 168L670 192Q679 192 647 150Q731 208 693 157L750 195Q733 147 645 117Q753 195 589 128Q711 232 540 141"/>
+<path fill="none" stroke-width="6" opacity=".8" d="M273 406Q335 251 510 127M555 128Q791 321 781 454M876 356Q925 582 742 616M203 422Q226 513 283 526"/>
+<path stroke="none" fill="#2c2020" d="M289 347C325 294 448 292 466 346Q407 285 289 347M608 348Q679 298 743 346Q684 321 608 348"/>
+</g>
+<g fill="#fcf0e7" stroke="#2c2020" stroke-width="12" stroke-linejoin="round">
+<g class="hand"><use href="#thumb"/></g><g transform="translate(1014 0) scale(-1 1)"><g class="hand"><use href="#thumb"/></g></g>
+</g>
+<g class="zzz" fill="#4e8aa8" font-family="Georgia" font-weight="bold" font-size="74" transform="rotate(-12 883 166)"><text x="834" y="218">z</text><text x="880" y="164" font-size="98">Z</text></g>
+</svg></button>
     </div>
     <div class="wrap hero-foot">
       <span>
@@ -740,5 +778,60 @@
 </footer>
 
   <script src="site/assets/site.js?v=20261213d" defer></script>
+<script>(()=>{
+ const avatar=document.querySelector('.portrait'), eyes=avatar.querySelectorAll('.pupil');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let sleepTimer, smileTimer, frame;
+ function wake(){
+   avatar.classList.remove('sleep');
+   clearTimeout(sleepTimer);
+   sleepTimer=setTimeout(()=>{
+     if(!reduced.matches){
+       avatar.classList.remove('shy');
+       avatar.classList.add('sleep');
+     }
+   },18000);
+ }
+ function blink(){
+   if(!reduced.matches&&!avatar.matches('.sleep,.happy')&&!document.hidden){
+     avatar.classList.add('blink');
+     setTimeout(()=>avatar.classList.remove('blink'),155);
+   }
+   setTimeout(blink,2600+Math.random()*3200);
+ }
+ function gaze(event){
+   wake();
+   cancelAnimationFrame(frame);
+   frame=requestAnimationFrame(()=>{
+     const rect=avatar.getBoundingClientRect();
+     if(!rect.width||rect.bottom<0||rect.top>innerHeight)return;
+     const x=(event.clientX-rect.left)*920/rect.width+80;
+     const y=(event.clientY-rect.top)*910/rect.height+40;
+     avatar.classList.toggle('shy',Math.hypot(x-532,y-438)<305 && event.pointerType!=='touch');
+     if(reduced.matches)return;
+     eyes.forEach(eye=>{
+       const dx=x-eye.cx.baseVal.value,dy=y-eye.cy.baseVal.value;
+       const scale=26/Math.hypot(dx,dy,210);
+       eye.style.transform='translate('+dx*scale+'px,'+dy*scale+'px)';
+     });
+   });
+ }
+ window.addEventListener('pointermove',gaze,{passive:true});
+ window.addEventListener('pointerdown',gaze,{passive:true});
+ document.documentElement.addEventListener('pointerleave',()=>{
+   avatar.classList.remove('shy');
+   eyes.forEach(eye=>eye.style.transform='');
+ });
+ window.addEventListener('keydown',wake);
+ window.addEventListener('scroll',()=>{wake();avatar.classList.remove('shy')},{passive:true});
+ avatar.addEventListener('click',()=>{
+   wake();
+   avatar.classList.remove('blink');
+   avatar.classList.add('happy');
+   clearTimeout(smileTimer);
+   smileTimer=setTimeout(()=>avatar.classList.remove('happy'),1900);
+ });
+ wake();setTimeout(blink,3000);
+})();</script>
 </body>
 </html>
