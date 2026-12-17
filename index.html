@@ -25,6 +25,29 @@
 @keyframes poke{50%{transform:translateX(5px)}}
 @media(max-width:1000px){.hero-grid>.portrait{width:min(65%,300px)}}
 @media(prefers-reduced-motion:reduce){.portrait *{animation:none!important;transition:none!important}}</style>
+<style>
+#work .work-heading{font-size:clamp(32px,4vw,52px);max-width:none}
+#work .section-intro{max-width:none;margin:10px 0 24px;text-wrap:pretty}#work{padding-top:clamp(40px,4vw,60px)}
+.pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.piece{background:var(--paper-2);border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;position:relative;scroll-margin-top:110px}
+.piece>img{display:block;width:100%;aspect-ratio:2.65;object-fit:cover;object-position:center 53%}
+.piece-info{padding:17px 22px 21px}
+.piece .kind{color:#52643b;font-size:13px;font-weight:650;margin:0;line-height:1.4}
+.piece h3{margin:6px 0;font:700 clamp(22px,2.15vw,30px)/1.14 var(--display);letter-spacing:-.025em;text-wrap:balance}
+.piece h3 a{color:inherit;text-decoration:none}
+.piece h3 a:after{content:"";position:absolute;inset:0}
+.piece:after{content:"↗";position:absolute;top:13px;right:14px;pointer-events:none;background:var(--paper-2);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:20px/1 var(--body)}
+.piece:hover,.piece:focus-within{border-color:var(--grass);box-shadow:0 6px 18px #29392d16}
+.piece:hover:after,.piece:focus-within:after{background:var(--straw)}
+.piece:focus-within{outline:3px solid var(--grass);outline-offset:3px}
+.piece .hook,#spark-ignites p{color:var(--ink-soft);font-size:16px;line-height:1.5;margin:0}
+#spark-ignites{display:flex;align-items:center;gap:24px;border-block:1px solid var(--line-strong);padding:24px 0;margin-top:36px}
+#spark-ignites img{width:24%;border-radius:10px}
+#spark-ignites h3{font-size:22px;margin:4px 0}
+#spark-ignites small{color:var(--muted)}
+@media(max-width:950px){.pieces{gap:14px}.piece-info{padding:15px}.piece>img{aspect-ratio:2.12}.piece .hook{font-size:15px}}
+@media(max-width:700px){.pieces{grid-template-columns:1fr}#spark-ignites{display:block}#spark-ignites img{width:100%;margin-bottom:14px}.piece h3{font-size:24px}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main"><span class="zh">跳到正文</span><span class="en" lang="en">Skip to content</span></a>
@@ -133,8 +156,8 @@
     </div>
     <div class="wrap hero-foot">
       <span>
-        <span class="zh">更新于 2026-12-15 · 一页读完</span>
-        <span class="en" lang="en">Updated 15 Dec 2026 · one page, read it through</span>
+        <span class="zh">更新于 2026-12-17</span>
+        <span class="en" lang="en">Updated 17 Dec 2026</span>
       </span>
       <span>
         <span class="zh">向下滚动 ↓</span>
@@ -147,467 +170,39 @@
   <section id="work" class="section">
     <div class="wrap">
       <p class="kicker">01 / <span class="zh">作品</span><span class="en" lang="en">Work</span></p>
-      <h2 class="work-heading">
-        <span class="zh">四件作品，一段实习：把想法<em>推到能跑</em>。</span>
-        <span class="en" lang="en">Four pieces and one internship, each pushed <em>until it runs</em>.</span>
-      </h2>
-      <p class="section-intro">
-        <span class="zh">这里不展示「完整成品」。个人项目按「限制 → 工具 → 过程 → 结果 → 反思」写，写清楚它现在能跑什么、还不能跑什么；团队项目只写我参与的部分。概念图、参考截图与实机画面分开标注。</span>
-        <span class="en" lang="en">Nothing here is presented as a finished product. Personal pieces follow the same order — limits, tools, process, result, reflection — and say what runs today and what still does not; for team projects I describe only the part I worked on. Concept art, reference screenshots and real captures are labelled separately.</span>
-      </p>
-
-      <article class="project" id="following-the-scent">
-        <div class="project-head">
-          <span class="p-index">01</span>
-          <div>
-            <h3>Following the Scent · 狗狗捉迷藏</h3>
-            <p class="p-project-link">
-              <span class="zh"><a class="p-link" href="artworks/following-the-scent/index_zh.html">查看完整项目页 →</a></span>
-              <span class="en" lang="en"><a class="p-link" href="artworks/following-the-scent/index.html">Read the full project page →</a></span>
-            </p>
-            <p class="p-sub"><span class="zh">可玩切片 · Godot 4.7.2</span><span class="en" lang="en">A playable slice · Godot 4.7.2</span></p>
-          </div>
-          <span class="chip"><span class="zh">课程项目</span><span class="en" lang="en">Course project</span></span>
-        </div>
-        <div class="project-body">
-          <div class="p-text">
-            <p class="p-lead">
-              <span class="zh">它只告诉你方向，从不告诉你距离。</span>
-              <span class="en" lang="en">It only ever tells you a direction, never a distance.</span>
-            </p>
-            <dl class="p-meta">
-              <div>
-                <dt><span class="zh">我的角色</span><span class="en" lang="en">My role</span></dt>
-                <dd><span class="zh">规则与信息边界设计 · 程序化美术 · AI 辅助实现</span><span class="en" lang="en">Rules and information boundary, procedural art, AI-assisted implementation</span></dd>
-              </div>
-              <div>
-                <dt><span class="zh">工具</span><span class="en" lang="en">Tools</span></dt>
-                <dd>Godot 4.7.2 · GDScript · <span class="zh">无第三方素材</span><span class="en" lang="en">no third-party assets</span></dd>
-              </div>
-            </dl>
-            <ul class="p-notes">
-              <li>
-                <strong><span class="zh">限制</span><span class="en" lang="en">Limit</span></strong>
-                <span class="zh">期末交付前把范围压到可玩切片；不会建模、不会画贴图。</span>
-                <span class="en" lang="en">Scope cut to a playable slice before the deadline; no modelling and no textures.</span>
-              </li>
-              <li>
-                <strong><span class="zh">做法</span><span class="en" lang="en">Approach</span></strong>
-                <span class="zh">八个45°嗅闻扇区、十秒冷却；躲藏者可短暂隐身，双方都可冲刺。</span>
-                <span class="en" lang="en">Eight 45° sniff sectors and a ten-second cooldown; hiders can briefly cloak, and both roles can sprint.</span>
-              </li>
-              <li>
-                <strong><span class="zh">结果</span><span class="en" lang="en">Result</span></strong>
-                <span class="zh">1 名玩家 + 3 只规则 AI 狗狗，可选寻找或躲藏；12 秒准备 + 150 秒搜索，Windows 构建可试玩。</span>
-                <span class="en" lang="en">One player and three rule-based AI dogs, with either role selectable; 12 s of preparation and 150 s of search, plus a playable Windows build.</span>
-              </li>
-              <li>
-                <strong><span class="zh">反思</span><span class="en" lang="en">Reflection</span></strong>
-                <span class="zh">一旦给出距离，搜索就不再是一个决定。</span>
-                <span class="en" lang="en">Once the game gives you the distance, searching stops being a decision.</span>
-              </li>
-            </ul>
-          </div>
-          <figure>
-            <a href="artworks/following-the-scent/assets/barn_through_pass3.png" target="_blank" rel="noopener">
-              <img src="artworks/following-the-scent/assets/barn_through_pass3.png" width="1440" height="1050" loading="lazy" alt="12月7日渲染：中央房屋前后门洞贯通，可以从屋内穿过。" />
-            </a>
-            <figcaption>
-              <span class="zh">12月7日实际渲染：中央房屋前后贯通，两条门洞可以直接穿过。</span>
-              <span class="en" lang="en">7 December Godot render: the house is hollow, with aligned front and rear doorways.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </article>
-
-      <article class="project" id="wheel-of-the-wind">
-        <div class="project-head">
-          <span class="p-index">02</span>
-          <div>
-            <h3>《风轮之旅》Wheel of the Wind</h3>
-            <p class="p-project-link">
-              <span class="zh"><a class="p-link" href="artworks/wheel-of-the-wind/index_zh.html">查看完整详情页 →</a></span>
-              <span class="en" lang="en"><a class="p-link" href="artworks/wheel-of-the-wind/index.html">Read the full case study →</a></span>
-            </p>
-            <p class="p-sub"><span class="zh">第三人称移动原型 · UE 5.8</span><span class="en" lang="en">A third-person movement prototype · UE 5.8</span></p>
-          </div>
-          <span class="chip"><span class="zh">个人项目</span><span class="en" lang="en">Personal project</span></span>
-        </div>
-        <div class="project-body">
-          <div class="p-text">
-            <p class="p-lead">
-              <span class="zh">驾驶一台可切换形态的轮椅，在灰烬覆盖的城邦里选择路线。</span>
-              <span class="en" lang="en">Driving a shape-shifting wheelchair through a city buried in ash, choosing the route yourself.</span>
-            </p>
-            <dl class="p-meta">
-              <div>
-                <dt><span class="zh">类型</span><span class="en" lang="en">Type</span></dt>
-                <dd><span class="zh">第三人称动作冒险 · 以地形穿越和路线判断为核心</span><span class="en" lang="en">Third-person action adventure built around terrain traversal and route choice</span></dd>
-              </div>
-              <div>
-                <dt><span class="zh">我的工作</span><span class="en" lang="en">My role</span></dt>
-                <dd><span class="zh">世界观与人物改编 · 移动机制与空间设计 · AI 辅助制作流程 · 原型整合</span><span class="en" lang="en">World and character adaptation, movement and spatial design, AI-assisted production, prototype integration</span></dd>
-              </div>
-              <div>
-                <dt><span class="zh">工具</span><span class="en" lang="en">Tools</span></dt>
-                <dd>UE 5.8 <span class="zh">蓝图</span><span class="en" lang="en">Blueprints</span> · Blender · <span class="zh">AI 生图 / 生模</span><span class="en" lang="en">AI image and mesh generation</span> · AI Agent</dd>
-              </div>
-              <div>
-                <dt><span class="zh">阶段</span><span class="en" lang="en">Stage</span></dt>
-                <dd><span class="zh">移动与场景原型（进行中）</span><span class="en" lang="en">Movement and scene prototype, in progress</span></dd>
-              </div>
-            </dl>
-            <ul class="p-notes">
-              <li><strong><span class="zh">限制</span><span class="en" lang="en">Limit</span></strong>
-                <span class="zh">不会建模、不会代码；用 AI 生图 / 生模和现成资产补足，先把移动机制跑通。</span>
-                <span class="en" lang="en">No modelling and no coding background; AI-generated assets and existing packs filled the gap so the movement could run first.</span></li>
-              <li><strong><span class="zh">做法</span><span class="en" lang="en">Approach</span></strong>
-                <span class="zh">一台四足轮腿轮椅：轮行 / 步足、贴墙滑行、滑翔与雪橇；墙跑作为独立第四形态仍在开发。形态只改参数，不改逻辑。</span>
-                <span class="en" lang="en">One four-legged wheel chair: roll/legs, wall slide, glide and sled; wall-run is a separate fourth form still in development. Forms change parameters, not logic.</span></li>
-              <li><strong><span class="zh">结果</span><span class="en" lang="en">Result</span></strong>
-                <span class="zh">多种形态可切换、可演示；灰盒城邦与角色装配完成；有一段 84 秒实机剪辑。</span>
-                <span class="en" lang="en">Several switchable forms, a playable demo, a greybox city and an assembled rider; an 84-second capture edit.</span></li>
-              <li><strong><span class="zh">反思</span><span class="en" lang="en">Reflection</span></strong>
-                <span class="zh">先验证机制，再谈美术。AI 建模失败后及时止损，改用现成资产把移动跑顺。</span>
-                <span class="en" lang="en">Validate the mechanic before the art. When AI modelling failed, I stopped early and used existing assets to get the movement right.</span></li>
-            </ul>
-            <p class="p-link-row"><a class="p-link" href="#wheel-video"><span class="zh">看 84 秒实机展示 ↓</span><span class="en" lang="en">Watch the 84-second capture ↓</span></a></p>
-          </div>
-          <figure>
-            <img src="site/assets/img/wind-city-entry.webp" width="1600" height="900" loading="lazy" alt="轮椅机甲在灰烬城邦入口的实机画面" />
-            <figcaption>
-              <span class="zh">实机截图 · 2026-10-09，城邦入口。运行中的关卡里定位角色与镜头，用来说明人物、入口和场地的关系。</span>
-              <span class="en" lang="en">In-engine capture, 9 October 2026: the city entrance, with the character and camera placed inside the running level.</span>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="project-extra">
-          <h4 id="wheel-video"><span class="zh">先看一段轮椅探索</span><span class="en" lang="en">First, a short walkthrough</span></h4>
-          <figure class="video-figure">
-            <video class="project-video" controls playsinline preload="none" poster="site/assets/img/wind-video-poster.webp" aria-label="风轮之旅 84 秒灰盒原型展示片">
-              <source src="site/assets/video/wheel-of-the-wind-demo.mp4" type="video/mp4" />
-            </video>
-            <figcaption>
-              <span class="zh">原型展示片 · v3，84 秒。实机录屏、灰盒场景航拍与渲染剪辑；音乐和音效为后期添加，片中保留素材类型说明。<a href="site/assets/video/wheel-of-the-wind-demo.mp4">单独打开视频 →</a></span>
-              <span class="en" lang="en">Prototype reel, v3, 84 seconds: in-engine capture, greybox fly-throughs and rendered shots, with music and sound added afterwards. Asset types are labelled in the clip. <a href="site/assets/video/wheel-of-the-wind-demo.mp4">Open the clip →</a></span>
-            </figcaption>
-          </figure>
-
-          <div class="project-grid">
-            <div>
-              <h4><span class="zh">让选择道路，成为冒险本身</span><span class="en" lang="en">Make route choice the adventure</span></h4>
-              <p><span class="zh">玩家的主要问题是「从哪里过去、何时切换移动方式」。高差、断墙、连廊与灰面各自提供不同路径，观察地形和掌握动作一起构成探索。</span><span class="en" lang="en">The player’s question is where to cross and when to switch form. Height gaps, broken walls, corridors and ash slopes each offer a different route; reading the terrain and handling the move are the exploration.</span></p>
-            </div>
-            <div>
-              <h4><span class="zh">人物、轮椅与城邦</span><span class="en" lang="en">Character, chair and city</span></h4>
-              <p><span class="zh">以俄狄浦斯为改编起点，保留脚伤、预言与命运冲突，把他写成由工匠赫菲斯托斯抚养的轮椅使用者。城邦 Aeolia 的坡道、宽通道、连桥与升降设施，构成世界观里的无障碍网络。</span><span class="en" lang="en">An adaptation of Oedipus that keeps the wounded feet, the prophecy and the conflict with fate, and makes him a wheelchair user raised by the craftsman Hephaestus. Aeolia’s ramps, wide passages, bridges and lifts form the accessibility network of the world.</span></p>
-            </div>
-          </div>
-
-          <h4><span class="zh">地形不同，移动方式也不同</span><span class="en" lang="en">Different ground, different move</span></h4>
-          <ul class="p-list">
-            <li><strong><span class="zh">轮行 / 步足</span><span class="en" lang="en">Roll / legs</span></strong><span class="zh">沿地面通行，借跳跃应对高差。</span><span class="en" lang="en">Ground travel, with jumps for height changes.</span></li>
-            <li><strong><span class="zh">贴墙滑行</span><span class="en" lang="en">Wall slide</span></strong><span class="zh">步足形态的空中状态：沿墙移动、可以墙跳。墙跑形态仍在开发。</span><span class="en" lang="en">An airborne state of the legs form: travel along walls and wall-jump. The wall-run form is still in development.</span></li>
-            <li><strong><span class="zh">滑翔</span><span class="en" lang="en">Glide</span></strong><span class="zh">从高处下降并向前移动。</span><span class="en" lang="en">Descend from height while moving forward.</span></li>
-            <li><strong><span class="zh">雪橇</span><span class="en" lang="en">Sled</span></strong><span class="zh">在覆盖灰烬的地表快速前进。</span><span class="en" lang="en">Fast travel over ash-covered ground.</span></li>
-          </ul>
-
-          <div class="shot-grid">
-            <figure>
-              <img src="site/assets/img/wind-wall-slide.webp" width="1600" height="900" loading="lazy" alt="轮椅机甲在墙面旁贴墙滑行" />
-              <figcaption><span class="zh">实机动作 · 贴墙滑行。</span><span class="en" lang="en">In-engine action: wall slide.</span></figcaption>
-            </figure>
-            <figure>
-              <img src="site/assets/img/wind-gliding.webp" width="1600" height="900" loading="lazy" alt="轮椅展开滑翔结构在建筑间前进" />
-              <figcaption><span class="zh">实机动作 · 空中滑翔。</span><span class="en" lang="en">In-engine action: gliding.</span></figcaption>
-            </figure>
-            <figure>
-              <img src="site/assets/img/wind-sled.webp" width="1600" height="900" loading="lazy" alt="轮椅切换为雪橇形态在灰面前进" />
-              <figcaption><span class="zh">实机动作 · 雪橇移动。</span><span class="en" lang="en">In-engine action: sled.</span></figcaption>
-            </figure>
-          </div>
-
-          <h4><span class="zh">当前成果与下一步</span><span class="en" lang="en">What exists, what comes next</span></h4>
-          <p><span class="zh">现在有：城邦场景、角色装配、多种移动方式、实机截图与 84 秒展示片。下一步要验证：一段明确的「起点—障碍—目标」连续路线，键盘操作、碰撞与地形中的切换手感，以及陌生玩家的试玩记录。</span><span class="en" lang="en">What exists: the city scene, the assembled rider, several movement modes, in-engine captures and the 84-second reel. Next: one continuous start–obstacle–goal route, the feel of switching under keyboard, collision and terrain, and a first playtest with someone new.</span></p>
-          <p class="note"><span class="zh">这是移动与场景原型，不是最终成品。无障碍是空间设计目标，实际输入适配与残障玩家体验仍需专项验证；三章故事、任务闭环与配角交互目前属于设计文档。</span><span class="en" lang="en">This is a movement and scene prototype, not a finished game. Accessibility is a spatial design goal; input adaptation and disabled players’ experience still need dedicated testing. The three chapters, quest loop and supporting cast exist only as design documents.</span></p>
-          <p class="p-link-row">
-            <span class="zh"><a class="p-link" href="artworks/wheel-of-the-wind/index_zh.html">打开完整详情页：设计研究、关卡拆解与迭代记录 →</a></span>
-            <span class="en" lang="en"><a class="p-link" href="artworks/wheel-of-the-wind/index.html">Open the full case study: research, level breakdown and iteration →</a></span>
-          </p>
-        </div>
-      </article>
-
-      <article class="project" id="citong">
-        <div class="project-head">
-          <span class="p-index">03</span>
-          <div>
-            <h3>《刺桐旧梦》Citong</h3>
-            <p class="p-sub"><span class="zh">叙事探索原型 · 2D 侧视场景 · Unity 2023.2</span><span class="en" lang="en">A narrative exploration prototype · 2D side-view scenes · Unity 2023.2</span></p>
-          </div>
-          <span class="chip"><span class="zh">个人项目</span><span class="en" lang="en">Personal project</span></span>
-        </div>
-        <div class="project-body">
-          <div class="p-text">
-            <p class="p-lead">
-              <span class="zh">一位在槟城长大的养女来到泉州，沿着三段时空和一只布香火袋，重新认识自己的家。</span>
-              <span class="en" lang="en">An adopted daughter raised in Penang comes to Quanzhou, and follows three eras and one cloth amulet back to her family.</span>
-            </p>
-            <dl class="p-meta">
-              <div>
-                <dt><span class="zh">类型</span><span class="en" lang="en">Type</span></dt>
-                <dd><span class="zh">叙事探索 · 侧视横向场景 · 观察、对话与线索核对</span><span class="en" lang="en">Narrative exploration, side-view scenes, observation, dialogue and clue checking</span></dd>
-              </div>
-              <div>
-                <dt><span class="zh">我的工作</span><span class="en" lang="en">My role</span></dt>
-                <dd><span class="zh">故事与人物关系 · 跨年代线索结构 · 对话与推理规则 · 美术方向 · AI 辅助实现</span><span class="en" lang="en">Story and relationships, cross-era clue structure, dialogue and deduction rules, art direction, AI-assisted implementation</span></dd>
-              </div>
-              <div>
-                <dt><span class="zh">场景方向</span><span class="en" lang="en">Visual direction</span></dt>
-                <dd><span class="zh">二维分层剪纸场景；人物立绘与行走帧</span><span class="en" lang="en">Layered 2D paper-cut scenes; characters as portraits and walk frames</span></dd>
-              </div>
-              <div>
-                <dt><span class="zh">阶段</span><span class="en" lang="en">Stage</span></dt>
-                <dd><span class="zh">可玩切片：2003 序章 → 1982 药厂（S01–S07）＋ 1940 崇武纵切片（S09）</span><span class="en" lang="en">Playable slice: 2003 prologue → 1982 pharmacy (S01–S07), plus a vertical slice at 1940 Chongwu (S09)</span></dd>
-              </div>
-            </dl>
-            <ul class="p-notes">
-              <li><strong><span class="zh">限制</span><span class="en" lang="en">Limit</span></strong>
-                <span class="zh">世界观文档列了 68 条待定问题，但「设定全」不等于「玩家能走进去」；先把 2003 序章到 1982 药厂的 S01–S07 做成能完整走完的一段，1940 只做一个纵向切片，2003 收束与结局留到后面。</span>
-                <span class="en" lang="en">The world bible lists 68 open questions, but a complete setting does not mean a player can walk into it. This pass makes S01–S07 — the 2003 prologue through the 1982 pharmacy — one stretch that can be played end to end, plus a single vertical slice at 1940; the 2003 close and the ending wait.</span></li>
-              <li><strong><span class="zh">做法</span><span class="en" lang="en">Approach</span></strong>
-                <span class="zh">2003 → 1982 → 1940 → 2003；同一街段、同一只布袋、同一批人物的不同处境。推理层不给结论选项：S05、S06 各是一块两两连线板，S06 结案把四件事按发生顺序排出来；连错只给事实反馈，可以无限重试。</span>
-                <span class="en" lang="en">2003 → 1982 → 1940 → 2003: the same street, the same cloth amulet, the same people in different circumstances. The deduction layer offers no conclusion buttons: S05 and S06 each use a board where two fact cards are linked, and the S06 verdict asks for four events in order; a wrong link returns only a factual note and can be retried without penalty.</span></li>
-              <li><strong><span class="zh">结果</span><span class="en" lang="en">Result</span></strong>
-                <span class="zh">可玩 S01–S07（2003 序章 → 1982 陈家、药厂 → S07 送别）与 1940 崇武的落地段；8 个场景、对话系统、S06 登记簿 CG、三档存档与暂停菜单都在，Windows 构建（2026-11-27，约 628 MB）可演示。还没有音频；S08、S10–S15（2003 收束与结局）没做。</span>
-                <span class="en" lang="en">Playable: S01–S07 (2003 prologue → the 1982 home and pharmacy → the S07 farewell) and the landing section of the 1940 Chongwu slice; eight scenes, the dialogue system, the S06 ledger CG, three save slots and the pause menu are in, with a Windows build (27 Nov 2026, about 628 MB) to demo. There is no audio yet; S08 and S10–S15 — the 2003 close and the ending — are not built.</span></li>
-              <li><strong><span class="zh">反思</span><span class="en" lang="en">Reflection</span></strong>
-                <span class="zh">我擅长叙事架构，不强在文采；真正难的不是写设定，而是「玩家在什么时刻拿到哪一点信息」。把结论按钮拿掉、让玩家自己连线和排序，比三个选项更能看出他们读懂了什么。</span>
-                <span class="en" lang="en">I am stronger at narrative architecture than at prose. The hard part is not the setting; it is which piece of information the player receives, and when. Removing the conclusion buttons and making the player link and order the facts says more about what they understood than three options would.</span></li>
-            </ul>
-            <p class="p-link-row"><a class="p-link" href="#citong-story"><span class="zh">看三段时空怎么接上 ↓</span><span class="en" lang="en">See how the three eras connect ↓</span></a></p>
-          </div>
-          <figure>
-            <img src="site/assets/img/citong-2003-street.webp" width="1600" height="900" loading="lazy" alt="刺桐旧梦实机画面：2003 年中山路，念安站在骑楼下，街上有行人，底部是移动与观察的按键提示。" />
-            <figcaption>
-              <span class="zh">实机画面 · 2003 年中山路（Play 模式截图）。</span>
-              <span class="en" lang="en">In-engine capture · 2003 Zhongshan Street, taken in play mode.</span>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="project-extra">
-          <h4 id="citong-story"><span class="zh">三个年代，一只布袋</span><span class="en" lang="en">Three eras, one cloth amulet</span></h4>
-          <p><span class="zh">念安在槟城长大，知道自己是养女。2003 年，21 岁的她来到泉州旅行，从一位游客逐步走进亲生家庭的过去。寻根也让她重新理解：亲生父母与养父母的照料，如何共同构成自己的家。</span><span class="en" lang="en">Nian’an grew up in Penang knowing she was adopted. In 2003, at twenty-one, she travels to Quanzhou as a tourist and gradually walks into her birth family’s past. The search also changes how she understands the care of two sets of parents, and what makes a home.</span></p>
-          <ul class="p-list">
-            <li><strong>2003 · <span class="zh">泉州骑楼与小庙</span><span class="en" lang="en">Quanzhou arcades and the small temple</span></strong><span class="zh">旅行、观察街巷、买到一只新布香火袋；白发女人引路，上香后进入过去。</span><span class="en" lang="en">Travel, observe the streets, buy a new cloth amulet; a white-haired woman leads her to a small temple, and the incense sends her into the past.</span></li>
-            <li><strong>1982 · <span class="zh">同一街段与虚构药厂</span><span class="en" lang="en">The same street and a fictional pharmacy</span></strong><span class="zh">结识永强与秀兰，核对箱签、批次和记录；发现同款旧袋与送养线索。</span><span class="en" lang="en">Meet Yongqiang and Xiulan, check crate labels, batches and ledgers; find the same old amulet and the first trace of the adoption.</span></li>
-            <li><strong>1940 · <span class="zh">崇武救助点</span><span class="en" lang="en">The Chongwu relief point</span></strong><span class="zh">在医护指挥下协助救助、寻找物资和判断转移路线；结识年轻祖父，把自己的新袋赠给他。</span><span class="en" lang="en">Help with a rescue under medical direction, find supplies and judge evacuation routes; meet her young grandfather and give him her new amulet.</span></li>
-            <li><strong>2003 · <span class="zh">再次归来</span><span class="en" lang="en">Return</span></strong><span class="zh">领取封存的旧袋与信，重访药厂旧址并查证；认回家族关系，也理解自己曾经给予的守护。</span><span class="en" lang="en">Receive the sealed old amulet and letters, revisit the factory and verify the record; recognise the family, and the protection she herself once gave.</span></li>
-          </ul>
-          <p><span class="zh"><strong>布袋的线索：</strong>同一件物品经历不同年龄状态——念安带来的新袋赠给祖父，后来传给父亲，再由母亲封存，最后交还念安。红布、绿边和袋角一针略歪的黄线是辨认依据，磨损与修补体现时间。</span><span class="en" lang="en"><strong>The amulet:</strong> one object at different ages — the new bag Nian’an brings is given to her grandfather, passed to her father, sealed by her mother, and finally returned to her. Red cloth, green trim and one crooked yellow stitch at the corner identify it; wear and repairs mark the years.</span></p>
-          <p class="note"><span class="zh">这是完整的故事线；目前可玩到 S07「送别」，1940 只做了落地段，2003 的收束与结局还没做。</span><span class="en" lang="en">This is the full story line; the current build plays through S07, 1940 has only its landing section, and the 2003 close and the ending are not built yet.</span></p>
-
-          <h4><span class="zh">让地方空间，进入玩家的动作</span><span class="en" lang="en">Let the place enter the player’s actions</span></h4>
-          <p><span class="zh">场景按横向行走、观察、交谈、进入地点与核对线索设计。2003 与 1982 年保留同一街段的空间骨架，让玩家借熟悉的巷口和门洞，识别生活与年代的变化。</span><span class="en" lang="en">Scenes are built for side-on walking, looking, talking, entering places and checking clues. 2003 and 1982 keep the same street skeleton, so familiar alleys and doorways carry the change of era.</span></p>
-          <ul class="p-list">
-            <li><strong><span class="zh">骑楼街巷</span><span class="en" lang="en">Arcade streets</span></strong><span class="zh">沿柱廊探索，从巷口进入小庙或药厂；在熟悉的空间里察觉年代变化。</span><span class="en" lang="en">Explore the colonnade, enter the temple or factory from the alley; notice the era shift inside a familiar space.</span></li>
-            <li><strong><span class="zh">药厂收货与记录区</span><span class="en" lang="en">The pharmacy’s receiving and records area</span></strong><span class="zh">观察箱签、核对批次、比较原始单据与登记页；从具体物件的异常逐步建立证据。</span><span class="en" lang="en">Read crate labels, check batches, compare original slips with the register; build evidence from small inconsistencies in real objects.</span></li>
-            <li><strong><span class="zh">崇武救助场景</span><span class="en" lang="en">The Chongwu rescue</span></strong><span class="zh">寻找物资、协助转移、判断通往避难地点的路线；在有限能力下理解救助与守护。</span><span class="en" lang="en">Find supplies, help move people, judge the route to shelter; understand rescue and protection under limited means.</span></li>
-          </ul>
-
-          <h4><span class="zh">横向场景：先确定可读的空间</span><span class="en" lang="en">Side-view scenes: legibility first</span></h4>
-          <p><span class="zh">背景采用二维分层剪纸：前景柱廊、人物行走带、店内暗部与远景分开组织；人物用二维立绘与行走帧，按年代更换装扮。视觉语言试着把刻纸与花灯转译为完整轮廓、门窗负形与局部透光。</span><span class="en" lang="en">The background is a layered 2D paper cut-out: foreground colonnade, walking band, shop interiors and distance are separate layers; characters are 2D portraits with walk frames, dressed for their era. The visual language tries to translate paper-cutting and lanterns into whole silhouettes, negative door and window shapes, and small areas of transmitted light.</span></p>
-          <div class="shot-grid">
-            <figure>
-              <img src="site/assets/img/citong-1982-street.webp" width="1600" height="900" loading="lazy" alt="实机画面：1982 年中山路，念安背着包站在骑楼街上，与路人交谈。" />
-              <figcaption><span class="zh">实机画面 · 1982 年中山路。</span><span class="en" lang="en">In-engine capture · 1982 Zhongshan Street.</span></figcaption>
-            </figure>
-            <figure>
-              <img src="site/assets/img/citong-1982-pharmacy.webp" width="1600" height="900" loading="lazy" alt="实机画面：1982 年药厂收货区，念安与秀兰在柜台前对话。" />
-              <figcaption><span class="zh">实机画面 · 1982 年药厂收货区。</span><span class="en" lang="en">In-engine capture · the 1982 pharmacy receiving area.</span></figcaption>
-            </figure>
-            <figure>
-              <img src="site/assets/img/citong-1940-chongwu.webp" width="1600" height="900" loading="lazy" alt="实机画面：1940 年崇武救助点，念安站在担架旁，远处是石城与海岸。" />
-              <figcaption><span class="zh">实机画面 · 1940 年崇武救助点。</span><span class="en" lang="en">In-engine capture · the 1940 Chongwu relief point.</span></figcaption>
-            </figure>
-            <figure>
-              <img src="site/assets/img/citong-1982-home.webp" width="1600" height="900" loading="lazy" alt="实机画面：1982 年陈家屋内，念安与秀兰、永强对话。" />
-              <figcaption><span class="zh">实机画面 · 1982 年陈家。</span><span class="en" lang="en">In-engine capture · the 1982 Chen home.</span></figcaption>
-            </figure>
-            <figure>
-              <img src="site/assets/img/citong-2003-shrine.webp" width="1600" height="900" loading="lazy" alt="实机画面：2003 年小庙内景，念安站在供桌前。" />
-              <figcaption><span class="zh">实机画面 · 2003 年小庙内景。</span><span class="en" lang="en">In-engine capture · the 2003 shrine interior.</span></figcaption>
-            </figure>
-            <figure>
-              <img src="site/assets/img/citong-2003-room203.webp" width="1600" height="900" loading="lazy" alt="实机画面：2003 年宾馆 203 房，夜景窗与念安的对话。" />
-              <figcaption><span class="zh">实机画面 · 2003 年宾馆 203。</span><span class="en" lang="en">In-engine capture · the 2003 guesthouse, room 203.</span></figcaption>
-            </figure>
-          </div>
-          <h4><span class="zh">蔡师傅：一段可选的固定对话</span><span class="en" lang="en">Master Cai: one optional, fixed dialogue</span></h4>
-          <p><span class="zh">在 1982 年药厂 S06「次日调查」里，左侧门边可以找蔡师傅问话。他在门边收药包，念安问起箱签，他先往巷口看了一眼，才说那天收完货、柜边只剩他和管库房的人；他回去拿外套时看见箱盖被掀开，最后一句又停住了——「后面的话，你让我回去想一晚吧」。如果玩家不急着走，等两秒，他会补一句「他手里拿着换下来的签」。台词都是提前写好的，不会当场生成；玩家可以问，也可以不问，判断仍由玩家在旁边的连线板和顺序页上自己做。</span><span class="en" lang="en">In S06, the next-day inquiry at the 1982 pharmacy, Master Cai can be questioned at the door on the left. He is packing medicine when Nian’an asks about the crate labels; he looks toward the alley first, then says that after closing only he and the storeroom keeper were left, and that he saw the crate lid opened when he went back for his coat — then he stops: “let me think it over tonight.” If the player waits two seconds instead of leaving, he adds one more line: “he was holding the label he had swapped out.” Every line is written in advance and never generated on the spot; the player can ask or walk on, and the judgement still rests on the linking board and the ordering page beside him.</span></p>
-          <p class="note"><span class="zh">目前蔡师傅只有半身立绘和门边一个交互点：场中没有全身站位，也没有专门的镜头和动作；立绘已绑进对白，但这段对话还没在实机里逐句验收。</span><span class="en" lang="en">Right now Master Cai is a half-body portrait and one interaction point at the door: there is no full-body stand-in in the scene, nor a dedicated camera or animation; the portrait is bound to the dialogue, but the conversation has not been checked line by line in play yet.</span></p>
-          <p><span class="zh">接下来最需要验证的是：玩家能否在没有人提示的情况下，从观察、连线和排序里，自己拼出 1982 年这件事的经过。</span><span class="en" lang="en">The next thing to test: can a player, with no hints, put together what happened in 1982 from the observation, the linking board and the ordering page?</span></p>
-        </div>
-      </article>
-
-      <article class="project" id="clinic-no-8">
-        <div class="project-head">
-          <span class="p-index">04</span>
-          <div>
-            <h3>《8号诊所》Clinic No. 8</h3>
-            <p class="p-sub"><span class="zh">第一人称空间循环观察解谜 · 灰盒原型</span><span class="en" lang="en">A first-person loop-observation puzzle · greybox prototype</span></p>
-          </div>
-          <span class="chip"><span class="zh">课程项目 · 三人团队</span><span class="en" lang="en">Course project · team of three</span></span>
-        </div>
-        <div class="project-body">
-          <div class="p-text">
-            <p class="p-lead">
-              <span class="zh">每一轮都是同一个诊所。哪里不对，就转身往回走。</span>
-              <span class="en" lang="en">Every loop is the same clinic. Spot what changed, and turn back.</span>
-            </p>
-            <dl class="p-meta">
-              <div>
-                <dt><span class="zh">我的角色</span><span class="en" lang="en">My role</span></dt>
-                <dd><span class="zh">制作人 · 循环规则 · 场景生成工具 · 自动断言 · 打包</span><span class="en" lang="en">Producer: loop rules, scene generator, automated assertions, build</span></dd>
-              </div>
-              <div>
-                <dt><span class="zh">工具</span><span class="en" lang="en">Tools</span></dt>
-                <dd>Unity 2023.2 · C# · <span class="zh">内置管线</span><span class="en" lang="en">built-in pipeline</span> · MPL-2.0</dd>
-              </div>
-            </dl>
-            <ul class="p-notes">
-              <li>
-                <strong><span class="zh">限制</span><span class="en" lang="en">Limit</span></strong>
-                <span class="zh">三个人、各自带一个 AI，每人每天 1–2 小时；玩法规格借《The Exit 8》的观察—判断—循环，美术只做到灰盒。</span>
-                <span class="en" lang="en">Three people, each with their own AI, one to two hours a day; the loop borrows The Exit 8's observe–judge–repeat structure, and the art stops at greybox.</span>
-              </li>
-              <li>
-                <strong><span class="zh">做法</span><span class="en" lang="en">Approach</span></strong>
-                <span class="zh">把循环判定从场景里剥出来，做成不依赖 Unity 的纯 C# 规则，用 9 条测试守住；场景生成器幂等，只重建自己的 __GREYBOX__ 根节点，没有该节点就拒绝覆盖手搭场景；33 条最终断言不重建场景即可复验；50% 抛硬币之外，连续两轮同类强制反转，防止背答案。</span>
-                <span class="en" lang="en">The loop decision was pulled out of the scene into pure C# that does not depend on Unity, guarded by nine tests; the scene generator is idempotent — it rebuilds only its own __GREYBOX__ root and refuses to overwrite a hand-built scene; 33 final assertions re-verify without rebuilding anything; beyond the 50% coin flip, two same-kind rounds in a row force a reversal so the answer cannot be memorised.</span>
-              </li>
-              <li>
-                <strong><span class="zh">结果</span><span class="en" lang="en">Result</span></strong>
-                <span class="zh">6 个异常、LOOP 00–08、结局与暂停菜单、三通道音频、1280×720 的 Windows 包都已接好；自动断言全绿，人工 Play Mode 手感验收还没做。</span>
-                <span class="en" lang="en">Six anomalies, loops 00–08, the ending and pause menu, three audio channels and a 1280×720 Windows build are all wired; the automated assertions pass, while the human play-mode check has not been done.</span>
-              </li>
-              <li>
-                <strong><span class="zh">反思</span><span class="en" lang="en">Reflection</span></strong>
-                <span class="zh">先让它可验证，再谈好不好玩。规则能自动断言之后，三个人才能每天各推一块而不互相踩。</span>
-                <span class="en" lang="en">Make it verifiable before making it fun: once the rules could assert themselves, three people could push one block a day each without standing on each other.</span>
-              </li>
-            </ul>
-            <p class="note">
-              <span class="zh">团队作品：循环规则、场景生成器、自动断言与打包是我做的；6 个异常与三通道音频由一位队友完成，剧情物品、界面与全部英文文字由另一位完成。工程基于 Steven Harmon 的 Unity First Person Interaction Toolkit（MPL-2.0）开发，原场景与脚本头部的许可声明保留。Windows 包 413 MB，站点不放下载，需要可以单给。</span>
-              <span class="en" lang="en">A team project: I built the loop rules, the scene generator, the automated assertions and the build; one teammate made the six anomalies and the three audio channels, the other wrote the story items, the interface and all English copy. It builds on Steven Harmon's Unity First Person Interaction Toolkit (MPL-2.0), keeping the original scene and script notices. The Windows build is 413 MB — not offered for download here, but available on request.</span>
-            </p>
-          </div>
-          <figure>
-            <img src="site/assets/img/bhd-rule-board.webp" width="860" height="600" loading="lazy" alt="诊所入口的规则牌：哪里不对就回头，一切正常就继续往前走。" />
-            <figcaption>
-              <span class="zh">入口的规则牌：哪里不对就回头，一切正常就往前走。整局只有这一条规则。</span>
-              <span class="en" lang="en">The rules board at the entrance: if something is off, turn back; if all is normal, keep going. That is the whole game.</span>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="project-extra">
-          <h4><span class="zh">课堂展示时的实机录像</span><span class="en" lang="en">A class-demo capture</span></h4>
-          <p><span class="zh">1 分 52 秒，剪了几个循环的片段：缺桶、候诊区多出的人影、药厂单据等。画面里的标签是录屏时加的说明，不是游戏内的提示。</span><span class="en" lang="en">1 min 52 s, cut from several loops: the missing bucket, the figure in the waiting area, the pharmacy records, and more. The labels in frame were added while recording; they are not in-game hints.</span></p>
-          <video class="project-video" controls playsinline preload="metadata" width="1280" height="656" poster="site/assets/img/bhd-walkthrough-poster.webp">
-            <source src="site/assets/video/clinic-no-8-walkthrough.mp4" type="video/mp4" />
-            <span class="zh">浏览器不支持内嵌播放。</span><span class="en" lang="en">Your browser cannot play this video inline.</span>
-          </video>
-          <p class="note"><span class="zh">录屏是 1280×720 的窗口画面，压到 720p 后约 13 MB；课件的幻灯片部分没有放上来。</span><span class="en" lang="en">The capture is a 1280×720 window, re-encoded to 720p at about 13 MB; the slide deck from the presentation is not included.</span></p>
-
-          <h4><span class="zh">同一机位，正常与异常</span><span class="en" lang="en">Same seat, normal and not</span></h4>
-          <p><span class="zh">每一轮回到同一个候诊区，看一遍，再决定往回还是往前。下面两张是同机位的实机截图。</span><span class="en" lang="en">Every loop returns to the same waiting area: look once, then decide whether to go back or go on. Both frames below are captures from the build at the same position.</span></p>
-          <div class="pair-grid">
-            <figure>
-              <img src="site/assets/img/bhd-clinic-normal.webp" width="1000" height="562" loading="lazy" alt="正常轮次的候诊区：饮水机旁空着，一排候诊椅。" />
-              <figcaption>
-                <span class="zh">正常轮次 · 饮水机旁空着。</span>
-                <span class="en" lang="en">A normal loop: nothing beside the water cooler.</span>
-              </figcaption>
-            </figure>
-            <figure>
-              <img src="site/assets/img/bhd-clinic-anomaly.webp" width="1000" height="562" loading="lazy" alt="异常轮次 A01：候诊区多出一张青色单人沙发。" />
-              <figcaption>
-                <span class="zh">A01 · 同一位置多出一张单人沙发。</span>
-                <span class="en" lang="en">A01: an extra armchair in the same spot.</span>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </article>
-
-      <article class="project" id="spark-ignites">
-        <div class="project-head">
-          <span class="p-index">05</span>
-          <div>
-            <h3>星火燎原 SPARK IGNITES</h3>
-            <p class="p-sub"><span class="zh">2.5D 像素 RPG · 抢先体验 · Steam</span><span class="en" lang="en">A 2.5D pixel RPG · Early Access · Steam</span></p>
-          </div>
-          <span class="chip cool"><span class="zh">实习 · 团队项目</span><span class="en" lang="en">Internship · team project</span></span>
-        </div>
-        <div class="project-body">
-          <div class="p-text">
-            <p class="p-lead">
-              <span class="zh">在团队里，把剧本变成玩家能顺畅走完的剧情场面。</span>
-              <span class="en" lang="en">On a team, turning script into story scenes a player can move through without friction.</span>
-            </p>
-            <dl class="p-meta">
-              <div>
-                <dt><span class="zh">项目</span><span class="en" lang="en">Project</span></dt>
-                <dd><span class="zh">《星火燎原》SPARK IGNITES（Ignicorvus Studios，Steam）</span><span class="en" lang="en">SPARK IGNITES (Ignicorvus Studios, Steam)</span></dd>
-              </div>
-              <div>
-                <dt><span class="zh">实习</span><span class="en" lang="en">Internship</span></dt>
-                <dd><span class="zh">广州大胜网络科技有限公司 · 游戏动画导演实习（2025.5–2025.8）</span><span class="en" lang="en">Guangzhou Dasheng Network Technology · game animation director intern (May–Aug 2025)</span></dd>
-              </div>
-              <div>
-                <dt><span class="zh">我的工作</span><span class="en" lang="en">My role</span></dt>
-                <dd><span class="zh">剧情场面调度 · 任务位置触发点 · 道具摆放 · 镜头设计</span><span class="en" lang="en">Scene staging, quest trigger placement, prop placement, camera design</span></dd>
-              </div>
-              <div>
-                <dt><span class="zh">状态</span><span class="en" lang="en">Status</span></dt>
-                <dd><span class="zh">2026-04-01 在 Steam 开启抢先体验</span><span class="en" lang="en">Early Access on Steam since 1 April 2026</span></dd>
-              </div>
-            </dl>
-            <ul class="p-notes">
-              <li><strong><span class="zh">限制</span><span class="en" lang="en">Limit</span></strong>
-                <span class="zh">2.5D 像素项目，技术和资源有限；要在现有条件下把剧情演出来，而不是加需求。</span>
-                <span class="en" lang="en">A 2.5D pixel project with limited technology and resources: the task was to stage the story within those limits, not to add scope.</span></li>
-              <li><strong><span class="zh">做法</span><span class="en" lang="en">Approach</span></strong>
-                <span class="zh">按剧本拆场次，安排角色位置、任务触发点与道具，补镜头设计，让玩家顺着剧情走。</span>
-                <span class="en" lang="en">Break the script into scenes, place characters, quest triggers and props, and add camera design so the player can follow the story.</span></li>
-              <li><strong><span class="zh">结果</span><span class="en" lang="en">Result</span></strong>
-                <span class="zh">参与的剧情场次随游戏上线；项目在 Steam 进入抢先体验。</span>
-                <span class="en" lang="en">The scenes I worked on shipped with the game; the project entered Early Access on Steam.</span></li>
-              <li><strong><span class="zh">说明</span><span class="en" lang="en">Note</span></strong>
-                <span class="zh">这是团队作品。我只写自己参与的部分，整体设计归团队。</span>
-                <span class="en" lang="en">This is a team project. I describe only my part; the overall design belongs to the team.</span></li>
-            </ul>
-            <p class="note"><span class="zh">这段实习让我第一次把「剧本 → 场次 → 玩家实际走的路线」完整走了一遍：触发器放错，玩家就会错过剧情；镜头没给到，信息就丢了。</span><span class="en" lang="en">This internship was the first time I followed the whole chain from script to scene to the route a player actually walks: a misplaced trigger makes the player miss the story, and a missing camera shot loses the information.</span></p>
-            <p class="p-link-row"><a class="p-link" href="https://store.steampowered.com/app/3864890/" target="_blank" rel="noopener"><span class="zh">Steam 商店页 ↗</span><span class="en" lang="en">Steam store page ↗</span></a></p>
-          </div>
-          <figure class="official">
-            <img src="site/assets/img/spark-ignites-01.jpg" width="1920" height="1080" loading="lazy" alt="星火燎原官方 Steam 宣传截图：樱花树下的石阶与角色" />
-            <figcaption>
-              <span class="zh">官方宣传图 · Steam 商店页。团队作品，非个人项目截图。</span>
-              <span class="en" lang="en">Official promotional image from the Steam store page. A team project, not a solo capture.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </article>
+      <h2 class="work-heading"><span class="zh">四件作品</span><span class="en" lang="en">Four games</span></h2>
+      <p class="section-intro"><span class="zh">追查家史、穿越灰烬、循味追踪，或是在诊所里找出异常。</span><span class="en" lang="en">Explore a family history, cross an ash-covered city, track a scent or spot an anomaly.</span></p>
+      <div class="pieces"><article class="piece" id="citong">
+<img loading="lazy" src="site/assets/img/citong-2003-street.webp" alt="">
+<div class="piece-info"><p class="kind">01　<span class="zh">纸雕叙事探索</span><span class="en" lang="en">Paper-cut narrative adventure</span></p>
+<h3><a class="zh" href="artworks/echoes-of-quanzhou/index.html?lang=zh">刺桐旧梦</a><a class="en" lang="en" href="artworks/echoes-of-quanzhou/index.html?lang=en">Echoes of Quanzhou</a></h3>
+<p class="hook"><span class="zh">跟着念安走过三个年代的泉州，从一只香火袋追查家人的往事。</span><span class="en" lang="en">Follow a cloth amulet through three eras of Quanzhou to uncover Nian’an’s family history.</span></p></div></article>
+<article class="piece" id="wheel-of-the-wind">
+<img loading="lazy" src="site/assets/img/wind-gliding.webp" alt="">
+<div class="piece-info"><p class="kind">02　<span class="zh">第三人称动作冒险</span><span class="en" lang="en">Third-person traversal</span></p>
+<h3><a class="zh" href="artworks/wheel-of-the-wind/index_zh.html">风轮之旅</a><a class="en" lang="en" href="artworks/wheel-of-the-wind/index.html">Windwheel Journey</a></h3>
+<p class="hook"><span class="zh">把轮椅切换成滑翔或雪橇形态，在灰烬城邦里开辟路线。</span><span class="en" lang="en">Switch between glider and sled modes to steer a wheelchair through an ash-covered city.</span></p></div></article>
+<article class="piece" id="following-the-scent">
+<img loading="lazy" src="artworks/following-the-scent/courtyard.webp" alt="">
+<div class="piece-info"><p class="kind">03　<span class="zh">非对称捉迷藏</span><span class="en" lang="en">Asymmetric hide-and-seek</span></p>
+<h3><a class="zh" href="artworks/following-the-scent/index_zh.html">Following the Scent</a><a class="en" lang="en" href="artworks/following-the-scent/index.html">Following the Scent</a></h3>
+<p class="hook"><span class="zh">每十秒才能嗅闻一次。你能只靠方向提示找到三只躲起来的狗吗？</span><span class="en" lang="en">Sniff once every ten seconds to find three hidden dogs. You get a direction, but no distance.</span></p></div></article>
+<article class="piece" id="clinic-no-8">
+<img loading="lazy" src="site/assets/img/bhd-clinic-normal.webp" alt="">
+<div class="piece-info"><p class="kind">04　<span class="zh">第一人称循环解谜</span><span class="en" lang="en">First-person observation puzzle</span></p>
+<h3><a class="zh" href="artworks/before-heat-death/index.html?lang=zh">Before Heat Death: Echoes</a><a class="en" lang="en" href="artworks/before-heat-death/index.html?lang=en">Before Heat Death: Echoes</a></h3>
+<p class="hook"><span class="zh">每次走进同一间诊所，留意候诊区的变化，决定继续走还是回头。</span><span class="en" lang="en">Look for changes in the clinic. Turn back if something’s off, or walk on if all is well.</span></p></div></article></div>
+      <article id="spark-ignites"><img src="site/assets/img/spark-ignites-01.jpg" loading="lazy" alt="">
+      <div><small><span class="zh">游戏动画导演实习 · 2025 年 5–8 月</span><span class="en" lang="en">Game animation directing internship · May–Aug 2025</span></small>
+      <h3><a href="https://store.steampowered.com/app/3864890/" target="_blank" rel="noopener"><span class="zh">星火燎原</span><span class="en" lang="en">SPARK IGNITES</span> ↗</a></h3>
+      <p><span class="zh">为这款 2.5D 像素 RPG 设计剧情镜头、安排道具和任务触发点。</span><span class="en" lang="en">I staged story scenes, framed camera shots and placed quest triggers for this 2.5D pixel RPG.</span></p></div></article>
 
       <div class="mini-shelf" id="small-pieces">
         <h3>
-          <span class="zh">小东西，一并放在这</span>
-          <span class="en" lang="en">Small pieces, kept small</span>
+          <span class="zh">交互实验</span>
+          <span class="en" lang="en">Interactive experiments</span>
         </h3>
-        <p class="mini-intro">
-          <span class="zh">这些是练习和试验，不占主作品的位置。能在线跑的直接点开。</span>
-          <span class="en" lang="en">Exercises and experiments, kept off the main shelf. Anything that runs online opens straight from here.</span>
-        </p>
+        
         <ul class="mini-grid">
           <li>
             <a class="mini-item" href="artworks/landscape-in-hand/index.html" target="_blank" rel="noopener">
