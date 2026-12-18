@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 860" width="1600" height="860" role="img" aria-labelledby="title desc">
+  <title id="title">Scent ribbon study: the same trail fading and breaking with age</title>
+  <desc id="desc">Design diagram for a planned scent mechanic. A terracotta ribbon starts almost continuous, then becomes shorter, paler and more broken as it ages. A separate inset shows a scent decoy left at a fixed spot, with no trail leading away. Labels give only relative time, T = 0 to T = 3.</desc>
+
+  <defs>
+    <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d97850"/>
+      <stop offset="0.55" stop-color="#c65f3e"/>
+      <stop offset="1" stop-color="#aa4c34"/>
+    </linearGradient>
+    <linearGradient id="fullGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e28a61"/>
+      <stop offset="0.6" stop-color="#cb7250"/>
+      <stop offset="1" stop-color="#a75239"/>
+    </linearGradient>
+    <linearGradient id="dogEar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9e543b"/>
+      <stop offset="1" stop-color="#7c3c2b"/>
+    </linearGradient>
+    <linearGradient id="creamClay" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf4e4"/>
+      <stop offset="1" stop-color="#ddccb0"/>
+    </linearGradient>
+    <radialGradient id="dogMuzzle" cx="0.35" cy="0.3" r="0.95">
+      <stop offset="0" stop-color="#f5ddc3"/>
+      <stop offset="1" stop-color="#ddb998"/>
+    </radialGradient>
+    <radialGradient id="bagGrad" cx="0.35" cy="0.3" r="0.95">
+      <stop offset="0" stop-color="#f0cf8d"/>
+      <stop offset="1" stop-color="#c69a4e"/>
+    </radialGradient>
+    <radialGradient id="rabbitBlue" cx="0.35" cy="0.25" r="0.95">
+      <stop offset="0" stop-color="#6fa4b8"/>
+      <stop offset="0.58" stop-color="#4e89a1"/>
+      <stop offset="1" stop-color="#35677a"/>
+    </radialGradient>
+    <filter id="wobble" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.026" numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="blur16" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <pattern id="grain" width="44" height="44" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="6" r="1.1" fill="#443721" opacity=".10"/>
+      <circle cx="17" cy="3" r=".8" fill="#443721" opacity=".08"/>
+      <circle cx="31" cy="11" r="1.2" fill="#443721" opacity=".09"/>
+      <circle cx="40" cy="27" r=".9" fill="#443721" opacity=".08"/>
+      <circle cx="11" cy="24" r="1.1" fill="#443721" opacity=".07"/>
+      <circle cx="24" cy="37" r="1.1" fill="#443721" opacity=".09"/>
+      <circle cx="37" cy="41" r=".8" fill="#443721" opacity=".08"/>
+      <circle cx="6" cy="38" r=".9" fill="#443721" opacity=".07"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="860" fill="#f7f0df"/>
+  <path d="M0 676 C260 630 470 704 734 662 C1010 618 1244 676 1600 608 L1600 860 L0 860 Z" fill="#e7e7cf" opacity=".7"/>
+  <path d="M0 742 C300 700 540 762 804 730 C1100 694 1320 738 1600 690 L1600 860 L0 860 Z" fill="#dce0c1" opacity=".6"/>
+
+  <!-- Decoy inset -->
+  <g>
+    <rect x="78" y="76" width="542" height="324" rx="30" fill="#fcf7ea" stroke="#d7c7a5" stroke-width="3"/>
+    <rect x="106" y="146" width="486" height="218" rx="24" fill="#e2ebd0"/>
+    <text x="108" y="126" font-family="'Segoe UI', 'Microsoft YaHei', Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="1.2" fill="#3f4a39">DECOY / 诱饵</text>
+    <text x="592" y="126" text-anchor="end" font-family="'Segoe UI', 'Microsoft YaHei', Arial, sans-serif" font-size="17" font-weight="600" letter-spacing=".6" fill="#7d755f">STATIONARY / 原地</text>
+    <!-- short grass -->
+    <g fill="#91a876" opacity=".78">
+      <path d="M130 338 q7 -33 20 -38 q2 25 -8 39 Z"/>
+      <path d="M158 342 q3 -26 16 -32 q2 19 -6 34 Z"/>
+      <path d="M548 330 q7 -31 20 -36 q2 23 -8 37 Z"/>
+      <path d="M573 334 q3 -24 15 -29 q2 18 -5 31 Z"/>
+    </g>
+    <!-- scent bag and rings -->
+    <g filter="url(#wobble)">
+      <circle cx="252" cy="268" r="108" fill="none" stroke="#d27a57" stroke-width="4" opacity=".2" stroke-dasharray="8 14"/>
+      <circle cx="252" cy="268" r="80" fill="none" stroke="#d27a57" stroke-width="5" opacity=".32"/>
+      <circle cx="252" cy="268" r="54" fill="none" stroke="#d27a57" stroke-width="5" opacity=".48"/>
+      <!-- sack -->
+      <path d="M225 248 C224 232 239 222 253 222 C267 222 281 233 280 249 C300 261 295 300 252 305 C209 300 204 261 225 248 Z" fill="url(#bagGrad)" stroke="#8f6a34" stroke-width="3"/>
+      <path d="M232 251 C242 244 264 243 274 251" fill="none" stroke="#92703b" stroke-width="5" opacity=".66" stroke-linecap="round"/>
+      <path d="M252 220 C244 206 247 196 252 186 C258 197 262 208 252 220 Z" fill="#e5c46f" stroke="#92703b" stroke-width="2.5"/>
+      <circle cx="252" cy="270" r="13" fill="#b65d3c" opacity=".75"/>
+    </g>
+    <!-- rabbit silhouette -->
+    <g filter="url(#wobble)">
+      <ellipse cx="479" cy="316" rx="55" ry="17" fill="#364f5a" opacity=".14" filter="url(#blur16)"/>
+      <ellipse cx="461" cy="241" rx="19" ry="54" fill="#3f7285" transform="rotate(-9 461 241)"/>
+      <ellipse cx="489" cy="237" rx="19" ry="56" fill="#3f7285" transform="rotate(8 489 237)"/>
+      <path d="M478 246 C447 247 430 278 432 312 C433 341 447 348 476 348 C509 348 525 334 523 306 C521 273 504 246 478 246 Z" fill="url(#rabbitBlue)"/>
+      <circle cx="472" cy="219" r="32" fill="#528ba0"/>
+      <ellipse cx="460" cy="218" rx="4.2" ry="5.2" fill="#2a2825"/>
+      <ellipse cx="487" cy="217" rx="4.2" ry="5.2" fill="#2a2825"/>
+      <path d="M466 228 Q474 223 482 228" fill="none" stroke="#7c5b52" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <!-- dotted hand-off line -->
+    <path d="M433 288 C388 286 350 284 318 282" fill="none" stroke="#5f7f8d" stroke-width="4" stroke-dasharray="5 12" stroke-linecap="round" opacity=".65"/>
+    <path d="M321 273 L304 282 L322 292 Z" fill="#5f7f8d" opacity=".65"/>
+    <circle cx="208" cy="271" r="5" fill="#fff6e0" opacity=".45"/>
+  </g>
+
+  <!-- Environmental traces: rabbit prints and one bent tuft -->
+  <g opacity=".46">
+    <g fill="#c7b995" stroke="#a18e69" stroke-width="1.6">
+      <ellipse cx="659" cy="555" rx="14" ry="9" transform="rotate(-18 659 555)"/>
+      <circle cx="642" cy="544" r="4.2"/>
+      <circle cx="652" cy="537" r="4.2"/>
+      <circle cx="665" cy="539" r="4.2"/>
+      <ellipse cx="704" cy="537" rx="13" ry="8" transform="rotate(20 704 537)"/>
+      <circle cx="688" cy="526" r="4"/>
+      <circle cx="698" cy="519" r="4"/>
+      <circle cx="711" cy="521" r="4"/>
+      <ellipse cx="1086" cy="452" rx="12" ry="7" transform="rotate(-14 1086 452)"/>
+      <circle cx="1072" cy="442" r="3.6"/>
+      <circle cx="1081" cy="436" r="3.6"/>
+      <circle cx="1092" cy="438" r="3.6"/>
+    </g>
+    <g fill="#7f9864" opacity=".9">
+      <path d="M1170 522 q8 -34 22 -39 q2 26 -9 41 Z"/>
+      <path d="M1196 526 q3 -26 16 -32 q2 19 -6 34 Z"/>
+      <path d="M1138 520 q2 -22 14 -28 q3 17 -5 29 Z" opacity=".62"/>
+    </g>
+  </g>
+
+  <!-- Ground shadow under the main ribbon -->
+  <g filter="url(#blur16)" opacity=".16" fill="none" stroke="#5d4a2b" stroke-linecap="round">
+    <path d="M208 665 C282 718 394 720 496 628" stroke-width="24"/>
+    <path d="M574 600 C684 557 789 597 894 535" stroke-width="22"/>
+    <path d="M974 511 C1068 473 1156 475 1248 416" stroke-width="20"/>
+    <path d="M1326 390 C1412 340 1478 316 1526 250" stroke-width="16"/>
+  </g>
+
+  <!-- Main scent ribbon: fresh to old -->
+  <g id="ribbon" filter="url(#wobble)" fill="none" stroke="url(#ribbonGrad)" stroke-linecap="round">
+    <path d="M208 652 C282 706 394 708 496 618" pathLength="100" stroke-width="30" stroke-dasharray="22 1.2" opacity=".97"/>
+    <path d="M574 592 C684 546 789 586 894 522" pathLength="100" stroke-width="28" stroke-dasharray="19 3.2" opacity=".82"/>
+    <path d="M974 500 C1068 462 1156 464 1248 404" pathLength="100" stroke-width="24" stroke-dasharray="16 5.4" opacity=".58"/>
+    <path d="M1326 378 C1412 328 1478 302 1526 238" pathLength="100" stroke-width="16" stroke-dasharray="11 9" opacity=".38"/>
+  </g>
+
+  <!-- Ribbon highlights -->
+  <g fill="none" stroke="#ffe6d4" stroke-linecap="round" opacity=".38" transform="translate(-1 -4)">
+    <path d="M208 652 C282 706 394 708 496 618" pathLength="100" stroke-width="6" stroke-dasharray="22 1.2"/>
+    <path d="M574 592 C684 546 789 586 894 522" pathLength="100" stroke-width="5.5" stroke-dasharray="19 3.2"/>
+    <path d="M974 500 C1068 462 1156 464 1248 404" pathLength="100" stroke-width="4.5" stroke-dasharray="16 5.4" opacity=".7"/>
+  </g>
+
+  <!-- Time labels -->
+  <g font-family="'Segoe UI', 'Microsoft YaHei', Arial, sans-serif" font-weight="700">
+    <g>
+      <rect x="278" y="520" width="128" height="50" rx="25" fill="#fff8ea" stroke="#cb7050" stroke-width="2.5"/>
+      <text x="342" y="554" text-anchor="middle" font-size="22" fill="#8f452f">T = 0</text>
+    </g>
+    <g>
+      <rect x="592" y="442" width="142" height="50" rx="25" fill="#fff8ea" stroke="#cb7050" stroke-width="2.5" opacity=".88"/>
+      <text x="663" y="476" text-anchor="middle" font-size="22" fill="#8f452f">T = − 1</text>
+    </g>
+    <g>
+      <rect x="958" y="354" width="128" height="50" rx="25" fill="#fff8ea" stroke="#ba6347" stroke-width="2.2" opacity=".72"/>
+      <text x="1022" y="388" text-anchor="middle" font-size="22" fill="#91503c" opacity=".8">T = − 2</text>
+    </g>
+    <g>
+      <rect x="1300" y="218" width="128" height="50" rx="25" fill="#fff8ea" stroke="#b25b43" stroke-width="2" opacity=".62"/>
+      <text x="1364" y="252" text-anchor="middle" font-size="22" fill="#88503e" opacity=".7">T = − 3</text>
+    </g>
+  </g>
+
+  <!-- Legend -->
+  <g>
+    <rect x="80" y="752" width="1440" height="76" rx="28" fill="#fcf7ea" stroke="#d8c9a9" stroke-width="2.5"/>
+    <g fill="none" stroke="#c96843" stroke-linecap="round">
+      <path d="M112 790 L172 790" stroke-width="9"/>
+      <path d="M461 790 L487 790 M505 790 L521 790" stroke-width="8" opacity=".8"/>
+      <path d="M814 790 L826 790 M842 790 L848 790 M862 790 L865 790" stroke-width="6" opacity=".55"/>
+    </g>
+    <g fill="#e6c27c" stroke="#9d763d" stroke-width="2">
+      <circle cx="1184" cy="790" r="17" fill="none" stroke="#c96843" stroke-width="3" opacity=".5"/>
+      <circle cx="1184" cy="790" r="10" fill="none" stroke="#c96843" stroke-width="3" opacity=".65"/>
+      <path d="M1171 789 C1170 778 1178 773 1184 773 C1190 773 1198 778 1197 789 C1209 797 1204 810 1184 812 C1164 810 1159 797 1171 789 Z" fill="url(#bagGrad)" stroke-width="2"/>
+    </g>
+    <g font-family="'Segoe UI', 'Microsoft YaHei', Arial, sans-serif" fill="#43503d" font-weight="700" font-size="20">
+      <text x="188" y="797">FRESH / 新鲜</text>
+      <text x="540" y="797">AGING / 变淡</text>
+      <text x="886" y="797">BROKEN / 断裂</text>
+      <text x="1220" y="797">DECOY / 诱饵</text>
+    </g>
+  </g>
+
+  <rect width="1600" height="860" fill="url(#grain)" opacity=".5" pointer-events="none"/>
+  <rect width="1600" height="860" fill="none" stroke="#2f2a1f" stroke-opacity=".08" stroke-width="24" pointer-events="none"/>
+</svg>

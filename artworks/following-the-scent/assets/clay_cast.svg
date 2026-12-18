@@ -1,0 +1,392 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
+  <title id="title">Clay direction: a terracotta dog and three differently coloured rabbits</title>
+  <desc id="desc">Concept art for the planned claymation look. A seated terracotta dog sniffs the ground in a miniature farm while three rabbits—blue, sage green and ochre—watch from the grass. This is a design study, not an in-game asset.</desc>
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7edd8"/>
+      <stop offset="1" stop-color="#eddfc0"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.4" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#f7e6a9"/>
+      <stop offset="1" stop-color="#ecd07f"/>
+    </radialGradient>
+    <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8dfb6"/>
+      <stop offset="1" stop-color="#c5d09d"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9c88f"/>
+      <stop offset="1" stop-color="#9eb277"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8b17e"/>
+      <stop offset="1" stop-color="#b89f6d"/>
+    </linearGradient>
+    <linearGradient id="barnWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0d5ad"/>
+      <stop offset="1" stop-color="#d5b18a"/>
+    </linearGradient>
+    <linearGradient id="barnRoof" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bd7250"/>
+      <stop offset="1" stop-color="#99523a"/>
+    </linearGradient>
+    <radialGradient id="dogBody" cx="0.34" cy="0.28" r="0.88">
+      <stop offset="0" stop-color="#e28a61"/>
+      <stop offset="0.55" stop-color="#cb7250"/>
+      <stop offset="1" stop-color="#a75239"/>
+    </radialGradient>
+    <radialGradient id="dogHead" cx="0.32" cy="0.25" r="0.9">
+      <stop offset="0" stop-color="#e6946b"/>
+      <stop offset="0.6" stop-color="#ce7653"/>
+      <stop offset="1" stop-color="#af583e"/>
+    </radialGradient>
+    <linearGradient id="dogEar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9e543b"/>
+      <stop offset="1" stop-color="#7c3c2b"/>
+    </linearGradient>
+    <radialGradient id="dogMuzzle" cx="0.35" cy="0.3" r="0.95">
+      <stop offset="0" stop-color="#f5ddc3"/>
+      <stop offset="1" stop-color="#ddb998"/>
+    </radialGradient>
+    <radialGradient id="rabbitBlue" cx="0.35" cy="0.25" r="0.95">
+      <stop offset="0" stop-color="#6fa4b8"/>
+      <stop offset="0.58" stop-color="#4e89a1"/>
+      <stop offset="1" stop-color="#35677a"/>
+    </radialGradient>
+    <radialGradient id="rabbitBlueHead" cx="0.34" cy="0.25" r="0.92">
+      <stop offset="0" stop-color="#7aafc0"/>
+      <stop offset="0.62" stop-color="#538da4"/>
+      <stop offset="1" stop-color="#396c7e"/>
+    </radialGradient>
+    <radialGradient id="rabbitGreen" cx="0.37" cy="0.24" r="0.95">
+      <stop offset="0" stop-color="#a9c28d"/>
+      <stop offset="0.58" stop-color="#87a76f"/>
+      <stop offset="1" stop-color="#607d52"/>
+    </radialGradient>
+    <radialGradient id="rabbitGreenHead" cx="0.35" cy="0.26" r="0.92">
+      <stop offset="0" stop-color="#b8cf9e"/>
+      <stop offset="0.6" stop-color="#8fad77"/>
+      <stop offset="1" stop-color="#648258"/>
+    </radialGradient>
+    <radialGradient id="rabbitOchre" cx="0.35" cy="0.25" r="0.95">
+      <stop offset="0" stop-color="#ecc27b"/>
+      <stop offset="0.58" stop-color="#d7a257"/>
+      <stop offset="1" stop-color="#ae7938"/>
+    </radialGradient>
+    <radialGradient id="rabbitOchreHead" cx="0.34" cy="0.25" r="0.92">
+      <stop offset="0" stop-color="#f1cc89"/>
+      <stop offset="0.62" stop-color="#dca95d"/>
+      <stop offset="1" stop-color="#b27d3c"/>
+    </radialGradient>
+    <radialGradient id="creamClay" cx="0.36" cy="0.28" r="0.95">
+      <stop offset="0" stop-color="#fbf4e4"/>
+      <stop offset="1" stop-color="#ddccb0"/>
+    </radialGradient>
+    <linearGradient id="pinkInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efc0b5"/>
+      <stop offset="1" stop-color="#d68f88"/>
+    </linearGradient>
+    <filter id="blur18" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="blur8" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="clayEdge" x="-12%" y="-12%" width="124%" height="128%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.016 0.024" numOctaves="2" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="grain" width="46" height="46" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="7" r="1.1" fill="#453824" opacity=".10"/>
+      <circle cx="18" cy="3" r=".8" fill="#453824" opacity=".08"/>
+      <circle cx="33" cy="12" r="1.3" fill="#453824" opacity=".09"/>
+      <circle cx="42" cy="28" r=".9" fill="#453824" opacity=".08"/>
+      <circle cx="12" cy="25" r="1.2" fill="#453824" opacity=".07"/>
+      <circle cx="25" cy="38" r="1.1" fill="#453824" opacity=".09"/>
+      <circle cx="39" cy="43" r=".8" fill="#453824" opacity=".08"/>
+      <circle cx="6" cy="40" r=".9" fill="#453824" opacity=".07"/>
+    </pattern>
+  </defs>
+
+  <!-- Set: sky and distant farm -->
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1360" cy="174" r="104" fill="url(#sun)" opacity=".72"/>
+  <path d="M80 188 C100 150 152 146 178 170 C198 132 256 126 283 166 C321 152 366 176 366 214 L80 214 Z" fill="#fffaf0" opacity=".72"/>
+  <path d="M470 146 C486 120 524 116 542 135 C560 108 604 106 623 136 C651 127 684 144 688 170 L470 170 Z" fill="#fffaf0" opacity=".58"/>
+
+  <!-- Barn, far right -->
+  <g>
+    <ellipse cx="1275" cy="545" rx="250" ry="32" fill="#5b4a2e" opacity=".14" filter="url(#blur18)"/>
+    <rect x="1130" y="290" width="296" height="250" rx="14" fill="url(#barnWall)"/>
+    <rect x="1130" y="290" width="296" height="22" rx="11" fill="#e5c69e" opacity=".82"/>
+    <path d="M1084 300 L1278 164 L1472 300 Z" fill="url(#barnRoof)"/>
+    <path d="M1128 293 L1278 186 L1428 293 Z" fill="#c9825e" opacity=".5"/>
+    <path d="M1278 164 L1472 300 L1420 300 L1278 202 Z" fill="#7d3d2a" opacity=".22"/>
+    <rect x="1218" y="386" width="98" height="154" rx="49" fill="#6e4c35"/>
+    <rect x="1232" y="401" width="70" height="139" rx="35" fill="#57402f"/>
+    <circle cx="1278" cy="340" r="35" fill="#6e4c35"/>
+    <circle cx="1278" cy="340" r="28" fill="#f4ead6"/>
+    <path d="M1278 312 L1278 368 M1250 340 L1306 340" stroke="#8f6b4c" stroke-width="5" opacity=".55" stroke-linecap="round"/>
+    <path d="M1162 300 L1162 536 M1392 300 L1392 536" stroke="#b9916a" stroke-width="6" opacity=".34" stroke-linecap="round"/>
+  </g>
+
+  <!-- Trees and hedges -->
+  <g>
+    <path d="M84 538 C94 464 159 426 230 444 C286 402 377 425 391 491 C447 485 482 518 480 557 L84 557 Z" fill="#92a977"/>
+    <path d="M109 529 C125 472 177 448 230 466 C281 431 345 452 357 505 C400 500 434 525 432 554 L109 560 Z" fill="#a7bb86" opacity=".76"/>
+    <path d="M606 542 C621 493 661 474 708 488 C742 452 809 461 827 509 C870 506 897 529 895 553 L606 553 Z" fill="#8ca272" opacity=".7"/>
+  </g>
+
+  <!-- Fence -->
+  <g stroke="#d9c29b" stroke-width="18" stroke-linecap="round">
+    <path d="M520 455 L1015 435" opacity=".78"/>
+    <path d="M520 489 L1015 469" opacity=".78"/>
+    <path d="M574 414 L574 509 M684 410 L684 504 M794 405 L794 499 M904 400 L904 494 M1008 396 L1008 489" stroke="#c3a77e" stroke-width="13"/>
+  </g>
+
+  <!-- Ground -->
+  <path d="M0 566 C210 525 420 592 650 562 C890 531 1110 590 1600 533 L1600 900 L0 900 Z" fill="url(#hillBack)"/>
+  <path d="M0 650 C260 600 500 678 790 638 C1060 602 1320 664 1600 610 L1600 900 L0 900 Z" fill="url(#hillMid)"/>
+  <path d="M0 786 C250 748 490 812 790 780 C1090 748 1340 792 1600 760 L1600 900 L0 900 Z" fill="url(#ground)"/>
+  <path d="M0 786 C250 748 490 812 790 780 C1090 748 1340 792 1600 760" fill="none" stroke="#d6c08f" stroke-width="8" opacity=".55"/>
+
+  <!-- Ground details: grass tufts, pebbles, footprints -->
+  <g fill="#778f59" opacity=".58">
+    <path d="M30 770 q6 -30 18 -33 q1 21 -6 35 Z"/>
+    <path d="M54 768 q2 -24 16 -31 q3 19 -5 32 Z"/>
+    <path d="M1516 724 q7 -28 19 -31 q0 21 -8 34 Z"/>
+    <path d="M1542 726 q3 -23 16 -28 q1 18 -7 30 Z"/>
+    <path d="M737 760 q5 -25 17 -29 q1 19 -6 31 Z"/>
+    <path d="M762 760 q2 -21 14 -26 q3 17 -5 28 Z"/>
+  </g>
+  <g fill="#9b875f" opacity=".45">
+    <ellipse cx="638" cy="792" rx="17" ry="9"/>
+    <ellipse cx="670" cy="806" rx="10" ry="5"/>
+    <ellipse cx="1486" cy="786" rx="15" ry="8"/>
+    <ellipse cx="84" cy="830" rx="19" ry="8"/>
+  </g>
+  <g fill="#a08d66" opacity=".28">
+    <ellipse cx="318" cy="850" rx="18" ry="9" transform="rotate(-12 318 850)"/>
+    <ellipse cx="350" cy="864" rx="14" ry="8" transform="rotate(10 350 864)"/>
+    <ellipse cx="463" cy="836" rx="17" ry="9" transform="rotate(-22 463 836)"/>
+  </g>
+
+  <!-- Character shadows -->
+  <ellipse cx="360" cy="834" rx="212" ry="36" fill="#463a22" opacity=".22" filter="url(#blur18)"/>
+  <ellipse cx="720" cy="817" rx="150" ry="25" fill="#463a22" opacity=".2" filter="url(#blur18)"/>
+  <ellipse cx="1060" cy="824" rx="170" ry="25" fill="#463a22" opacity=".2" filter="url(#blur18)"/>
+  <ellipse cx="1400" cy="825" rx="130" ry="24" fill="#463a22" opacity=".2" filter="url(#blur18)"/>
+
+  <!-- The dog: terracotta, seated and sniffing down to the right -->
+  <g transform="translate(110 350) scale(1.02)" aria-label="Terracotta clay dog" filter="url(#clayEdge)">
+    <!-- tail -->
+    <path d="M136 358 C80 348 38 300 42 244 C45 203 72 185 92 211 C113 239 92 278 111 306 C123 324 137 335 146 349 Z" fill="#924832"/>
+    <path d="M63 239 C63 213 79 204 90 222" fill="none" stroke="#e7a17c" stroke-width="7" opacity=".25" stroke-linecap="round"/>
+    <!-- body -->
+    <path d="M128 462 C92 431 82 359 115 303 C148 246 219 219 268 249 C301 269 304 326 288 370 C279 394 289 426 302 449 C310 461 302 470 286 470 L167 470 C144 470 132 468 128 462 Z" fill="url(#dogBody)"/>
+    <!-- darker back edge -->
+    <path d="M127 423 C105 383 107 326 136 283 C166 239 222 228 257 246 C217 228 153 244 122 296 C96 342 99 405 127 448 Z" fill="#7f3d2c" opacity=".17"/>
+    <!-- belly / chest -->
+    <ellipse cx="257" cy="363" rx="57" ry="89" fill="#f0b48f" opacity=".58"/>
+    <!-- hind leg and paw -->
+    <ellipse cx="173" cy="410" rx="92" ry="65" fill="#bd6446"/>
+    <ellipse cx="132" cy="459" rx="58" ry="23" fill="#e4aa83"/>
+    <path d="M157 395 C178 389 202 401 208 421" fill="none" stroke="#8e412e" stroke-width="6" opacity=".32" stroke-linecap="round"/>
+    <!-- front legs / paws -->
+    <path d="M230 365 C224 401 236 441 252 463 C260 471 280 471 284 463 C279 430 286 394 279 363 Z" fill="#b25b3f"/>
+    <path d="M262 360 C258 400 270 438 281 461 C290 471 310 470 314 462 C309 425 312 390 298 354 Z" fill="#c16a49"/>
+    <ellipse cx="278" cy="464" rx="32" ry="17" fill="#e9b18b"/>
+    <ellipse cx="307" cy="463" rx="34" ry="17" fill="#edb690"/>
+    <path d="M266 460 q9 8 19 1 M296 459 q9 8 19 1" fill="none" stroke="#9e523a" stroke-width="4" opacity=".38" stroke-linecap="round"/>    <!-- collar -->
+    <path d="M205 291 C232 321 281 334 326 314" fill="none" stroke="#e4c568" stroke-width="17" stroke-linecap="round"/>
+    <path d="M207 293 C234 322 281 333 325 315" fill="none" stroke="#8c6e2e" stroke-width="4" opacity=".35" stroke-linecap="round"/>
+    <circle cx="285" cy="326" r="17" fill="#e9ce74"/>
+    <circle cx="285" cy="326" r="9" fill="#9d7a32" opacity=".38"/>
+    <!-- ears -->
+    <path d="M235 143 C202 139 178 178 177 235 C176 290 195 319 220 315 C235 311 231 280 230 246 C229 210 247 183 258 166 Z" fill="url(#dogEar)"/>
+    <path d="M355 143 C390 149 407 194 404 251 C402 301 382 323 362 316 C350 308 364 274 360 244 C356 209 337 178 327 162 Z" fill="url(#dogEar)"/>
+    <path d="M198 223 C197 267 205 291 216 300" fill="none" stroke="#d08a6c" stroke-width="7" opacity=".25" stroke-linecap="round"/>
+    <path d="M390 218 C393 262 384 291 373 304" fill="none" stroke="#d08a6c" stroke-width="7" opacity=".22" stroke-linecap="round"/>
+    <!-- head -->
+    <ellipse cx="298" cy="208" rx="100" ry="90" fill="url(#dogHead)"/>
+    <ellipse cx="264" cy="169" rx="33" ry="19" fill="#f3b38f" opacity=".35"/>
+    <!-- brow -->
+    <path d="M297 182 C310 171 329 171 343 181" fill="none" stroke="#914631" stroke-width="6" opacity=".35" stroke-linecap="round"/>
+    <!-- muzzle -->
+    <ellipse cx="344" cy="264" rx="72" ry="51" fill="url(#dogMuzzle)" transform="rotate(8 344 264)"/>
+    <circle cx="319" cy="251" r="3.5" fill="#a87c5c" opacity=".55"/>
+    <circle cx="330" cy="243" r="2.8" fill="#a87c5c" opacity=".5"/>
+    <circle cx="310" cy="242" r="2.4" fill="#a87c5c" opacity=".45"/>
+    <!-- nose -->
+    <ellipse cx="399" cy="254" rx="25" ry="17" fill="#3b302a" transform="rotate(-8 399 254)"/>
+    <ellipse cx="393" cy="249" rx="8" ry="4" fill="#fff" opacity=".3"/>
+    <path d="M387 268 C380 283 362 286 350 278" fill="none" stroke="#6e4a37" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+    <!-- eye -->
+    <ellipse cx="323" cy="207" rx="11" ry="15" fill="#322b27"/>
+    <circle cx="327" cy="202" r="3.6" fill="#fff" opacity=".8"/>
+    <path d="M307 196 C316 186 331 185 341 192" fill="none" stroke="#703423" stroke-width="5" opacity=".55" stroke-linecap="round"/>
+    <!-- cheek / clay creases -->
+    <path d="M279 274 C291 285 309 290 326 289" fill="none" stroke="#8a3e2a" stroke-width="5" opacity=".2" stroke-linecap="round"/>
+    <path d="M150 395 C170 384 195 386 211 400" fill="none" stroke="#7e3e2d" stroke-width="5" opacity=".25" stroke-linecap="round"/>
+    <path d="M163 411 C182 399 207 402 219 417" fill="none" stroke="#7e3e2d" stroke-width="4" opacity=".16" stroke-linecap="round"/>
+  </g>
+
+  <!-- Rabbit one: pond blue, upright and watching the dog -->
+  <g transform="translate(570 462)" aria-label="Blue clay rabbit" filter="url(#clayEdge)">
+    <circle cx="54" cy="280" r="35" fill="url(#creamClay)"/>
+    <circle cx="47" cy="272" r="23" fill="#fffaf0" opacity=".22"/>
+    <!-- ears behind head -->
+    <g transform="rotate(-8 112 16)">
+      <ellipse cx="112" cy="16" rx="27" ry="76" fill="#3e7285"/>
+      <ellipse cx="112" cy="25" rx="13" ry="54" fill="url(#pinkInner)"/>
+    </g>
+    <g transform="rotate(10 187 14)">
+      <ellipse cx="187" cy="14" rx="28" ry="80" fill="#3e7285"/>
+      <ellipse cx="187" cy="24" rx="13" ry="57" fill="url(#pinkInner)"/>
+    </g>
+    <!-- body -->
+    <path d="M150 123 C108 123 86 171 87 227 C88 292 113 338 161 338 C210 338 238 288 234 227 C230 166 204 123 150 123 Z" fill="url(#rabbitBlue)"/>
+    <ellipse cx="151" cy="252" rx="52" ry="67" fill="#d6e7ea" opacity=".62"/>
+    <!-- feet -->
+    <ellipse cx="105" cy="331" rx="49" ry="21" fill="#d6e6e8"/>
+    <ellipse cx="199" cy="331" rx="49" ry="21" fill="#d6e6e8"/>
+    <path d="M94 331 q11 8 22 1 M188 331 q11 8 22 1" fill="none" stroke="#548194" stroke-width="4" opacity=".35" stroke-linecap="round"/>
+    <!-- arms -->
+    <ellipse cx="111" cy="228" rx="24" ry="46" fill="#6a9db1" transform="rotate(22 111 228)"/>
+    <ellipse cx="194" cy="227" rx="24" ry="46" fill="#6a9db1" transform="rotate(-22 194 227)"/>
+    <path d="M129 263 C138 269 147 269 156 263" fill="none" stroke="#47788b" stroke-width="4" opacity=".35" stroke-linecap="round"/>
+    <!-- head -->
+    <ellipse cx="148" cy="101" rx="82" ry="74" fill="url(#rabbitBlueHead)"/>
+    <ellipse cx="119" cy="72" rx="29" ry="16" fill="#c5e0e6" opacity=".28"/>
+    <!-- cheeks -->
+    <ellipse cx="122" cy="127" rx="35" ry="27" fill="#eef2e9"/>
+    <ellipse cx="175" cy="127" rx="35" ry="27" fill="#eef2e9"/>
+    <!-- eyes -->
+    <ellipse cx="113" cy="96" rx="10" ry="13" fill="#2d2a27"/>
+    <ellipse cx="181" cy="96" rx="10" ry="13" fill="#2d2a27"/>
+    <circle cx="116" cy="91" r="3.4" fill="#fff" opacity=".85"/>
+    <circle cx="184" cy="91" r="3.4" fill="#fff" opacity=".85"/>
+    <path d="M99 78 C106 72 115 72 122 76 M170 76 C178 72 187 73 194 79" fill="none" stroke="#345d6d" stroke-width="5" opacity=".36" stroke-linecap="round"/>
+    <!-- nose and mouth -->
+    <path d="M139 116 Q148 110 157 116 Q148 128 139 116 Z" fill="#c77e78"/>
+    <path d="M148 127 L148 134 M148 134 C140 142 130 143 123 139 M148 134 C156 142 166 143 173 139" fill="none" stroke="#7f5a52" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+    <!-- whiskers -->
+    <g stroke="#3b5960" stroke-width="3.5" opacity=".35" stroke-linecap="round">
+      <path d="M101 128 L70 120 M101 136 L69 137 M198 128 L229 121 M198 136 L229 138"/>
+    </g>
+    <path d="M190 184 C203 211 203 241 192 260" fill="none" stroke="#83b0bf" stroke-width="6" opacity=".23" stroke-linecap="round"/>
+    <path d="M112 186 C98 216 99 247 111 272" fill="none" stroke="#2f5f70" stroke-width="5" opacity=".18" stroke-linecap="round"/>
+  </g>
+
+  <!-- Rabbit two: sage green, crouched low with ears laid back -->
+  <g transform="translate(900 540)" aria-label="Sage green clay rabbit" filter="url(#clayEdge)">
+    <circle cx="25" cy="219" r="31" fill="url(#creamClay)"/>
+    <!-- laid-back ears -->
+    <g transform="rotate(-51 184 64)">
+      <ellipse cx="184" cy="64" rx="24" ry="78" fill="#6e8b61"/>
+      <ellipse cx="184" cy="73" rx="11" ry="55" fill="url(#pinkInner)"/>
+    </g>
+    <g transform="rotate(-27 242 55)">
+      <ellipse cx="242" cy="55" rx="24" ry="83" fill="#769568"/>
+      <ellipse cx="242" cy="66" rx="11" ry="58" fill="url(#pinkInner)"/>
+    </g>
+    <!-- body -->
+    <path d="M43 240 C40 177 91 130 160 126 C218 123 259 159 262 204 C265 246 224 270 165 270 C111 270 46 266 43 240 Z" fill="url(#rabbitGreen)"/>
+    <ellipse cx="139" cy="235" rx="88" ry="29" fill="#dce7ca" opacity=".36"/>
+    <!-- big hind leg -->
+    <ellipse cx="107" cy="208" rx="65" ry="57" fill="#a7bd8f"/>
+    <ellipse cx="82" cy="251" rx="50" ry="20" fill="#dbe5c9"/>
+    <path d="M59 252 q11 8 22 1 M101 222 C120 213 145 218 158 234" fill="none" stroke="#5e7d52" stroke-width="4.5" opacity=".3" stroke-linecap="round"/>
+    <!-- head -->
+    <ellipse cx="231" cy="146" rx="74" ry="67" fill="url(#rabbitGreenHead)"/>
+    <ellipse cx="204" cy="111" rx="27" ry="15" fill="#d7e6c5" opacity=".28"/>
+    <!-- cheeks and muzzle -->
+    <ellipse cx="209" cy="170" rx="31" ry="24" fill="#edf2e4"/>
+    <ellipse cx="259" cy="170" rx="31" ry="24" fill="#edf2e4"/>
+    <!-- eyes (wide) -->
+    <ellipse cx="202" cy="138" rx="10" ry="13" fill="#2d2a27"/>
+    <ellipse cx="268" cy="138" rx="10" ry="13" fill="#2d2a27"/>
+    <circle cx="205" cy="133" r="3.4" fill="#fff" opacity=".85"/>
+    <circle cx="271" cy="133" r="3.4" fill="#fff" opacity=".85"/>
+    <path d="M189 119 C197 112 207 113 214 118 M256 118 C264 113 275 114 283 121" fill="none" stroke="#58744d" stroke-width="5" opacity=".35" stroke-linecap="round"/>
+    <!-- nose -->
+    <path d="M225 160 Q234 154 243 160 Q234 171 225 160 Z" fill="#c77e78"/>
+    <path d="M234 171 L234 178 M234 178 C225 186 216 187 209 183 M234 178 C243 186 252 187 259 183" fill="none" stroke="#7d6353" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+    <g stroke="#415f46" stroke-width="3.5" opacity=".33" stroke-linecap="round">
+      <path d="M188 171 L156 163 M188 179 L156 181 M283 171 L314 164 M283 179 L314 182"/>
+    </g>
+    <!-- forelegs -->
+    <path d="M266 223 C276 236 290 245 305 251 C313 254 311 266 301 266 C282 264 263 254 250 239 Z" fill="#9ab783"/>
+    <ellipse cx="302" cy="261" rx="24" ry="14" fill="#dce6ca"/>
+    <path d="M295 261 q8 6 16 1" fill="none" stroke="#5f7f54" stroke-width="3.5" opacity=".35" stroke-linecap="round"/>
+    <path d="M160 190 C176 206 193 214 211 214" fill="none" stroke="#dce7ca" stroke-width="6" opacity=".25" stroke-linecap="round"/>
+  </g>
+
+  <!-- Rabbit three: ochre, tall and alert, with one bent ear and a leaf-green neckerchief -->
+  <g transform="translate(1280 440)" aria-label="Ochre clay rabbit" filter="url(#clayEdge)">
+    <circle cx="50" cy="285" r="34" fill="url(#creamClay)"/>
+    <!-- ears behind head -->
+    <g transform="rotate(-5 112 12)">
+      <ellipse cx="112" cy="12" rx="26" ry="81" fill="#b07a39"/>
+      <ellipse cx="112" cy="24" rx="12" ry="56" fill="url(#pinkInner)"/>
+    </g>
+    <!-- bent ear -->
+    <path d="M175 74 C170 25 189 -19 216 -23 C240 -27 247 0 235 28 C225 51 206 72 195 94 Z" fill="#b47e3c"/>
+    <path d="M187 62 C187 26 200 -6 217 -11 C230 -14 234 4 224 26 C214 46 199 66 190 84 Z" fill="url(#pinkInner)" opacity=".9"/>
+    <!-- body -->
+    <path d="M140 132 C100 132 78 177 82 234 C87 295 110 346 151 346 C192 346 219 298 219 234 C219 172 192 132 140 132 Z" fill="url(#rabbitOchre)"/>
+    <ellipse cx="148" cy="254" rx="47" ry="65" fill="#f7e2b7" opacity=".64"/>
+    <!-- feet -->
+    <ellipse cx="106" cy="336" rx="44" ry="20" fill="#f4e0bb"/>
+    <ellipse cx="193" cy="336" rx="44" ry="20" fill="#f4e0bb"/>
+    <path d="M96 337 q10 7 20 1 M183 337 q10 7 20 1" fill="none" stroke="#a57b45" stroke-width="4" opacity=".35" stroke-linecap="round"/>
+    <!-- arms -->
+    <ellipse cx="98" cy="226" rx="22" ry="45" fill="#dfad62" transform="rotate(18 98 226)"/>
+    <ellipse cx="201" cy="228" rx="22" ry="45" fill="#dfad62" transform="rotate(-18 201 228)"/>
+    <!-- neckerchief -->
+    <path d="M101 165 C125 180 173 182 203 163 L199 186 C169 205 127 202 105 188 Z" fill="#7f9a5c"/>
+    <path d="M199 180 C212 184 219 193 223 204 C207 205 195 198 187 188 Z" fill="#6e884f"/>
+    <path d="M159 184 C158 173 165 166 176 166 C181 177 178 186 169 192 Z" fill="#8ca566"/>
+    <!-- head -->
+    <g transform="rotate(-7 145 104)">
+      <ellipse cx="145" cy="104" rx="81" ry="73" fill="url(#rabbitOchreHead)"/>
+      <!-- blaze -->
+      <path d="M145 45 C132 65 132 94 145 113 C159 93 159 66 145 45 Z" fill="#fbf3df" opacity=".66"/>
+      <!-- cheeks -->
+      <ellipse cx="119" cy="130" rx="34" ry="26" fill="#f6ead2"/>
+      <ellipse cx="171" cy="130" rx="34" ry="26" fill="#f6ead2"/>
+      <!-- eyes looking left -->
+      <ellipse cx="111" cy="101" rx="10" ry="13" fill="#2d2a27"/>
+      <ellipse cx="179" cy="101" rx="10" ry="13" fill="#2d2a27"/>
+      <circle cx="108" cy="96" r="3.4" fill="#fff" opacity=".85"/>
+      <circle cx="176" cy="96" r="3.4" fill="#fff" opacity=".85"/>
+      <path d="M96 83 C104 77 114 78 121 83 M168 83 C176 77 186 78 194 84" fill="none" stroke="#95682f" stroke-width="5" opacity=".4" stroke-linecap="round"/>
+      <!-- nose -->
+      <path d="M136 120 Q145 114 154 120 Q145 131 136 120 Z" fill="#c77e78"/>
+      <path d="M145 131 L145 138 M145 138 C136 147 127 148 120 144 M145 138 C154 147 163 148 170 144" fill="none" stroke="#806550" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+      <g stroke="#7f5f35" stroke-width="3.5" opacity=".33" stroke-linecap="round">
+        <path d="M98 131 L67 124 M98 139 L66 141 M191 131 L222 125 M191 139 L222 142"/>
+      </g>
+      <ellipse cx="119" cy="76" rx="27" ry="14" fill="#fff2d4" opacity=".25"/>
+    </g>
+    <!-- clay creases -->
+    <path d="M127 193 C146 205 168 206 188 193" fill="none" stroke="#8f642e" stroke-width="4.5" opacity=".2" stroke-linecap="round"/>
+    <path d="M104 266 C118 279 136 284 153 281" fill="none" stroke="#f9e8c5" stroke-width="5" opacity=".3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Small grass details in front -->
+  <g fill="#6e8753" opacity=".8">
+    <path d="M36 874 q8 -35 22 -40 q1 26 -8 41 Z"/>
+    <path d="M64 878 q4 -27 18 -34 q2 21 -6 35 Z"/>
+    <path d="M593 817 q7 -29 19 -33 q2 21 -7 35 Z"/>
+    <path d="M617 819 q3 -23 15 -28 q2 18 -5 30 Z"/>
+    <path d="M868 846 q8 -33 20 -37 q2 24 -7 38 Z"/>
+    <path d="M891 848 q3 -24 15 -29 q2 18 -5 31 Z"/>
+    <path d="M1250 850 q7 -30 19 -34 q2 22 -7 35 Z"/>
+    <path d="M1554 854 q5 -27 18 -32 q2 20 -6 34 Z"/>
+  </g>
+
+  <rect width="1600" height="900" fill="url(#grain)" opacity=".52" pointer-events="none"/>
+  <rect width="1600" height="900" fill="none" stroke="#2f2a1f" stroke-opacity=".08" stroke-width="24" pointer-events="none"/>
+</svg>

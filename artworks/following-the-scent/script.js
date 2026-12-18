@@ -1,53 +1,10 @@
-/* Progressive enhancement only: the site reads fine without JavaScript.
-   - marks the current section in the header nav
-   - reveals sections as they enter the viewport (skipped for reduced motion users)
-   - gives the demo video a visible fallback message if the file is missing */
-
-(function () {
-  "use strict";
-
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".site-nav a"));
-  var sections = navLinks
-    .map(function (link) { return document.querySelector(link.getAttribute("href")); })
-    .filter(Boolean);
-
-  if ("IntersectionObserver" in window && sections.length) {
-    var navObserver = new IntersectionObserver(function (entries) {
-      var visible = entries
-        .filter(function (entry) { return entry.isIntersecting; })
-        .sort(function (a, b) { return b.intersectionRatio - a.intersectionRatio; });
-      if (!visible.length) return;
-      var id = visible[0].target.id;
-      navLinks.forEach(function (link) {
-        link.classList.toggle("is-active", link.getAttribute("href") === "#" + id);
-      });
-    }, { rootMargin: "-30% 0px -55% 0px", threshold: [0, 0.15, 0.4] });
-    sections.forEach(function (section) { navObserver.observe(section); });
-
-    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduceMotion) {
-      var revealTargets = document.querySelectorAll(
-        ".section > .wrap > h2, .section > .wrap > .section-intro, .shot-grid figure, .timeline li, .compare-card, .log-card, .feedback-grid article, .video-block"
-      );
-      var revealObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        });
-      }, { threshold: 0.1 });
-      revealTargets.forEach(function (target) {
-        target.classList.add("reveal");
-        revealObserver.observe(target);
-      });
-    }
-  }
-
-  var video = document.querySelector(".video-frame video");
-  if (video) {
-    video.addEventListener("error", function () {
-      var frame = video.closest(".video-frame");
-      if (frame) frame.classList.add("video-missing");
-    });
-  }
-})();
+const pictures=['Scent_Decoy','Barn_Chase','Seeker_View'].map(n=>'assets/'+n+'.png');
+const buttons=document.querySelectorAll('.options button');
+buttons.forEach((b,i)=>b.onclick=()=>{
+buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+document.querySelectorAll('.answer p').forEach((x,j)=>x.hidden=i!==j);
+const img=document.querySelector('#scene img');img.src=pictures[i];img.alt=b.textContent.slice(3);
+});
+const nav=[...document.querySelectorAll('nav a')];
+function markSection(){let current=nav.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<160).pop();nav.forEach(a=>a.classList.toggle('current',a===current))}
+addEventListener('scroll',markSection,{passive:true});markSection();
