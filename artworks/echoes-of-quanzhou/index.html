@@ -49,7 +49,7 @@ html{color-scheme:light}
 .reelChip{display:inline-flex;align-items:center;border:1px solid #12354c45;border-radius:99px;padding:7px 13px 6px;font:700 11px/1.35 Arial,"Microsoft YaHei",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#173b53}
 .reelChip.solid{background:#12354c;color:#fff4e2;border-color:#12354c}
 .reelStage{position:relative;aspect-ratio:16/9;background:#081b29;overflow:hidden;border:1px solid #0e2537;box-shadow:0 32px 64px -36px #12354cb3}
-.reelStage video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;background:#081b29}
+.reelStage iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#081b29}
 .reelPlay{position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;margin:0;padding:0;border:0;color:#fff3df;cursor:pointer;background:linear-gradient(180deg,#081b2924 0%,#081b2900 34%,#081b2900 64%,#081b2970 100%);transition:background .25s ease}
 .reelPlay:hover{background:linear-gradient(180deg,#081b2947 0%,#081b2917 34%,#081b2917 64%,#081b29a6 100%)}
 .reelPlay:focus-visible{outline:3px solid #ffbd76;outline-offset:-4px}
@@ -87,15 +87,12 @@ html{color-scheme:light}
 <div class="reelHead">
 <h2><span data-zh="官方预告" data-en="Official trailer">官方预告</span></h2>
 <div><p><span data-zh="摊主想替念安换掉那只针脚歪斜的香火袋。念安却偏偏要留下它。" data-en="The stall keeper offers to exchange a pouch with a crooked stitch. That stitch is exactly why Nian’an wants it.">摊主想替念安换掉那只针脚歪斜的香火袋。念安却偏偏要留下它。</span></p>
-<div class="reelMeta"><span class="reelChip solid"><span data-zh="官方预告 · 00:34" data-en="Official trailer · 00:34">官方预告 · 00:34</span></span><span class="reelChip">2003 → 1982 → 1940</span><span class="reelChip"><span data-zh="英文字幕 + 配音" data-en="English captions + voiceover">英文字幕 + 配音</span></span><span class="reelChip"><span data-zh="建议开启声音" data-en="Sound on">建议开启声音</span></span></div>
+<div class="reelMeta"><span class="reelChip solid"><span data-zh="官方预告" data-en="Official trailer">官方预告</span></span><span class="reelChip">2003 → 1982 → 1940</span><span class="reelChip"><span data-zh="建议开启声音" data-en="Sound on">建议开启声音</span></span></div>
 </div></div>
 <div class="reelStage" id="reelStage">
-<video id="reelVideo" playsinline preload="none" poster="art-c55db6a1f5c1.jpeg" aria-label="Play the Echoes of Quanzhou official trailer">
-<p class="reelFallback"><span data-zh="你的浏览器无法播放这段预告。" data-en="Your browser cannot play this trailer.">你的浏览器无法播放这段预告。</span> <a href="trailer.mp4">720p MP4</a></p>
-</video>
-<button class="reelPlay" id="reelPlay" type="button" aria-label="Play the official trailer / 播放官方预告" aria-controls="reelVideo"><span class="reelPlayInner"><span class="reelBtn" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="reelPlayTxt"><span data-zh="点击播放 · 00:34" data-en="Click to play · 00:34">点击播放 · 00:34</span></span></span></button>
+<iframe src="https://www.youtube-nocookie.com/embed/-_TcKDEbLJ8?rel=0&amp;hl=en" title="Echoes of Quanzhou / 刺桐旧梦 — Official trailer" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
-<div class="reelFoot"><div class="reelNote"><span data-zh="游戏画面取自英文版实机；保留两句对白，并为本预告加入合成人声配音。游戏内目前没有音频。" data-en="Gameplay footage from the English build. It keeps two lines of dialogue, voiced with synthesized speech for this trailer. The game currently has no audio.">游戏画面取自英文版实机；保留两句对白，并为本预告加入合成人声配音。游戏内目前没有音频。</span><details class="reelCredits"><summary><span data-zh="配音、配乐与授权" data-en="Voiceover, music and licences">配音、配乐与授权</span></summary><p><span data-zh="预告配音：" data-en="Trailer voiceover: ">预告配音：</span>Microsoft Edge neural TTS<span data-zh="（合成语音，非游戏内录音）。" data-en=" (synthesized speech, not in-game audio).">（合成语音，非游戏内录音）。</span> <span data-zh="配乐：" data-en="Music: ">配乐：</span>Kevin MacLeod — “Autumn Day”. <span data-zh="采用 CC BY 3.0 授权，节选混音并在片尾淡出。" data-en="Licensed under CC BY 3.0. Excerpt mixed with dialogue and faded out at the end.">采用 CC BY 3.0 授权，节选混音并在片尾淡出。</span> <a href="https://incompetech.com/" target="_blank" rel="noopener">incompetech.com</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></p></details></div><a class="reelDl" href="trailer.mp4" download><span data-zh="下载 1080p 视频" data-en="Download 1080p video">下载 1080p 视频</span> <span aria-hidden="true">↓</span></a></div>
+<div class="reelFoot"><div class="reelNote"><span data-zh="在此观看新版官方预告。" data-en="Watch the updated official trailer here.">在此观看新版官方预告。</span></div><a class="reelDl" href="https://youtu.be/-_TcKDEbLJ8" target="_blank" rel="noopener noreferrer"><span data-zh="在 YouTube 上观看" data-en="Watch on YouTube">在 YouTube 上观看</span> <span aria-hidden="true">↗</span></a></div>
 </div></section>
 <section id="story"><div class="wrap bio"><div class="face"><img src="art-48234ea80fb2.webp" alt="Nian’an 2003"><div>2003　/　<span data-zh="陈念安" data-en="Chen Nian’an">陈念安</span></div></div><div><div class="k">02　 /　 Story</div><h2><span data-zh="从槟城到泉州" data-en="From Penang to Quanzhou">从槟城到泉州</span></h2><p><span data-zh="2003 年，在马来西亚槟城长大的陈念安到泉州毕业旅行。她在中山路买下一只香火袋，袋角有一针黄线缝歪了。" data-en="In 2003, Chen Nian’an travels from Penang, Malaysia, to Quanzhou after graduation. She buys a pouch on Zhongshan Road and notices a crooked yellow stitch.">2003 年，在马来西亚槟城长大的陈念安到泉州毕业旅行。她在中山路买下一只香火袋，袋角有一针黄线缝歪了。</span></p><p><span data-zh="当晚，她在小庙上香，回到了 1982 年。在陈家，她认出了同样的针脚。眼前这只磨旧的布袋，和远在槟城的家人有什么关系？" data-en="Offering incense that night takes her back to 1982. At the Chen home, she spots the same stitch on a worn pouch. How is it connected to her family in Penang?">当晚，她在小庙上香，回到了 1982 年。在陈家，她认出了同样的针脚。眼前这只磨旧的布袋，和远在槟城的家人有什么关系？</span></p></div></div></section><section id="intent" class="short"><div class="wrap"><div class="k">03　 /　 Design intent</div><h2><span data-zh="让玩家亲自发现家族与故乡的联系" data-en="Discovering family ties through play">让玩家亲自发现家族与故乡的联系</span></h2><p><span data-zh="我希望玩家和念安一样，起初把泉州当作陌生的旅行目的地，后来却能在这条街上认出家人的生活痕迹。为此，我让玩家在三个年代里反复接触同一件旧物，先听摊主说起针脚，再亲手对照布袋。对一个在海外长大的女孩来说，故乡的含义就从这些可以亲自核实的细节中逐渐清晰起来。" data-en="I want players to arrive in Quanzhou as visitors and gradually recognise traces of family life. Across three periods, a pouch gives them a thread to follow. A vendor mentions a stitch. Later, players compare two pouches themselves. Each detail they verify gives Nian’an, who grew up overseas, a more personal sense of what home means.">我希望玩家和念安一样，起初把泉州当作陌生的旅行目的地，后来却能在这条街上认出家人的生活痕迹。为此，我让玩家在三个年代里反复接触同一件旧物，先听摊主说起针脚，再亲手对照布袋。对一个在海外长大的女孩来说，故乡的含义就从这些可以亲自核实的细节中逐渐清晰起来。</span></p></div></section><section id="gameplay" class=""><div class="wrap"><div class="k">04　 /　 Gameplay</div><h2><span data-zh="横版叙事探索与线索解谜" data-en="Side-scrolling exploration and clue solving">横版叙事探索与线索解谜</span></h2><p><span data-zh="玩家操控陈念安左右移动，靠近人物和物件后按提示互动。对话提供调查方向，查看和比对线索后，剧情才会进入下一步。" data-en="Move left and right as Nian’an and follow prompts near people and objects. Conversations point to leads. Inspecting and comparing evidence unlocks the next story event.">玩家操控陈念安左右移动，靠近人物和物件后按提示互动。对话提供调查方向，查看和比对线索后，剧情才会进入下一步。</span></p><div class="steps"><div><b>01</b><h3><span data-zh="走访中山路" data-en="Explore the street">走访中山路</span></h3><p><span data-zh="与摊主交谈，查看香火袋。回到旅馆接听电话后，夜间再访街道，在庙檐下遇见白发女人，进庙上香。" data-en="Talk to the vendor and inspect the pouch. After a phone call at the guesthouse, return at night and meet a woman under the eaves and offer incense inside.">与摊主交谈，查看香火袋。回到旅馆接听电话后，夜间再访街道，在庙檐下遇见白发女人，进庙上香。</span></p></div><div><b>02</b><h3><span data-zh="确认年代" data-en="Establish the year">确认年代</span></h3><p><span data-zh="上香触发时间转换。查看门口线索，再移开报纸上的压石读出日期。两处都调查过，才能确认身处 1982 年。" data-en="Offering incense triggers the time shift. Inspect the doorway and move the stone covering a newspaper date. Both observations are required to confirm the year.">上香触发时间转换。查看门口线索，再移开报纸上的压石读出日期。两处都调查过，才能确认身处 1982 年。</span></p></div><div><b>03</b><h3><span data-zh="追查与封存" data-en="Trace and seal the evidence">追查与封存</span></h3><p><span data-zh="在陈家对照布袋，到药厂调查收货单和账本。回到小庙，选齐信、原始收货单和旧布袋才能封包。" data-en="Compare pouches at the Chen home and investigate the delivery slip and ledger at the factory. Select the letter, original slip and old pouch to seal the parcel.">在陈家对照布袋，到药厂调查收货单和账本。回到小庙，选齐信、原始收货单和旧布袋才能封包。</span></p></div></div><p class="buildNote"><span data-zh="当前版本可从 2003 年连续玩到 1982 年小庙封存。1940 年崇武为独立试玩，玩家依次协助抬担架、换装、取水并查看简图。通往 1940 年的过渡和返回 2003 年的结局仍在制作中。" data-en="The current build runs from 2003 through the sealing of the parcel in 1982. The standalone 1940 demo covers carrying a stretcher, changing clothes, fetching water and reading a map. The transition to 1940 and the return to 2003 are in development.">当前版本可从 2003 年连续玩到 1982 年小庙封存。1940 年崇武为独立试玩，玩家依次协助抬担架、换装、取水并查看简图。通往 1940 年的过渡和返回 2003 年的结局仍在制作中。</span></p></div></section><section id="design" class="short"><div class="wrap"><div class="k">05　 /　 Design analysis</div><h2><span data-zh="设计解析" data-en="Design approach">设计解析</span></h2><p><span data-zh="同一条街要让玩家认得出来，也要让他们察觉时间已经改变。我把这个问题拆成三个尺度：远看屋顶和街道轮廓，近看窗光和人物，停下来时再通过界面读出物件上的线索。" data-en="How can players recognise the street and still notice a shift in time? I designed for three viewing distances. Rooflines anchor the long view, lit windows frame the moving character, and close-ups reveal evidence when players stop.">同一条街要让玩家认得出来，也要让他们察觉时间已经改变。我把这个问题拆成三个尺度：远看屋顶和街道轮廓，近看窗光和人物，停下来时再通过界面读出物件上的线索。</span></p></div></section><section id="eras" class="dark"><div class="wrap"><div class="k">05 A　 /　 Period design</div><h2><span data-zh="跨年代场景的视觉设计" data-en="Distinguishing three periods">跨年代场景的视觉设计</span></h2>
 <p><span data-zh="玩家需要先认出地点，再判断时间。我保留中山路的骑楼轮廓，用蓝色和暖灰分别标记 2003 年和 1982 年。到了 1940 年，城门和救助点取代连续的店面，提示玩家已经离开市区。" data-en="Players need to recognise the street before they can tell what has changed. I kept its roofline and shifted from blue in 2003 to warm grey in 1982. In 1940, a gate and relief station signal the move to Chongwu.">玩家需要先认出地点，再判断时间。我保留中山路的骑楼轮廓，用蓝色和暖灰分别标记 2003 年和 1982 年。到了 1940 年，城门和救助点取代连续的店面，提示玩家已经离开市区。</span></p><div class="gallery"><figure><button class="zoom"><img src="art-8701def6d14f.webp" alt="2003　Millennium · Explore Zhongshan Road"></button><figcaption><span data-zh="2003　千禧 · 中山路，沿街寻访" data-en="2003　Millennium · Explore Zhongshan Road">2003　千禧 · 中山路，沿街寻访</span></figcaption></figure><figure><button class="zoom"><img src="art-033527d29eee.webp" alt="1982　Nostalgia · Search for a date (layer preview)"></button><figcaption><span data-zh="1982　怀旧 · 中山路，寻找日期（图层预览）" data-en="1982　Nostalgia · Search for a date (layer preview)">1982　怀旧 · 中山路，寻找日期（图层预览）</span></figcaption></figure><figure><button class="zoom"><img src="art-87617421a1b9.webp" alt="1940　Wartime · Chongwu relief station (Unity camera preview)"></button><figcaption><span data-zh="1940　战时 · 崇武救助点（Unity 相机预览）" data-en="1940　Wartime · Chongwu relief station (Unity camera preview)">1940　战时 · 崇武救助点（Unity 相机预览）</span></figcaption></figure></div><hr class="line"><h3><span data-zh="中山路的年代对照" data-en="Zhongshan Road across two decades">中山路的年代对照</span></h3><p><span data-zh="1982 年的章节从清晨开始。为了排除时段差异，我另外制作了夜景预览。切换为灰度后，可以单独比较窗棂密度、雨棚和店面开口。" data-en="The 1982 chapter starts in the morning. I built a night study to compare both streets at the same hour. Switch to greyscale to inspect the window bars, awnings and storefront openings.">1982 年的章节从清晨开始。为了排除时段差异，我另外制作了夜景预览。切换为灰度后，可以单独比较窗棂密度、雨棚和店面开口。</span></p><div class="pair" id="duo"><figure><button class="zoom"><img src="art-4d40e2a86f98.webp" alt="2003　Zhongshan Road · Blue night preview"></button><figcaption><span data-zh="2003　中山路 · 蓝调夜景预览" data-en="2003　Zhongshan Road · Blue night preview">2003　中山路 · 蓝调夜景预览</span></figcaption></figure><figure><button class="zoom"><img src="art-bea411ebe816.webp" alt="1982　Zhongshan Road · Warm night preview"></button><figcaption><span data-zh="1982　中山路 · 暖调夜景预览" data-en="1982　Zhongshan Road · Warm night preview">1982　中山路 · 暖调夜景预览</span></figcaption></figure></div><div class="tone"><label><input type="checkbox" id="gray"><span data-zh="去掉颜色，比较窗格和店面" data-en="Remove colour to compare windows and shopfronts">去掉颜色，比较窗格和店面</span></label></div><hr class="line"><h3><span data-zh="场景与界面如何提示当前任务" data-en="How scenes and interfaces guide the player">场景与界面如何提示当前任务</span></h3>
@@ -185,70 +182,9 @@ function mark(){const a=all('section[id]').filter(e=>e.getBoundingClientRect().t
 addEventListener('scroll',mark,{passive:true});mark();update();
 </script>
 
-<script>
-(function(){
-  var stage=document.getElementById('reelStage'), video=document.getElementById('reelVideo'), btn=document.getElementById('reelPlay');
-  if(!stage||!video||!btn) return;
-  function syncLabels(){
-    var en=document.documentElement.lang==='en';
-    btn.setAttribute('aria-label', en?'Play the official trailer':'播放官方预告');
-    video.setAttribute('aria-label', en?'Echoes of Quanzhou official trailer':'《刺桐旧梦》官方预告');
-  }
-  var langBtn=document.getElementById('lang');
-  if(langBtn) langBtn.addEventListener('click', syncLabels);
-  syncLabels();
-  function loadVideo(){return 'trailer.mp4'}
 
-btn.addEventListener('click', function(){if(!video.src)video.src=loadVideo();
-    try{
-
-      stage.classList.add('isPlaying');
-      video.controls=true;
-      var p=video.play();
-      if(p && p.catch) p.catch(function(){});
-      try{video.focus({preventScroll:true});}catch(e){}
-    }catch(err){ stage.classList.remove('isPlaying'); if(window.console) console.error(err); }
-  });
-})();
-</script>
 
 <script>
 if(new URLSearchParams(location.search).get('lang')==='en') document.getElementById('lang').click();
-</script><script>
-const downloadLink=document.querySelector('a.reelDl');
-if(downloadLink){
-  let cached1080;
-  downloadLink.href='#reel';
-  downloadLink.removeAttribute('download');
-  downloadLink.addEventListener('click',async event=>{
-    if(cached1080)return;
-    event.preventDefault();
-    if(downloadLink.hasAttribute('aria-busy'))return;
-    downloadLink.setAttribute('aria-busy','true');
-    const status=document.createElement('small');
-    status.role='status';
-    const en=document.documentElement.lang==='en';
-    status.textContent=en?'Preparing 1080p video...':'正在准备 1080p 视频…';
-    downloadLink.before(status);
-    try{
-      const parts=await Promise.all([0,1,2,3,4].map(async i=>{
-        const res=await fetch('reel35-'+i+'.bin');
-        if(!res.ok)throw Error();
-        return res.arrayBuffer();
-      }));
-      const movie=new Blob(parts,{type:'video/mp4'});
-      if(movie.size!==13220421)throw Error();
-      cached1080=URL.createObjectURL(movie);
-      downloadLink.href=cached1080;
-      downloadLink.download='Echoes_of_Quanzhou_Trailer_V3.5_1080p.mp4';
-      downloadLink.removeAttribute('target');
-      downloadLink.click();
-      status.remove();
-    }catch(e){
-      status.textContent=en?'Download failed. Please retry.':'下载失败，请重试。';
-      setTimeout(()=>status.remove(),5000);
-    }finally{downloadLink.removeAttribute('aria-busy')}
-  });
-}
 </script>
 </body></html>
