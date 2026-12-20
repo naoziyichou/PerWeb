@@ -1392,3 +1392,20 @@ figcaption{font-size:14px;color:var(--ink-soft);padding-top:10px}
 #status .status-tag{color:var(--accent)!important}
 #status .status-note{background:#fffcf6;color:var(--ink-soft);border-left-color:var(--terracotta)}
 @media print{header,.go,.options button{display:none}.section{padding:24px 0}figure,article{break-inside:avoid}#mechanics{print-color-adjust:exact}}
+
+#concept .split p{max-width:56ch;margin-bottom:16px}
+#concept .split p:last-child{margin-bottom:0}
+#scene img{aspect-ratio:3/2;object-fit:contain}
+#scene .farm{position:relative}
+#scene .focus-ring{position:absolute;display:none;border-radius:50%;border:2px solid #fff9e6;box-shadow:0 0 0 3px #23382c9c,0 0 0 9px #fff8da33;aspect-ratio:1;pointer-events:none;transform:translate(-50%,-50%)}
+#scene[data-choice] .focus-ring{display:block}
+#scene[data-choice="0"] .focus-ring{left:28%;top:58%;width:13%}
+#scene[data-choice="1"] .focus-ring{left:51%;top:44%;width:12%}
+#scene[data-choice="2"] .focus-ring{left:91%;top:36%;width:14%}
+#mechanics .answer{min-height:6.6em}
+#mechanics .answer p{padding-left:16px;border-left:2px solid #ffbc88}
+#mechanics .options>p{margin-top:0;margin-bottom:18px}
+#mechanics .options button:focus-visible{outline-color:#ffbc88}
+#status .status-card h3{margin:14px 0 0}
+#status .status-card p{margin:10px 0 0}
+@media(max-width:760px){#mechanics .answer{min-height:0}#mechanics .split{gap:16px}}

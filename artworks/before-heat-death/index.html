@@ -1,98 +1,192 @@
-<!doctype html>
-<html lang="zh-CN" data-lang="zh"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>8号诊所 · Clinic No. 8 · Chen Yang</title>
-<link rel="stylesheet" href="../../site/assets/style.css?v=20261213d">
-<style>.project-head h1{font-size:clamp(28px,4vw,46px);line-height:1.1;margin:0}.project-head>div{min-width:0;flex:1 1 280px}.back{font-weight:600;text-decoration:none}main.wrap{padding-bottom:60px}.project{margin:28px auto}#citong-story{scroll-margin-top:110px}</style></head>
-<body><header class="site-header"><div class="wrap header-inner">
-<a class="back zh" href="../../index.html?lang=zh#work"><span class="zh">← 陈阳 · 全部作品</span></a>
-<a class="back en" lang="en" href="../../index.html?lang=en#work">← Chen Yang · All projects</a>
-<button class="lang-switch" id="langBtn" type="button">EN</button></div></header>
-<main class="wrap"><article class="project" id="clinic-no-8">
-        <div class="project-head">
-          <span class="p-index">04</span>
-          <div>
-            <h1><span class="zh">8号诊所</span><span class="en" lang="en">Clinic No. 8</span></h1>
-            <p class="p-sub"><span class="zh">第一人称空间循环观察解谜 · 灰盒原型</span><span class="en" lang="en">A first-person loop-observation puzzle · greybox prototype</span></p>
-          </div>
-          <span class="chip"><span class="zh">课程项目 · 三人团队</span><span class="en" lang="en">Course project · team of three</span></span>
-        </div>
-        <div class="project-body">
-          <div class="p-text">
-            <p class="p-lead">
-              <span class="zh">每一轮都是同一个诊所。哪里不对，就转身往回走。</span>
-              <span class="en" lang="en">Every loop is the same clinic. Spot what changed, and turn back.</span>
-            </p>
-            <dl class="p-meta">
-              <div>
-                <dt><span class="zh">我的角色</span><span class="en" lang="en">My role</span></dt>
-                <dd><span class="zh">制作人 · 循环规则 · 场景生成工具 · 自动断言 · 打包</span><span class="en" lang="en">Producer: loop rules, scene generator, automated assertions, build</span></dd>
-              </div>
-              <div>
-                <dt><span class="zh">工具</span><span class="en" lang="en">Tools</span></dt>
-                <dd>Unity 2023.2 · C# · <span class="zh">内置管线</span><span class="en" lang="en">built-in pipeline</span> · MPL-2.0</dd>
-              </div>
-            </dl>
-            <ul class="p-notes">
-              <li>
-                <strong><span class="zh">限制</span><span class="en" lang="en">Limit</span></strong>
-                <span class="zh">三个人、各自带一个 AI，每人每天 1–2 小时；玩法规格借《The Exit 8》的观察—判断—循环，美术只做到灰盒。</span>
-                <span class="en" lang="en">Three people, each with their own AI, one to two hours a day; the loop borrows The Exit 8's observe–judge–repeat structure, and the art stops at greybox.</span>
-              </li>
-              <li>
-                <strong><span class="zh">做法</span><span class="en" lang="en">Approach</span></strong>
-                <span class="zh">把循环判定从场景里剥出来，做成不依赖 Unity 的纯 C# 规则，用 9 条测试守住；场景生成器幂等，只重建自己的 __GREYBOX__ 根节点，没有该节点就拒绝覆盖手搭场景；33 条最终断言不重建场景即可复验；50% 抛硬币之外，连续两轮同类强制反转，防止背答案。</span>
-                <span class="en" lang="en">The loop decision was pulled out of the scene into pure C# that does not depend on Unity, guarded by nine tests; the scene generator is idempotent — it rebuilds only its own __GREYBOX__ root and refuses to overwrite a hand-built scene; 33 final assertions re-verify without rebuilding anything; beyond the 50% coin flip, two same-kind rounds in a row force a reversal so the answer cannot be memorised.</span>
-              </li>
-              <li>
-                <strong><span class="zh">结果</span><span class="en" lang="en">Result</span></strong>
-                <span class="zh">6 个异常、LOOP 00–08、结局与暂停菜单、三通道音频、1280×720 的 Windows 包都已接好；自动断言全绿，人工 Play Mode 手感验收还没做。</span>
-                <span class="en" lang="en">Six anomalies, loops 00–08, the ending and pause menu, three audio channels and a 1280×720 Windows build are all wired; the automated assertions pass, while the human play-mode check has not been done.</span>
-              </li>
-              <li>
-                <strong><span class="zh">反思</span><span class="en" lang="en">Reflection</span></strong>
-                <span class="zh">先让它可验证，再谈好不好玩。规则能自动断言之后，三个人才能每天各推一块而不互相踩。</span>
-                <span class="en" lang="en">Make it verifiable before making it fun: once the rules could assert themselves, three people could push one block a day each without standing on each other.</span>
-              </li>
-            </ul>
-            <p class="note">
-              <span class="zh">团队作品：循环规则、场景生成器、自动断言与打包是我做的；6 个异常与三通道音频由一位队友完成，剧情物品、界面与全部英文文字由另一位完成。工程基于 Steven Harmon 的 Unity First Person Interaction Toolkit（MPL-2.0）开发，原场景与脚本头部的许可声明保留。Windows 包 413 MB，站点不放下载，需要可以单给。</span>
-              <span class="en" lang="en">A team project: I built the loop rules, the scene generator, the automated assertions and the build; one teammate made the six anomalies and the three audio channels, the other wrote the story items, the interface and all English copy. It builds on Steven Harmon's Unity First Person Interaction Toolkit (MPL-2.0), keeping the original scene and script notices. The Windows build is 413 MB — not offered for download here, but available on request.</span>
-            </p>
-          </div>
-          <figure>
-            <img src="../../site/assets/img/bhd-rule-board.webp" width="860" height="600" loading="lazy" alt="诊所入口的规则牌：哪里不对就回头，一切正常就继续往前走。" />
-            <figcaption>
-              <span class="zh">入口的规则牌：哪里不对就回头，一切正常就往前走。整局只有这一条规则。</span>
-              <span class="en" lang="en">The rules board at the entrance: if something is off, turn back; if all is normal, keep going. That is the whole game.</span>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="project-extra">
-          <h4><span class="zh">实机展示视频</span><span class="en" lang="en">Gameplay showcase</span></h4>
-          <p><span class="zh">通过实机画面展示诊所的空间循环、异常观察与判断机制。</span><span class="en" lang="en">Gameplay footage of the clinic’s spatial loop, anomaly observation and decision-making mechanics.</span></p>
-          <iframe class="project-video" src="https://www.youtube-nocookie.com/embed/VnCSG0afRJ0?rel=0&amp;hl=en" title="8号诊所 / Clinic No. 8 — Gameplay showcase" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0"></iframe>
-          <p class="note"><a href="https://youtu.be/VnCSG0afRJ0" target="_blank" rel="noopener noreferrer"><span class="zh">在 YouTube 上观看 ↗</span><span class="en" lang="en">Watch on YouTube ↗</span></a></p>
-
-          <h4><span class="zh">同一机位，正常与异常</span><span class="en" lang="en">Same seat, normal and not</span></h4>
-          <p><span class="zh">每一轮回到同一个候诊区，看一遍，再决定往回还是往前。下面两张是同机位的实机截图。</span><span class="en" lang="en">Every loop returns to the same waiting area: look once, then decide whether to go back or go on. Both frames below are captures from the build at the same position.</span></p>
-          <div class="pair-grid">
-            <figure>
-              <img src="../../site/assets/img/bhd-clinic-normal.webp" width="1000" height="562" loading="lazy" alt="正常轮次的候诊区：饮水机旁空着，一排候诊椅。" />
-              <figcaption>
-                <span class="zh">正常轮次 · 饮水机旁空着。</span>
-                <span class="en" lang="en">A normal loop: nothing beside the water cooler.</span>
-              </figcaption>
-            </figure>
-            <figure>
-              <img src="../../site/assets/img/bhd-clinic-anomaly.webp" width="1000" height="562" loading="lazy" alt="异常轮次 A01：候诊区多出一张青色单人沙发。" />
-              <figcaption>
-                <span class="zh">A01 · 同一位置多出一张单人沙发。</span>
-                <span class="en" lang="en">A01: an extra armchair in the same spot.</span>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </article>
-<a class="back zh" href="../../index.html?lang=zh#work">← 全部作品</a><a class="back en" lang="en" href="../../index.html?lang=en#work">← All projects</a></main>
-<script src="../../site/assets/site.js?v=20261213d"></script></body></html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8号诊所 · Clinic No. 8 · CHEN Yang</title><meta name="theme-color" content="#0d302a">
+<script>if(new URLSearchParams(location.search).get('lang')==='en')document.documentElement.lang='en'</script>
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:74px;color-scheme:light}
+:root{--ink:#123831;--muted:#46625b;--green:#186650;--mint:#b7ebce;--paper:#f6f7f1;--rule:#c0d1c6;--dark:#0d302a;--mono:Consolas,"Courier New",monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+:lang(zh-CN) body{line-height:1.85}html[lang=en] .zh,html[lang=zh-CN] .en,[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:4px}a:hover{color:#258160}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid #dc8b40;outline-offset:4px}p,figure,h1,h2,h3,dl,dd{margin:0}
+h1,h2,h3{font-weight:600;line-height:1.13;letter-spacing:-.044em;text-wrap:balance}
+h1{font-size:clamp(64px,7.2vw,104px);letter-spacing:-.065em}html[lang=en] h1{font-size:clamp(48px,5.9vw,88px)}
+h2{font-size:clamp(34px,3.55vw,54px);line-height:1.2}h3{font-size:clamp(22px,2vw,30px);line-height:1.3;letter-spacing:-.025em}
+img{display:block;max-width:100%;width:100%;height:auto;border-radius:6px}figure,div,article{min-width:0}
+.wrap{width:min(1216px,91%);margin:auto}
+header{position:sticky;top:0;z-index:6;background:#f6f7f1f7;border-bottom:1px solid var(--rule)}
+.bar,.nav,.meta,.actions,.line,.foot,.brand{display:flex;align-items:center;gap:20px}
+.bar,.line,.foot{justify-content:space-between}.bar{min-height:65px;font-size:14px}.bar a,.btn,.foot a{text-decoration:none}
+.brand{font-weight:650;gap:12px;white-space:nowrap}.nav{gap:clamp(18px,3vw,40px);font-size:14px}.lang{border:1px solid #97afa3;padding:3px 16px;border-radius:30px;font-weight:600}
+.tag,.clock,.seq,.key{font:600 13px/1.55 var(--mono);letter-spacing:.09em;color:var(--green);text-transform:uppercase}
+.tag{display:flex;gap:10px;align-items:center;margin-bottom:20px}
+.tag:before{content:"";width:14px;height:14px;background:currentColor;clip-path:polygon(34% 0,66% 0,66% 34%,100% 34%,100% 66%,66% 66%,66% 100%,34% 100%,34% 66%,0 66%,0 34%,34% 34%)}
+.intro,.cols,.listen,.media,.roles,.copy{display:grid;align-items:center;gap:5%;grid-template-columns:40fr 60fr}
+.intro{padding:clamp(52px,5vw,76px) 0 40px}.intro p{max-width:37ch;font-size:clamp(18px,1.5vw,22px);line-height:1.65;margin:24px 0 30px;color:var(--muted)}
+.intro figure img{box-shadow:0 10px 26px #17352f17}.actions{flex-wrap:wrap;gap:12px 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 20px;border:1px solid var(--green);border-radius:6px;font-size:16px;font-weight:600;line-height:1.4;min-height:48px;background:var(--green);color:white}
+.btn:hover{background:#225042;color:white}.under{font-size:15px;font-weight:600}.meta{border-top:1px solid var(--rule);padding:22px 0;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:15px}
+.meta div{display:flex;align-items:baseline;gap:10px}.meta dt{color:var(--muted);font-size:13px}.meta dd{font-weight:600}
+section{padding:clamp(60px,6vw,90px) 0}.night{background:var(--dark);color:#f2f7f3}
+.night .tag,.night .clock,.night .seq,.night .key{color:var(--mint)}.night p{color:#d1e3d9}
+.cols{grid-template-columns:58fr 42fr;align-items:center}.cols img{aspect-ratio:1000/562}
+h2+p,h3+p{margin-top:18px}p+p{margin-top:14px}.cols .actions{margin:24px 0 0;gap:12px}
+.night .btn{background:var(--mint);color:#11352d;border-color:var(--mint)}
+.night .btn:hover{background:#ecfff1}.btn.alt{background:transparent;color:inherit;border-color:#84ac99}
+.night .btn.alt:hover{background:#25574c;color:#fff}
+.line{font-size:14px;margin:12px 0 0;gap:8px;flex-wrap:wrap}
+.clock{display:flex;gap:9px;align-items:center}.clock:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
+.small,figcaption{font-size:14px;color:var(--muted);line-height:1.65}figcaption{margin-top:12px}.night .small{color:#b1c9be}
+#result{margin-top:24px;border-left:2px solid var(--mint);padding-left:16px}.retry{font-size:15px;text-decoration:underline;text-underline-offset:5px}
+#play h2{margin-bottom:32px}.listen{grid-template-columns:46fr 54fr}.listen p,.copy p,.roles p,.media p{color:var(--muted)}
+.track{width:100%;text-align:left;display:flex;align-items:center;gap:15px;padding:16px 0;border-top:1px solid var(--rule);line-height:1.45}
+.track:last-of-type{border-bottom:1px solid var(--rule)}.track b{font-weight:600}.track small{display:block;font-size:14px;margin-top:4px;color:var(--muted)}
+.track .play{display:grid;place-items:center;border:1px solid var(--green);width:40px;height:40px;flex:none;border-radius:50%;font-size:15px;color:var(--green)}
+.track:hover .play,.track[aria-pressed=true] .play{background:var(--green);color:#fff}
+.tracks{margin:24px 0 14px}.track time{margin-left:auto;font:13px var(--mono)}.pale{background:#e4eee6}
+.copy{grid-template-columns:46fr 54fr;align-items:start}.copy p{max-width:58ch}.ticks{list-style:none;display:grid;grid-template-columns:repeat(9,1fr);gap:5px;padding:0;margin:38px 0 16px}
+.ticks li{font:600 clamp(16px,2vw,27px)/1.1 var(--mono);text-align:center;padding:16px 0;background:#fcfefa;border-bottom:4px solid #789988;color:#38564d}
+.ticks .random{background:#c3dbcd;border-color:#6b9c82}.ticks .story{background:#16594e;border-color:#113e35;color:white}.ticks .final{background:#f8e0be;border-color:#cc8e44;color:#634118}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px}.legend span{display:flex;align-items:center;gap:7px}.legend i{width:12px;height:12px;border:1px solid #729280;background:#fff}.legend i.random{background:#c3dbcd}.legend i.story{background:#16594e}.legend i.final{background:#f8e0be;border-color:#be9251}
+.rule{margin-top:38px;border-top:1px solid #adc5b4;padding-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:5%}.rule p{color:#34574b}
+.media{grid-template-columns:34fr 66fr}.media iframe{width:100%;border:0;display:block;aspect-ratio:16/9;background:#14312c;border-radius:6px}.media a{display:inline-block;margin-top:24px;color:var(--green)}
+.roles{grid-template-columns:35fr 65fr;align-items:start;padding:56px 0;gap:6%;border-top:1px solid var(--rule)}
+.roles article+article{margin-top:28px}.roles h3{font-size:22px}.roles p{margin-top:10px}details{margin-top:26px;border-block:1px solid var(--rule);padding:15px 0}summary{cursor:pointer;font-weight:600}
+.foot{padding:26px 0 38px;border-top:1px solid var(--rule);font-size:14px;flex-wrap:wrap}.foot a{font-weight:600}
+@media(max-width:940px){.nav{display:none}.intro,.media,.cols,.listen,.roles,.copy{grid-template-columns:1fr;gap:26px}.intro p{max-width:54ch}.intro{padding-top:38px}.intro figure{max-width:760px}.copy p{max-width:none}.listen figure{order:-1}.cols .actions{margin-top:18px}.roles{padding-block:42px}.bar{min-height:56px}.meta{justify-content:start;gap:10px 24px}}
+@media(max-width:660px){body{font-size:16px}.wrap{width:90%}section{padding:44px 0}.btn{font-size:15px;padding:11px 16px}.intro{padding-bottom:24px}.intro p{margin:18px 0 22px}.meta{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}.meta div{display:block}.meta dd{font-size:14px}.rule{grid-template-columns:1fr;gap:24px;margin-top:24px;padding-top:24px}.ticks{gap:3px;margin-top:25px}.ticks li{font-size:15px;padding:12px 0}.legend{gap:6px 14px;font-size:13px}.tag{margin-bottom:14px;font-size:12px}#play h2{margin-bottom:22px}.line{font-size:12px}.foot{gap:14px}.track{gap:10px}.actions{gap:14px}.cols .actions{gap:8px}.cols .btn{flex-grow:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.record{padding:clamp(22px,3vw,40px);background:#102f29;border-radius:7px;color:#f2faf2;border-top:5px solid #71ab92}
+.record .key{color:var(--mint);letter-spacing:.045em}.record blockquote{margin:12px 0 0;font:clamp(16px,1.45vw,20px)/1.5 var(--mono),"Microsoft YaHei",sans-serif}
+.record>div+div{border-top:1px dashed #719487;margin-top:22px;padding-top:22px}
+mark{color:#ffd4a1;background:transparent}.record .en{word-spacing:-.12em}
+#result:focus,#question:focus{outline:none}
+</style></head><body id="top">
+<header><div class="wrap bar"><a href="../../index.html" id="home" class="brand">←　CHEN Yang</a><nav class="nav"><a href="#play"><span class="zh" lang="zh-CN">候诊室</span><span class="en" lang="en">Waiting room</span></a><a href="#sound"><span class="zh" lang="zh-CN">诊室门口</span><span class="en" lang="en">Sound cues</span></a><a href="#design"><span class="zh" lang="zh-CN">循环规则</span><span class="en" lang="en">Loop design</span></a><a href="#video"><span class="zh" lang="zh-CN">实机视频</span><span class="en" lang="en">Gameplay</span></a><a href="#credits"><span class="zh" lang="zh-CN">我的工作</span><span class="en" lang="en">My role</span></a></nav><button class="lang" id="lang" type="button"><span class="zh" lang="zh-CN">English</span><span class="en" lang="en">中文</span></button></div></header>
+<main><div class="wrap"><div class="intro"><div>
+<div class="tag">04　/　<span class="zh" lang="zh-CN">第一人称观察解谜</span><span class="en" lang="en">First-person observation puzzle</span></div>
+<h1><span class="zh" lang="zh-CN">8号诊所</span><span class="en" lang="en">Clinic No. 8</span></h1>
+<p><span class="zh" lang="zh-CN">挂号机还亮着，候诊室里却一个人也没有。你走出门，又回到了刚才那排椅子前。</span><span class="en" lang="en">The registration terminal is still on. The waiting room is empty. You walk out the door and find yourself facing the same row of chairs.</span></p>
+<div class="actions"><a href="#play" class="btn"><span class="zh" lang="zh-CN">走进候诊室</span><span class="en" lang="en">Enter the waiting room</span>　↓</a><a class="under" href="#video"><span class="zh" lang="zh-CN">看实机视频</span><span class="en" lang="en">Watch gameplay</span> ↘</a></div></div>
+<figure><img src="media-5224418afc03.png" width="1920" height="1080" alt="8号诊所的自助挂号终端主菜单" data-en="The Clinic No. 8 main menu on the self-service terminal."></figure>
+</div>
+<dl class="meta"><div><dt><span class="zh" lang="zh-CN">项目</span><span class="en" lang="en">Project</span></dt><dd><span class="zh" lang="zh-CN">三人课程项目</span><span class="en" lang="en">Three-person course project</span></dd></div><div><dt><span class="zh" lang="zh-CN">我的职责</span><span class="en" lang="en">My role</span></dt><dd><span class="zh" lang="zh-CN">制作人、循环规则与工具开发</span><span class="en" lang="en">Producer, loop logic and tools</span></dd></div><div><dt><span class="zh" lang="zh-CN">引擎</span><span class="en" lang="en">Engine</span></dt><dd>Unity 2023.2 · C#</dd></div><div><dt><span class="zh" lang="zh-CN">版本</span><span class="en" lang="en">Build</span></dt><dd><span class="zh" lang="zh-CN">Windows 可玩原型</span><span class="en" lang="en">Playable Windows prototype</span></dd></div></dl>
+</div>
+<section id="play" class="night"><div class="wrap">
+<div class="tag">01　/　<span class="zh" lang="zh-CN">候诊室 · 实机截图互动</span><span class="en" lang="en">Waiting room · Interactive screenshots</span></div>
+<h2><span class="zh" lang="zh-CN">再走一遍，你会回头吗？</span><span class="en" lang="en">Would you turn back?</span></h2>
+<div class="cols"><div><img id="room" src="media-a5f4d4080047.webp" width="1000" height="562" alt="候诊室里有饮水机、海报和两排座椅。" data-en="A water cooler, a poster and rows of waiting room seats.">
+<div class="line"><span class="clock" id="step">LOOP 00</span><span class="small"><span class="zh" lang="zh-CN">Unity 实机截图</span><span class="en" lang="en">Unity gameplay stills</span></span></div></div>
+<div><div id="intro"><h3><span class="zh" lang="zh-CN">先记住这间屋子。</span><span class="en" lang="en">Take a good look.</span></h3>
+<p><span class="zh" lang="zh-CN">第一次进来，一切正常。下一次经过这里，如果发现异常，就从进来的门回去。如果一切照旧，就继续往前走。</span><span class="en" lang="en">On your first visit, everything is as it should be. When you return, go back through the entrance if anything has changed. Otherwise, keep going.</span></p>
+<div class="actions"><button class="btn" id="visit"><span class="zh" lang="zh-CN">记住了，再走一遍</span><span class="en" lang="en">I’m ready for another visit</span> →</button></div></div>
+<div hidden id="decide"><h3 id="question" tabindex="-1"><span class="zh" lang="zh-CN">和刚才一样吗？</span><span class="en" lang="en">Does the room look the same?</span></h3>
+<div class="actions"><button class="btn alt" id="back">←　<span class="zh" lang="zh-CN">原路返回</span><span class="en" lang="en">Turn back</span></button><button class="btn alt" id="ahead"><span class="zh" lang="zh-CN">继续前进</span><span class="en" lang="en">Keep going</span>　→</button></div></div>
+<div id="result" hidden tabindex="-1" aria-live="polite"><h3 id="verdict"></h3><p id="reason"></p>
+<div class="actions"><button class="btn" id="compare" aria-pressed="false"><span class="zh" lang="zh-CN">对照第一轮</span><span class="en" lang="en">Show first visit</span></button><button id="retry" class="retry"><span class="zh" lang="zh-CN">再试一次</span><span class="en" lang="en">Try again</span></button></div></div>
+</div></div></div></section>
+<section id="sound"><div class="wrap listen"><div>
+<div class="tag">02　/　<span class="zh" lang="zh-CN">诊室门口 · 异常 A09</span><span class="en" lang="en">Consultation room · A09</span></div>
+<h2><span class="zh" lang="zh-CN">谁在里面说话？</span><span class="en" lang="en">Who’s talking in there?</span></h2>
+<p><span class="zh" lang="zh-CN">经过药房时，你听见一声开门响。回头看，诊室的门开了一条缝。走近才听得见里面有人说话，退开几步，声音就断了。</span><span class="en" lang="en">As you pass the pharmacy, a door creaks open. You turn and spot a gap in the consultation room door. Step closer and you can hear voices. Back away and they stop.</span></p>
+<div class="tracks">
+<button class="track" data-sound="door" aria-pressed="false"><span class="play" aria-hidden="true">▶</span><span><b><span class="zh" lang="zh-CN">经过药房</span><span class="en" lang="en">Pass the pharmacy</span></b><small><span class="zh" lang="zh-CN">开门声 · 这轮只响一次</span><span class="en" lang="en">Door opening · Once per encounter</span></small></span></button>
+<button class="track" data-sound="voices" aria-pressed="false"><span class="play" aria-hidden="true">▶</span><span><b><span class="zh" lang="zh-CN">靠近门缝</span><span class="en" lang="en">Move up to the door</span></b><small><span class="zh" lang="zh-CN">室内谈话 · 进入门缝周围 1.2 米内触发</span><span class="en" lang="en">Voices · Triggered within 1.2 m of the gap</span></small></span><time>0:08</time></button>
+</div>
+<p class="small" id="soundnote"><span class="zh" lang="zh-CN">点按试听游戏原声。网页只播放片段，游戏中声音会随你的位置变化。</span><span class="en" lang="en">Tap to hear the original sound clips. In the game, what you hear depends on where you stand.</span></p>
+<audio preload="none" id="door" src="media-6005e023e8eb.mp3"></audio><audio preload="none" id="voices" src="media-c11176c9a639.wav"></audio></div>
+<figure><img loading="lazy" src="media-d2b60b94e0b3.png" width="1280" height="720" alt="诊室的门半掩着，从缝隙可以看到室内。" data-en="A narrow gap in the consultation room door reveals part of the room."><figcaption><span class="zh" lang="zh-CN">异常 A09 · 从走廊看，原本关着的门只开了一条缝。</span><span class="en" lang="en">A09 · From the corridor, the only visible change is a door left slightly ajar.</span></figcaption></figure></div></section>
+<section id="design" class="pale"><div class="wrap">
+<div class="tag">03　/　<span class="zh" lang="zh-CN">循环规则</span><span class="en" lang="en">Loop design</span></div>
+<div class="copy"><div><h2><span class="zh" lang="zh-CN">看出异常，怎么还会回到起点？</span><span class="en" lang="en">Why did I end up back at the start?</span></h2>
+<p><span class="zh" lang="zh-CN">我们借用了《8号出口》中用行走方向作答的规则。做诊所的循环判定时，我遇到了一个问题。如果玩家一看见异常就转身，谁还会停下来读桌上的单据？</span><span class="en" lang="en">We borrowed the idea of answering with a direction from The Exit 8. That left me with a problem. If players turn around the moment they spot a change, why would they stop to read a slip of paper?</span></p>
+<p><span class="zh" lang="zh-CN">取药单上，同一条申请反复出现，完成时间却一直空着。我把读单据也加进了通关条件。玩家得走到药房窗口，才有机会知道这位一直没取到药的人来过这里。</span><span class="en" lang="en">I made reading the slip part of the decision. Now players have a reason to walk up to the pharmacy window. There, the same request appears over and over in the log, with no completion time.</span></p></div>
+<figure><div class="record">
+<div><div class="key">03　/　<span class="zh" lang="zh-CN">药房 · 取药单</span><span class="en" lang="en">Pharmacy · Collection Slip</span></div>
+<blockquote><span class="zh" lang="zh-CN">已登记到达。<br>等待取药。</span><span class="en" lang="en">Arrival registered.<br>Medication collection pending.</span></blockquote></div>
+<div><div class="key">06　/　<span class="zh" lang="zh-CN">挂号处 · 病历</span><span class="en" lang="en">Reception · Patient Record</span></div>
+<blockquote><span class="zh" lang="zh-CN">患者状态　已登记<br>患者病历　<mark>未找到</mark></span><span class="en" lang="en">Patient status: REGISTERED.<br>Patient record: <mark>NOT FOUND.</mark></span></blockquote></div></div>
+<figcaption><span class="zh" lang="zh-CN">游戏文本节选 · 两份记录指向同一条取药申请。</span><span class="en" lang="en">In-game text excerpts · Both records refer to the same collection request.</span></figcaption></figure></div>
+<ol class="ticks" aria-label="00–08"><li class="base">00</li><li class="random">01</li><li class="random">02</li><li class="story">03</li><li class="random">04</li><li class="random">05</li><li class="story">06</li><li class="story">07</li><li class="final">08</li></ol><div class="legend"><span><i></i><span class="zh" lang="zh-CN">熟悉环境</span><span class="en" lang="en">First visit</span></span><span><i class="random"></i><span class="zh" lang="zh-CN">随机轮</span><span class="en" lang="en">Random</span></span><span><i class="story"></i><span class="zh" lang="zh-CN">剧情轮</span><span class="en" lang="en">Story</span></span><span><i class="final"></i><span class="zh" lang="zh-CN">结局</span><span class="en" lang="en">Ending</span></span></div>
+<div class="rule"><article><h3><span class="zh" lang="zh-CN">什么时候可以回头？</span><span class="en" lang="en">When does turning back count?</span></h3>
+<p><span class="zh" lang="zh-CN">第 03、06、07 轮各有一份必读的线索，依次是取药单、病历和调查档案。如果没读就回头，进度会重置到第 00 轮。到第 08 轮，治疗室打开，玩家要进去找人。</span><span class="en" lang="en">On visits 03, 06 and 07, you need to read the collection slip, the patient record and the archived investigation respectively. Turn back too soon and you return to 00. On visit 08, the treatment room opens and you can look for the missing resident.</span></p></article>
+<article><h3><span class="zh" lang="zh-CN">玩家会开始猜规律吗？</span><span class="en" lang="en">Can players predict the next room?</span></h3>
+<p><span class="zh" lang="zh-CN">随机轮通常有一半机会出现异常。为了减少重复，我加了一条限制。前两轮状态相同，紧接着的一轮如果是随机轮，就切换状态。我想在试玩时看看，玩家摸清规律后，还会不会停下来检查房间。</span><span class="en" lang="en">A random visit normally has a 50% chance of an anomaly. To limit repetition, I made a random visit switch states if the two preceding visits matched. In a playtest, I’d watch whether players still stop to look around once they spot that pattern.</span></p></article></div>
+</div></section>
+<section id="video"><div class="wrap media"><div><div class="tag">04　/　<span class="zh" lang="zh-CN">实机视频</span><span class="en" lang="en">Gameplay</span></div><h2><span class="zh" lang="zh-CN">再看一次，留意玩家在哪里停下。</span><span class="en" lang="en">Watch where the player stops.</span></h2><p><span class="zh" lang="zh-CN">同一段路，第一次走是为了认路。再走一次，玩家可能会在一扇门前多停几秒。</span><span class="en" lang="en">On the first visit, you’re finding your way around. On the next, you might spend a few extra seconds at a door you walked straight past.</span></p><a class="under" href="https://youtu.be/VnCSG0afRJ0" target="_blank" rel="noopener"><span class="zh" lang="zh-CN">在 YouTube 上观看</span><span class="en" lang="en">Watch on YouTube</span> ↗</a></div>
+<iframe src="https://www.youtube-nocookie.com/embed/VnCSG0afRJ0?rel=0" loading="lazy" title="8号诊所 / Clinic No. 8" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></section>
+<section id="credits" class="wrap roles"><div><div class="tag">05　/　<span class="zh" lang="zh-CN">制作与分工</span><span class="en" lang="en">Production</span></div><h2><span class="zh" lang="zh-CN">三个人怎么同时改一间诊所？</span><span class="en" lang="en">How did three of us work on one clinic?</span></h2></div>
+<div><article><h3><span class="zh" lang="zh-CN">把判定规则从场景里拆出来</span><span class="en" lang="en">Testing the rules outside the scene</span></h3>
+<p><span class="zh" lang="zh-CN">我们每天各有一两个小时做项目。我负责统筹，也把前进和回头的判定写成独立的 C# 规则。队友在 Unity 里调整诊室门时，我能用 9 个测试用例单独检查规则，包括“发现剧情异常，但没读线索就回头”这种情况。</span><span class="en" lang="en">We each had an hour or two a day. As producer, I coordinated the work and wrote the decision rules in a separate C# module. While a teammate adjusted the consultation room door in Unity, I could run nine rule tests, including the case where a player turns back without reading a required clue.</span></p></article>
+<article><h3><span class="zh" lang="zh-CN">保留队友手工摆放的物件</span><span class="en" lang="en">Protecting hand-placed objects</span></h3><p><span class="zh" lang="zh-CN">我给场景生成器划定了重建范围。它只替换自己创建的那组物件，找不到对应的根节点就停止。这样我可以重新生成灰盒，队友放在这组物件之外的道具也能留在原位。</span><span class="en" lang="en">I limited the scene generator to the objects under its own root. If that root is missing in an existing scene, the tool stops. That let me rebuild the greybox while leaving props placed outside that group untouched.</span></p></article>
+<details><summary><span class="zh" lang="zh-CN">测试记录、团队分工与工具声明</span><span class="en" lang="en">Verification, credits and tools</span></summary>
+<p><span class="zh" lang="zh-CN">我还负责自动化验证和 Windows 打包。2026 年 12 月 9 日，迁移前的场景通过了 33 项功能检查。这组检查与 9 个规则用例分开记录。12 月 13 日，新场景的 Windows 版构建成功，约 413 MB，可按需提供。</span><span class="en" lang="en">I also handled automated verification and Windows builds. On 9 December 2026, the earlier scene passed 33 feature checks, separate from the nine rule tests. I built the Windows version from the new scene on 13 December. The 413 MB build is available on request.</span></p>
+<p><span class="zh" lang="zh-CN">一位队友负责六种普通异常与音频，另一位负责剧情物品、界面和英文文案。三人都使用了 AI 辅助工具。</span><span class="en" lang="en">One teammate created the six ordinary anomalies and handled audio. The other worked on story items, UI and English text. All three of us used AI tools.</span></p>
+<p class="small"><span class="zh" lang="zh-CN">项目基于 Steven Harmon 的 Unity First Person Interaction Toolkit，保留原场景及脚本中的 MPL-2.0 许可声明。</span><span class="en" lang="en">Built on Steven Harmon’s Unity First Person Interaction Toolkit. We retained the MPL-2.0 notices in the original scenes and scripts.</span></p></details></div></section>
+</main><footer class="wrap foot"><span>CHEN Yang　/　<span class="zh" lang="zh-CN">8号诊所</span><span class="en" lang="en">Clinic No. 8</span>　·　2026</span><a href="#top"><span class="zh" lang="zh-CN">回到顶部</span><span class="en" lang="en">Back to top</span> ↑</a></footer>
+<script>'use strict';
+const el=id=>document.getElementById(id);
+let english=document.documentElement.lang==='en';
+const text=(zh,en)=>english?en:zh;
+const room=el('room'), first=room.getAttribute('src'), changed='media-3f655930e9f6.webp';
+const home=el('home'),homePath=home.getAttribute('href');
+const buttons=[...document.querySelectorAll('[data-sound]')];
+let state='intro', anomaly=true, correct=false, comparing=false, active=null, audioError=false;
+for(const img of document.querySelectorAll('img[data-en]')) img.dataset.zh=img.alt;
+const note=el('soundnote'), originalNote=note.innerHTML;
+function show(){
+  const firstView=state==='intro'||comparing;
+  room.src=firstView||!anomaly?first:changed;
+  el('step').textContent=firstView?'LOOP 00':'LOOP 01';
+  for(const id of ['intro','decide','result'])el(id).hidden=state!==id;
+  room.alt=firstView?text(room.dataset.zh,room.dataset.en):text('再访候诊室，观察饮水机与候诊椅之间的空间。','A second visit. Check the space between the cooler and the waiting chairs.');
+  if(state==='result'){
+    el('verdict').textContent=correct?text('判断正确，进入下一轮。','Correct. The next loop opens.'):text('判断失误，回到第 00 轮。','Back to loop 00.');
+    el('reason').textContent=anomaly?text('饮水机和排椅之间多了一把青绿色扶手椅。看到这处变化，就该原路返回。','A teal armchair appeared between the cooler and the seats. That change is your cue to turn back.'):text('饮水机和排椅之间仍然空着。这一轮没有异常，应该继续前进。','The space between the cooler and the seats is still empty. Nothing has changed, so keep going.');
+    el('compare').textContent=comparing?text('回到这一轮','Show second visit'):text('对照第一轮','Show first visit');
+    el('compare').setAttribute('aria-pressed',String(comparing));
+  }
+}
+function focusTo(id){el(id).focus({preventScroll:true})}
+el('visit').onclick=()=>{state='decide';show();focusTo('question')};
+function decide(turn){if(state!=='decide')return;correct=turn===anomaly;state='result';show();focusTo('result')}
+el('back').onclick=()=>decide(true);
+el('ahead').onclick=()=>decide(false);
+el('compare').onclick=()=>{comparing=!comparing;show()};
+el('retry').onclick=()=>{comparing=false;anomaly=!anomaly;state='intro';show();focusTo('visit')};
+function soundUI(){
+  buttons.forEach(b=>{const playing=active===b;b.setAttribute('aria-pressed',String(playing));b.querySelector('.play').textContent=playing?'Ⅱ':'▶'});
+  if(audioError)note.textContent=text('当前浏览器无法播放这段声音。上方文字描述了游戏里的触发条件。','Audio unavailable. The text above describes the in-game sound cues.');
+  else if(note.innerHTML!==originalNote)note.innerHTML=originalNote;
+}
+function stop(){
+  if(active){const audio=el(active.dataset.sound);active=null;audio.pause();audio.currentTime=0}
+  soundUI();
+}
+for(const b of buttons){
+  const clip=el(b.dataset.sound);
+  clip.onended=()=>{if(active===b)stop()};
+  b.onclick=async()=>{
+    const again=active===b;
+    audioError=false;stop();if(again)return;
+    active=b;soundUI();
+    try{clip.volume=b.dataset.sound==='door'?0.65:0.85;await clip.play()}
+    catch(e){if(active===b&&e.name!=='AbortError'){active=null;audioError=true;soundUI()}}
+  }
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+function applyLang(){
+  document.documentElement.lang=english?'en':'zh-CN';
+  document.title=text('8号诊所','Clinic No. 8')+' · CHEN Yang';
+  for(const img of document.querySelectorAll('img[data-en]'))img.alt=text(img.dataset.zh,img.dataset.en);
+  home.href=homePath+'?lang='+(english?'en':'zh')+'#work';
+  show();soundUI();
+}
+el('lang').onclick=()=>{
+  const anchor=[...document.querySelectorAll('main section')].filter(e=>e.getBoundingClientRect().top<innerHeight*.4).pop();
+  const offset=anchor?.getBoundingClientRect().top;
+  english=!english;applyLang();
+  try{const url=new URL(location.href);url.searchParams.set('lang',english?'en':'zh');history.replaceState(null,'',url)}catch{}
+  if(anchor)window.scrollBy({top:anchor.getBoundingClientRect().top-offset,behavior:'instant'});
+};
+applyLang();
+</script></body></html>
