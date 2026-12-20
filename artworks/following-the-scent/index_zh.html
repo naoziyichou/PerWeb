@@ -12,7 +12,7 @@
 </head>
 <body><a class="skip-link" href="#main">跳至正文</a>
  <header><div class="wrap top"><a href="../../index.html?lang=zh#work">←   Chen Yang</a><nav><a href="#concept">改版缘由</a><a href="#philosophy">感官系统</a><a href="#mechanics">追踪推演</a><a href="#visual">美术方向</a><a href="#status">项目进度</a><a href="#development">原型实机</a></nav><a class="lang" href="index.html">English ↗</a></div></header>
- <main id="main"><div id="home" class="wrap cover"><div><p class="num">03   /   GAME DESIGN   ·   GODOT</p>
+ <main id="main"><div id="home" class="wrap cover"><div><p class="num">02   /   GAME DESIGN   ·   GODOT</p>
  <h1>Following<br><em>the Scent</em></h1>
  <h3>一只狗，三只兔子。</h3>
  <p>兔子一拐弯就不见了。鼻子和耳朵指向两个方向，你信哪一个？</p>
@@ -90,7 +90,7 @@
 
       <div class="access-grid">
         <article class="access-card dog">
-          <p class="panel-label">狗 / 寻找者</p>
+          <p class="panel-label">狗 / 追捕者</p>
           <h3>寻找兔子留下的痕迹</h3>
           <ul class="access-list">
             <li><span>视觉</span>此刻</li>
@@ -225,8 +225,8 @@
         </a>
         <figcaption><strong>谷仓的两个出口</strong>兔子可以穿过谷仓，也可以绕进棚屋旁的小路。高草挡住视线，东边的池塘又限制了狗能从哪里绕过去。<span class="caption-state">新版农场路线草图</span> <a class="plate-link" href="assets/map_study.svg" target="_blank" rel="noopener">打开原尺寸图 ↗</a></figcaption>
       </figure></details></div></section><section class="section" id="status"><div class="wrap"><p class="num">05   /   项目进度</p><h2>项目进度</h2><div class="status-board">
-<article class="status-card implemented"><span class="status-label">可玩</span><h3>四狗原型</h3><p>Windows 版已开放下载，可以体验完整的追逃回合。</p></article>
-<article class="status-card development"><span class="status-label">设计中</span><h3>一只狗与三只兔子</h3><p>已写出规则草案，完成概念图和网页推演。新版玩法尚未在 Godot 中实现。</p></article>
+<article class="status-card implemented"><span class="status-label">可玩</span><h3>四狗原型</h3><p>AIM3193 课程原型已开放下载，可在 Windows 上体验完整回合。</p></article>
+<article class="status-card development"><span class="status-label">设计中</span><h3>一只狗与三只兔子</h3><p>这是我的本科个人毕业设计方案。规则草案、概念图和网页推演已完成，狗追兔的玩法尚未在 Godot 中实现。</p></article>
 <article class="status-card planned"><span class="status-label">下一步</span><h3>小范围试玩</h3><p>计划先做一段一对一追逐，比较有无诱饵时玩家的第一次转向。</p></article>
 </div></div></section><section class="section" id="development"><div class="wrap"><p class="num">06   /   AIM3193 / GODOT</p><h2>四只狗的可玩原型</h2><div class="build-grid">
         <div>
@@ -247,7 +247,7 @@
           <p class="panel-label">IMPLEMENTED · WINDOWS BUILD</p>
           <h3>回合规则与操作</h3>
           <dl>
-            <div><dt>回合</dt><dd>准备时间为 12 秒。随后，寻找者有 150 秒抓住全部三只躲藏者。</dd></div>
+            <div><dt>回合</dt><dd>准备时间为 12 秒。随后，追捕者有 150 秒抓住全部三只躲藏者。</dd></div>
             <div><dt>角色</dt><dd>玩家任选一方，AI 控制其余三只狗。</dd></div>
             <div><dt>感官</dt><dd>嗅闻时，罗盘的八个扇区之一会亮起，指向最近的躲藏者。提示持续 2 秒，冷却 10 秒。</dd></div>
             <div><dt>移动</dt><dd>双方都能冲刺。躲藏者的隐身最长持续 3 秒，冷却 16 秒。</dd></div>
@@ -259,7 +259,7 @@
             <summary>键鼠操作</summary>
             <ul>
               <li><code>WASD</code> 移动，鼠标转动视角</li>
-              <li><code>Space</code> 嗅闻（寻找者），<code>Shift</code> 冲刺</li>
+              <li><code>Space</code> 嗅闻（追捕者），<code>Shift</code> 冲刺</li>
               <li><code>Q</code> 隐身（躲藏者）</li>
               <li><code>Esc</code> 暂停；开始界面用 <code>1</code> / <code>2</code> 选择角色</li>
             </ul>
@@ -271,8 +271,8 @@
 
       <div class="shot-grid compact">
         <figure>
-          <img src="assets/seeker_search.png" width="1280" height="720" loading="lazy" alt="当前四狗原型：寻找者视角，屏幕下方显示八方向嗅闻罗盘。">
-          <figcaption><strong>当前原型，寻找者视角。</strong>罗盘上的黄色扇区只显示方向。玩家仍得自己判断距离。</figcaption>
+          <img src="assets/seeker_search.png" width="1280" height="720" loading="lazy" alt="当前四狗原型：追捕者视角，屏幕下方显示八方向嗅闻罗盘。">
+          <figcaption><strong>当前原型，追捕者视角。</strong>罗盘上的黄色扇区只显示方向。玩家仍得自己判断距离。</figcaption>
         </figure>
         <figure>
           <img src="assets/hider_hud.png" width="1280" height="720" loading="lazy" alt="当前四狗原型：躲藏者视角，显示回合时间、队伍人数和靠近警告。">
@@ -290,14 +290,14 @@
             <div class="t-date">2026-11-01</div>
             <div class="t-body">
               <h4>第一个可玩循环</h4>
-              <p>38 × 30 米的测试地图，一只寻找者对一名 AI 躲藏者。移动、嗅闻、抓捕与回合计时都能运行；通过 29 项规则检查。</p>
+              <p>38 × 30 米的测试地图，一只追捕者对一名 AI 躲藏者。移动、嗅闻、抓捕与回合计时都能运行；通过 29 项规则检查。</p>
             </div>
           </li>
           <li>
             <div class="t-date">2026-11-09</div>
             <div class="t-body">
               <h4>躲藏方也能玩了</h4>
-              <p>加入 AI 寻找者后，玩家可以选择躲藏。AI 使用视线、相同的嗅闻提示，以及最后看见狗的位置。</p>
+              <p>加入 AI 追捕者后，玩家可以选择躲藏。AI 使用视线、相同的嗅闻提示，以及最后看见狗的位置。</p>
             </div>
           </li>
           <li>
@@ -387,7 +387,7 @@
       </div>
       </div></section></main><footer class="site-footer">
   <div class="wrap footer-inner">
-    <span>Following the Scent · 课程项目 · 2026 年 12 月。</span>
+    <span>Following the Scent · 课程原型与本科毕业设计方案 · 2026 年 12 月</span>
     <span><a href="../../index.html?lang=zh#work">← 个人网站</a> · <a href="#home">返回顶部 ↑</a></span>
   </div>
 </footer>
