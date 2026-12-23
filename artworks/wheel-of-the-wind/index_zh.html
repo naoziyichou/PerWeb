@@ -1,5 +1,12 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><meta name="description" content="《风轮之旅》是一个 Unreal Engine 5 交互原型，探索移动系统如何塑造空间导航与玩家的路线选择。"><title>风轮之旅 — 游戏设计与交互原型研究</title><style>:root{--paper:#f6f3eb;--paper-dark:#ede7db;--ink:#30392f;--muted:#697064;--gold:#976d35;--line:#d9d5c8;--dark:#263a37;--serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;--sans:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>风轮之旅 · 游戏设计作品集</title>
+  <meta name="description" content="一段由自己选择道路的旅程。风轮之旅：我如何从出行观察出发，设计轮椅移动、城邦路线，并用原型检验想法。">
+  <meta name="theme-color" content="#f6f3eb"><link rel="icon" href="media-0cdccf3260a1.svg" type="image/svg+xml">
+  <style>
+:root{--paper:#f6f3eb;--paper-dark:#ede7db;--ink:#30392f;--muted:#697064;--gold:#976d35;--line:#d9d5c8;--dark:#263a37;--serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;--sans:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:105px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.9}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #bc883f;outline-offset:5px}button{color:inherit}img{max-width:100%;display:block}figure,blockquote,dl,dd{margin:0}h1,h2,h3,p{margin:0}p+p{margin-top:18px}h2{font-family:var(--serif);font-size:clamp(32px,3.5vw,51px);font-weight:500;line-height:1.5;letter-spacing:.035em}h2 em{font-style:normal;color:var(--gold)}h3{font-size:23px;line-height:1.6;font-weight:600}p{color:var(--muted)}.skip-link{position:fixed;top:-100px;left:20px;padding:10px 20px;background:white;z-index:100}.skip-link:focus{top:15px}.site-header{height:88px;padding:0 5%;display:flex;justify-content:space-between;align-items:center;background:rgba(246,243,235,.97);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;line-height:1.2;font-size:19px;letter-spacing:.12em;font-weight:600}.brand-mark{font-size:44px;line-height:1;color:var(--gold);font-weight:400}.brand small{display:block;font-size:8px;letter-spacing:.14em;margin-top:8px;font-weight:400}.site-header nav{display:flex;gap:30px;font-size:13px}.site-header nav a{padding:7px 0;border-bottom:1px solid transparent;transition:color .2s}.site-header nav a:hover,.site-header nav a.active{color:var(--gold);border-color:var(--gold)}.header-note{font-size:11px;display:flex;align-items:center;gap:12px;color:var(--muted)}.header-note i{width:6px;height:6px;border-radius:50%;background:#8a9b65}.hero{height:min(780px,calc(100svh - 88px));min-height:590px;position:relative;color:#fff8e9;overflow:hidden}.hero-image{height:100%;width:100%;object-fit:cover;object-position:60% 48%}.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,39,40,.69) 0%,rgba(25,41,38,.38) 37%,transparent 72%),linear-gradient(0deg,rgba(20,37,31,.65),transparent 28%)}.hero-content{position:absolute;top:16%;left:8%;width:70%}.eyebrow{font-size:10px;letter-spacing:.22em;font-weight:600;color:var(--gold)}.eyebrow.light{color:#e2d5b4}.hero h1{font-family:var(--serif);font-size:clamp(64px,7.7vw,116px);font-weight:500;letter-spacing:.11em;line-height:1.3;margin:19px 0 24px;text-shadow:0 2px 25px #23382c22}.hero-line{font-family:var(--serif);font-size:clamp(23px,2.2vw,32px);line-height:1.65;color:inherit;letter-spacing:.1em}.hero-description{font-size:12px;letter-spacing:.15em;color:#e2e3d4;margin-top:26px}.hero-link{display:inline-flex;gap:40px;align-items:center;margin-top:32px;border-bottom:1px solid #ffffff77;padding:9px 0;font-size:13px}.hero-link span{font-size:22px}.hero-bottom{position:absolute;bottom:25px;left:5%;right:5%;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.1em;color:#e8e6d8}.section-shell{padding:85px max(6%,calc((100vw - 1260px)/2));scroll-margin-top:0}.section-top{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:16px;margin-bottom:50px}.folio{font-size:11px;letter-spacing:.08em;color:var(--muted)}.overview-grid,.split-heading{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:start}.intro-copy .lead{font-size:19px;color:var(--ink);line-height:1.8;margin-bottom:20px}.project-facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:54px;padding:27px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);gap:20px}.project-facts dt{font-size:11px;color:var(--muted);margin-bottom:7px}.project-facts dd{font-size:16px}.project-facts small{display:block;font-size:10px;color:var(--muted);font-weight:400}.reading-note{display:flex;align-items:center;gap:25px;margin-top:30px;font-size:11px}.reading-note p{flex:1}.reading-note a{color:var(--gold);white-space:nowrap}.small-label{font-size:10px;letter-spacing:.12em;color:var(--muted)}.origin{background:var(--paper-dark)}.split-heading>p,.split-heading>div>p{max-width:510px;padding-top:8px}.intent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:55px 0}.intent-grid article{border-top:1px solid #ccc6b6;padding-top:23px}.index{font-family:Georgia,serif;font-size:28px;color:var(--gold)}.intent-grid h3,.spatial-notes h3{font-size:19px;margin:12px 0}.intent-grid p,.spatial-notes p{font-size:13px;line-height:2}.origin>blockquote{font-family:var(--serif);text-align:center;font-size:clamp(24px,2.7vw,37px);line-height:1.8;padding:40px 0 12px;letter-spacing:.05em}.origin>blockquote span{color:var(--gold)}.loop{display:flex;align-items:center;gap:15px;font-size:12px;margin-top:27px;color:var(--gold)}.loop b{font-weight:400}.movement-tabs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:50px;border-bottom:1px solid var(--line)}.movement-tabs button{background:none;border:0;text-align:left;padding:18px 12px 18px 0;position:relative;font-size:16px}.movement-tabs button>span{font-family:Georgia,serif;font-size:12px;margin-right:13px;color:var(--gold)}.movement-tabs button small{font-size:8px;letter-spacing:.12em;display:block;margin:3px 0 0 28px;color:var(--muted)}.movement-tabs button[aria-selected=true]{color:var(--gold)}.movement-tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:-1px;height:3px;background:var(--gold);left:0;right:22px}.movement-panel{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);margin-top:28px;background:var(--paper-dark)}.image-button{display:block;padding:0;border:0;background:none;width:100%;position:relative;overflow:hidden;text-align:left}.image-button img{width:100%;height:auto;transition:filter .25s}.image-button:hover img{filter:brightness(1.045)}.zoom-label{position:absolute;bottom:14px;right:14px;font-size:10px;letter-spacing:.06em;padding:5px 12px;color:#fff7e8;background:#23332dbb;backdrop-filter:blur(5px);border:1px solid #ffffff44}.movement-image{align-self:start}.movement-caption{padding:28px 30px}.movement-caption h3{font-family:var(--serif);font-size:26px;font-weight:500;margin:14px 0}.movement-caption p{font-size:13px}.terrain{margin-top:23px;padding-top:16px;border-top:1px solid #d2c9b7;display:flex;gap:15px;flex-wrap:wrap;font-size:11px}.terrain>span{color:var(--muted)}.terrain strong{font-weight:500}.world{padding-top:25px}.world-main{margin-top:45px}.world-main .image-button{max-height:620px}.world-main img{aspect-ratio:1.9;object-fit:cover}.world-main figcaption{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:16px 0;font-size:11px;color:var(--muted)}.spatial-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:45px;margin:35px 0 40px}.research{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:35px}.research summary{display:flex;justify-content:space-between;align-items:center;list-style:none;padding:22px 0;cursor:pointer}.research summary::-webkit-details-marker{display:none}.research summary b{font-size:14px;font-weight:500}.research summary small{display:block;font-size:10px;color:var(--muted);margin-top:4px}.details-symbol{font-size:22px;font-weight:300;color:var(--gold)}details[open] .details-symbol{transform:rotate(45deg)}.research-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:12px 0 20px}.research-grid img{aspect-ratio:1.4;object-fit:contain;background:#2c2e2a}.research figcaption{font-size:11px;color:var(--muted);padding:12px 0}.source-note{font-size:11px;color:var(--muted);padding-bottom:20px}.levels{background:var(--dark);color:#f0ecdc}.levels .section-top{border-color:#6b7a6c66}.levels .folio,.levels p{color:#b9c3b5}.levels h2{font-weight:400}.chapter-rail{display:grid;grid-template-columns:repeat(3,1fr);margin:50px 0 65px;border-top:1px solid #7a84735c;border-bottom:1px solid #7a84735c}.chapter-rail a{padding:20px 0;font-size:13px}.chapter-rail span{font-family:Georgia,serif;color:#d3b37c;margin-right:15px}.chapter-rail a:hover{color:#d3b37c}.level-feature{display:grid;grid-template-columns:1fr 1.5fr;gap:55px;align-items:center;scroll-margin-top:115px}.gold{color:#d3b37c}.level-copy h3{font-family:var(--serif);font-size:30px;font-weight:400;margin:15px 0}.level-copy>p{font-size:13px}.level-facts{margin-top:25px}.level-facts div{display:grid;grid-template-columns:35px 1fr;gap:18px;font-size:12px;margin-top:15px}.level-facts dt{color:#d3b37c}.level-facts dd{color:#b9c3b5}.levels figcaption{font-size:11px;color:#b9c3b5;padding-top:12px}.route-sequence{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:42px 0 65px}.route-sequence figcaption>span{color:#d3b37c;margin-right:10px;font-family:Georgia,serif}.level-maps{display:grid;grid-template-columns:1fr 1fr;gap:40px;border-top:1px solid #7a84735c;padding-top:45px}.level-maps article{scroll-margin-top:120px}.map-heading{display:flex;justify-content:space-between;gap:15px;align-items:center}.status-tag{border:1px solid #7a84736b;border-radius:2px;padding:2px 7px;font-size:9px;color:#b9c3b5}.level-maps h3{font-family:var(--serif);font-size:29px;font-weight:400;margin:16px 0}.level-maps p{font-size:12px;min-height:70px}.map-image{margin-top:24px;background:#2c2e2a}.map-image img{aspect-ratio:1.4;object-fit:contain}.character-list{margin-top:48px}.character-list article{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:55px;padding:35px 0;border-bottom:1px solid var(--line)}.character-list article:nth-child(2){grid-template-columns:1fr 1.5fr}.character-list article:nth-child(2) .image-button{order:2}.character-list h3{font-family:var(--serif);font-weight:500;font-size:29px;margin:9px 0}.character-role{font-size:11px;color:var(--gold);display:inline-block;border-bottom:1px solid #c3ac83;padding:2px 0;margin-bottom:16px}.character-list p{font-size:13px}.character-list blockquote{font-family:var(--serif);font-size:20px;line-height:1.7;padding-top:20px;color:var(--gold)}.character-list blockquote small{display:block;font-family:var(--sans);font-size:9px;color:var(--muted);margin-top:5px}.character-board{padding-bottom:15px}.process{background:var(--paper-dark)}.iteration{display:grid;grid-template-columns:1fr 1.3fr;gap:55px;margin-top:55px;padding-bottom:45px;border-bottom:1px solid #ccc6b6;align-items:center}.iteration h3{font-family:var(--serif);font-size:30px;font-weight:500;margin:12px 0 22px}.iteration-steps{font-size:12px}.iteration-steps div{display:grid;grid-template-columns:55px 1fr;gap:18px;margin-top:16px}.iteration-steps dt{color:var(--gold)}.iteration-steps dd{color:var(--muted)}.iteration figcaption{font-size:11px;padding-top:10px;color:var(--muted)}.iteration-wide{grid-template-columns:1fr;gap:25px}.iteration-wide>div:first-child{display:grid;grid-template-columns:1fr 1.3fr;column-gap:55px}.iteration-wide .small-label{grid-column:1/-1}.iteration-wide p{font-size:13px}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:24px}.comparison figcaption span{font-size:9px;letter-spacing:.14em;margin-right:16px;color:var(--gold)}.workflow{display:grid;grid-template-columns:1fr 1.3fr;gap:55px;margin-top:50px}.workflow h3{font-family:var(--serif);font-size:27px;font-weight:400;margin-top:13px}.workflow p{font-size:13px}.workflow dl{font-size:12px;margin:24px 0}.workflow dl>div{display:grid;grid-template-columns:85px 1fr;gap:20px;margin-top:15px}.workflow dt{color:var(--gold)}.workflow dd{color:var(--muted)}.workflow .source-note{font-size:10px}.site-footer{text-align:center;padding:90px 6% 30px}.site-footer h2{margin:24px 0 18px;font-size:clamp(29px,3.5vw,47px)}.site-footer>p{font-size:12px}.footer-bottom{border-top:1px solid var(--line);display:flex;justify-content:space-between;margin-top:70px;padding-top:22px;font-size:11px;color:var(--muted)}.footer-bottom button{background:none;border:0;padding:0;font-size:11px;color:var(--muted)}.lightbox{border:0;width:96vw;max-width:1700px;height:94svh;max-height:94svh;padding:0;background:#202724;color:#f6f3eb}.lightbox::backdrop{background:#11231de8;backdrop-filter:blur(6px)}.lightbox[open]{display:flex;flex-direction:column}.lightbox-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 25px;border-bottom:1px solid #ffffff22}.lightbox-bar p{font-size:12px;color:#e2e4d8}.lightbox-bar>div{display:flex;gap:20px;align-items:center;flex-shrink:0;font-size:11px}.lightbox-bar button{border:1px solid #ffffff55;padding:5px 14px;background:none;color:white;font-size:12px}.lightbox-canvas{flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:15px}.lightbox-canvas img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}.lightbox-canvas.is-zoomed{display:block}.lightbox-canvas.is-zoomed img{max-width:none;max-height:none;width:auto;cursor:zoom-out}.lightbox-hint{font-size:10px;text-align:center;color:#aebbac;padding:10px}.modal-open{overflow:hidden}
 @media(min-width:1600px){.hero-content{left:max(8%,calc((100vw - 1220px)/2))}.hero{height:820px;max-height:900px}.movement-caption{padding:35px}}
 @media(max-width:1050px){.site-header nav{gap:22px}.header-note{display:none}.section-shell{padding:65px 6%}.movement-panel{grid-template-columns:1.6fr 1fr}.movement-caption{padding:22px}.movement-caption h3{font-size:23px}.movement-caption p{font-size:12px}.level-feature,.iteration{gap:30px}.hero-content{top:15%}.character-list article{gap:30px}.world{padding-top:20px}.project-facts dd{font-size:14px}}
@@ -7,340 +14,202 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 @media print{html{scroll-behavior:auto}body{font-size:11px;background:white;color:#222}.site-header,.hero-link,.zoom-label,.skip-link,.lightbox,.footer-bottom button{display:none!important}.hero{height:170mm;min-height:0;max-height:none;print-color-adjust:exact}.hero-content{top:20%}.hero h1{font-size:65px}.section-shell{padding:22mm 10mm 12mm;break-before:page}.section-top{margin-bottom:20px}.overview-grid,.split-heading{grid-template-columns:1fr 1fr;gap:25px}h2{font-size:30px}.levels{background:#f0f0e9;color:#222;print-color-adjust:exact}.levels p,.levels .folio,.levels dd,.levels figcaption{color:#444}.gold{color:#765423}.image-button img{filter:none!important}.chapter-rail{margin:25px 0}.level-feature{grid-template-columns:1fr 1.2fr;gap:20px}.level-maps{gap:20px}.map-image{background:#2c2e2a;print-color-adjust:exact}.iteration,.character-list article,.level-maps article,figure{break-inside:avoid}.site-footer{padding-top:25mm}.research summary{padding:12px 0}.movement-tabs button{font-size:11px}.movement-panel{grid-template-columns:1.6fr 1fr}.movement-caption{padding:15px}.movement-caption h3{font-size:20px}.print-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.print-modes figcaption{font-size:10px}.site-footer{break-before:page}}
 
+</style>
+<style>
+.site-links{display:flex;align-items:center;gap:17px;font-size:13px;white-space:nowrap}
+.site-links a:hover,.site-links a:focus-visible,.demo a:hover{color:var(--gold)}
+.case-lang{border:1px solid currentColor;padding:4px 13px;border-radius:30px}
+.demo{margin:40px auto 0;max-width:960px}
+.demo iframe{display:block;border:0;width:100%;aspect-ratio:16/9;background:#172421}
+.demo figcaption{text-align:right;margin-top:9px}
+.strip-title{font-size:12px;letter-spacing:.14em;font-weight:600;margin:36px 0 14px}
+.strip-title+.movement-tabs{margin-top:0}
+.movement-image .zoom-label{top:12px;bottom:auto;right:12px}
+.movement-caption h3{text-wrap:balance}
+.shot-grid,.study-grid,.world .research-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.shot-grid figure,.study-grid figure{margin:0;min-width:0}
+.shot-grid img,.study-grid img,.world .research-grid img{aspect-ratio:16/9;width:100%;height:auto;object-fit:contain;background:#0001}
+.movement .shot-grid figcaption{color:inherit}
+.shot-grid figcaption,.study-grid figcaption{font-size:13px;line-height:1.6;margin:8px 0}
+.hk-photo a{text-decoration:underline;text-underline-offset:3px}
+.studies p{max-width:67ch;margin-bottom:26px}
+.study-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0}
+.study-grid figure:first-child{grid-row:span 3}
+.study-grid img{aspect-ratio:4/3}
+.study-grid figure:first-child img{aspect-ratio:auto;max-height:620px}
+@media(max-width:980px){.site-header nav{gap:13px}.site-links{gap:9px;font-size:12px}.brand{font-size:15px;gap:7px}.brand-mark{font-size:27px}.shot-grid,.study-grid,.world .research-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.study-grid figure:first-child{grid-column:1/-1;grid-row:auto;max-width:300px;justify-self:center}}
+@media(max-width:760px){.site-links{position:absolute;right:5%;top:10px;font-size:11px}.case-lang{padding:2px 8px}.brand{max-width:max-content}.site-header nav{gap:6px}.demo{margin-top:24px}.shot-grid,.study-grid{gap:14px}.world .research-grid{grid-template-columns:1fr}.shot-grid figcaption,.study-grid figcaption{font-size:12px}}
+@media(max-width:410px){.brand-mark{display:none}.site-header .brand{font-size:13px;letter-spacing:0}.site-links{gap:6px}}
+@media print{.demo{display:none}.shot-grid,.study-grid figure{break-inside:avoid}}
 
+</style></head>
+<body>
+<a class="skip-link" href="#overview">跳至作品内容</a>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="风轮之旅，返回顶部"><span class="brand-mark" aria-hidden="true">✳</span><span>风轮之旅<small>GAME DESIGN PORTFOLIO</small></span></a>
+  <nav aria-label="章节导航"><a href="#overview">项目</a><a href="#movement">玩法</a><a href="#world">场景</a><a href="#levels">关卡</a><a href="#process">迭代</a></nav>
+  <div class="site-links"><a href="../../index.html?lang=zh">← 首页</a><a class="case-lang" href="index.html" lang="en" hreflang="en">English</a></div>
+</header>
+<main>
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <img class="hero-image" src="media-81b18ced207b.jpg" alt="沙丘与海岸之间，古典城邦层层向高处的神庙延伸" fetchpriority="high" width="2000" height="1039">
+    <div class="hero-shade"></div>
+    <div class="hero-content"><span class="eyebrow light">A JOURNEY OF CHOICE</span><h1 id="hero-title">风轮之旅</h1><p class="hero-line">我想把“选择道路”，<br>做成能亲手完成的动作。</p><p class="hero-description">可变形轮椅 × 立体城邦 × 动作冒险</p><a class="hero-link" href="#overview">探索这个项目 <span>↓</span></a></div>
+    <div class="hero-bottom"><span>第三人称动作冒险游戏</span><span>UNREAL ENGINE 5 / SOLO PROJECT</span><span>01 — 城邦初见</span></div>
+  </section>
 
-.rd-variant{--rd-line:var(--line);--rd-accent:var(--gold);--rd-surface:var(--paper-dark,#21221f);--rd-copy:var(--muted,#b9b9ad)}
-.rd-variant .site-header nav{gap:clamp(8px,1.5vw,25px);overflow-x:auto;white-space:nowrap;scrollbar-width:none}.rd-variant .site-header nav::-webkit-scrollbar{display:none}.rd-variant .site-header nav a{font-size:clamp(10px,.85vw,13px)}
-.rd-section{position:relative}.rd-a .rd-section:nth-of-type(even){background:var(--paper-dark)}.rd-b .rd-section:nth-of-type(even){background:#20211e}.rd-b .rd-section:nth-of-type(odd){background:#151614}.rd-section .chapter-top{margin-bottom:50px}.rd-heading{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:7%;align-items:end;margin-bottom:48px}.rd-heading h2{margin:12px 0 0;font-size:clamp(34px,4vw,65px);line-height:1.26}.rd-heading>p{font-size:clamp(13px,1.05vw,16px);line-height:1.8;max-width:590px}.rd-kicker{font:600 10px var(--sans);letter-spacing:.18em;color:var(--rd-accent)}
-.rd-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--rd-line);border-bottom:1px solid var(--rd-line);padding:24px 0}.rd-facts>div{display:flex;flex-direction:column;gap:8px}.rd-facts b,.rd-decision b,.rd-next b{font:600 11px var(--sans);letter-spacing:.1em;color:var(--rd-accent)}.rd-facts span{font-size:12px;line-height:1.7}
-.rd-comparison{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rd-line);border-bottom:1px solid var(--rd-line)}.rd-comparison>div{padding:25px 18px 30px;border-right:1px solid var(--rd-line);min-height:175px}.rd-comparison>div:last-child{border-right:0}.rd-comparison b{display:block;color:var(--rd-accent);font-family:var(--serif);font-size:18px;margin-bottom:12px}.rd-comparison span{font-size:12px;line-height:1.8;color:var(--rd-copy)}.rd-decision{padding:22px 0;margin:28px 0;border-top:1px solid var(--rd-line);border-bottom:1px solid var(--rd-line);line-height:1.8;font-size:13px}.rd-decision b{margin-right:18px}
-.rd-figure{margin:0}.rd-image{display:block;border:0;padding:0;background:#272927;width:100%;cursor:zoom-in;overflow:hidden}.rd-image img{display:block;width:100%;height:auto;max-height:630px;object-fit:contain}.rd-wide .rd-image img{max-height:680px;object-fit:cover}.rd-figure figcaption{font-size:11px;letter-spacing:.03em;line-height:1.6;color:var(--rd-copy);padding:10px 0 0}.rd-mechanic-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px 6%;align-items:center}.rd-mechanic-grid .rd-figure img{max-height:390px}.rd-mechanic-copy{border-top:1px solid var(--rd-line);padding-top:18px}.rd-mechanic-copy h3{font-family:var(--serif);font-size:clamp(22px,2.3vw,31px);font-weight:400;margin:13px 0 7px}.rd-mechanic-copy p{font-size:13px;line-height:1.85}.rd-mechanic-copy p+h3{margin-top:26px}.rd-status{display:inline-block;color:var(--rd-accent);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
-.rd-case{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6%;align-items:center;border-top:1px solid var(--rd-line);padding:48px 0}.rd-case-alt{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);border-bottom:1px solid var(--rd-line)}.rd-case h3{font-size:clamp(24px,2.6vw,39px);font-weight:400;margin:14px 0 20px}.rd-case ol{list-style:none;margin:0;padding:0}.rd-case li{font-size:12px;line-height:1.75;border-top:1px solid var(--rd-line);padding:7px 0}.rd-case li b{color:var(--rd-accent);font-weight:600;margin-right:10px}.rd-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rd-pair img{aspect-ratio:1.4;object-fit:cover}.rd-questions{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin:42px 0}.rd-questions>div{border-top:1px solid var(--rd-line);padding-top:18px}.rd-questions b{font-family:var(--serif);font-size:22px;color:var(--rd-accent);font-weight:400}.rd-questions p{font-size:12px;margin-top:10px}.rd-triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.rd-triptych img{aspect-ratio:1.4;object-fit:cover;max-height:300px}.rd-reflection{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 7%;margin:40px 0}.rd-reflection article{border-top:1px solid var(--rd-line);padding-top:17px;display:grid;grid-template-columns:38px 1fr;column-gap:15px}.rd-reflection article>span{font:20px Georgia,serif;color:var(--rd-accent)}.rd-reflection h3{font:400 clamp(20px,2vw,27px) var(--serif)}.rd-reflection p{grid-column:2;font-size:12px;margin:9px 0 0}.rd-next{padding:24px;border:1px solid var(--rd-line);display:grid;grid-template-columns:180px 1fr;gap:20px;margin-bottom:48px}.rd-next p{font-size:13px}.rd-footer{text-align:center;padding:80px 5% 45px;border-top:1px solid var(--rd-line)}.rd-footer span{font-size:10px;letter-spacing:.16em;color:var(--rd-accent)}.rd-footer p{font-family:var(--serif);font-size:clamp(19px,2.3vw,28px);margin:24px 0}.rd-footer button{border:0;border-bottom:1px solid var(--rd-accent);background:none;color:var(--rd-accent);font-size:12px;padding:8px 0}
-.rd-motion{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,.5fr);gap:30px;align-items:center;margin:35px 0 45px;padding:25px 0;border-top:1px solid var(--rd-line);border-bottom:1px solid var(--rd-line)}.rd-motion iframe{display:block;width:100%;aspect-ratio:16/9;background:#121512;border:0}.rd-motion h3{font-family:var(--serif);font-size:clamp(23px,2.4vw,32px);font-weight:400;margin:13px 0}.rd-motion p{font-size:12px;line-height:1.8}
-.rd-lightbox{border:0;padding:30px;background:#121513;color:#fff;max-width:94vw;max-height:94vh}.rd-lightbox::backdrop{background:#050807e8}.rd-lightbox img{display:block;max-width:88vw;max-height:79vh;object-fit:contain}.rd-lightbox p{font-size:12px;color:#ddd;margin:9px 0 0}.rd-close{position:absolute;right:8px;top:4px;border:0;background:none;color:#fff;font-size:32px}
-.rd-b .hero-body{max-width:760px}.rd-b .hero-body .overline{max-width:550px;line-height:1.7}.rd-b .hero h1{font-size:clamp(64px,8.3vw,130px)}.rd-a .hero-description{font-size:11px}.rd-a .hero h1{line-height:1.18}
-@media(max-width:850px){.rd-heading{grid-template-columns:1fr;gap:17px}.rd-facts,.rd-comparison{grid-template-columns:1fr 1fr}.rd-comparison>div:nth-child(2){border-right:0}.rd-comparison>div:nth-child(-n+2){border-bottom:1px solid var(--rd-line)}.rd-case,.rd-case-alt{grid-template-columns:1fr;gap:22px}.rd-mechanic-grid{gap:20px}.rd-mechanic-grid>div:nth-child(3){order:4}.rd-mechanic-grid>figure:nth-child(4){order:3}.rd-questions{grid-template-columns:1fr}}
-@media(max-width:850px){.rd-motion{grid-template-columns:1fr}}
-@media(max-width:620px){.rd-variant .site-header{display:block;height:auto;min-height:83px;padding:9px 5%}.rd-variant .site-header nav{display:flex;overflow-x:auto;max-width:100%;gap:8px;padding:7px 0 3px;letter-spacing:.02em}.rd-variant .header-note,.rd-variant .edition{display:none}.rd-variant .site-header nav a{font-size:9px;flex:0 0 auto}.rd-heading{margin-bottom:28px}.rd-facts,.rd-comparison,.rd-mechanic-grid,.rd-reflection,.rd-triptych,.rd-pair{grid-template-columns:1fr}.rd-comparison>div{border-right:0;border-bottom:1px solid var(--rd-line);min-height:auto;padding:15px 5px}.rd-comparison>div:last-child{border-bottom:0}.rd-mechanic-grid>div:nth-child(3){order:3}.rd-mechanic-grid>figure:nth-child(4){order:4}.rd-reflection article{grid-template-columns:30px 1fr}.rd-next{grid-template-columns:1fr;gap:9px}.rd-b .hero-body{left:6%;right:6%;top:18%;max-width:none}.rd-b .hero h1{font-size:clamp(54px,14vw,84px)}.rd-b .hero h1 i{margin-left:.35em}.rd-b .hero-body p{font-size:20px;letter-spacing:0;line-height:1.5}.rd-b .hero-body .overline{font-size:9px;letter-spacing:.12em}.rd-b .hero-meta{left:6%;right:6%}.rd-b .hero-meta span:last-child{display:none}.rd-a .hero h1{font-size:clamp(49px,13vw,70px)}.rd-a .hero-line{font-size:21px;letter-spacing:0;line-height:1.5}.rd-a .hero-bottom span:last-child{display:none}.rd-wide .rd-image img{max-height:450px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-</style><style>
-.dsh-back-home{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-block;padding:10px 15px;border-radius:999px;background:#263a37;color:#fff8e9;font:600 12px/1 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:.02em;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.22)}
-.dsh-back-home:hover{background:#976d35;color:#fff}
-@media(max-width:1024px){
-  .dsh-back-home{top:6px;bottom:auto;right:5%;padding:9px 12px;font-size:11px;box-shadow:none}
-  .dsh-back-home span{display:none}
-  .rd-variant .site-header .brand{width:fit-content}
-  .rd-variant .site-header nav{gap:5px;padding-top:10px}
-}
-@media(min-width:621px) and (max-width:1024px){
-  .rd-variant .site-header{display:block;height:88px;padding:9px 5%}
-  .rd-variant .site-header .brand small,.rd-variant .header-note{display:none}
-  .rd-variant .site-header .brand-mark{font-size:26px}
-  .rd-variant .site-header nav{justify-content:space-between;font-size:12px}
-  .dsh-back-home{top:9px}
-}
-@media(max-width:355px){
-  .rd-variant .site-header .brand{font-size:15px;gap:5px}
-  .rd-variant .site-header nav{letter-spacing:0;gap:4px}
-  .dsh-back-home{padding-inline:9px}
-}
-@media print{.dsh-back-home{display:none!important}}
-</style><style>
-.hk-route{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1.08fr));gap:clamp(16px,2.2vw,36px);align-items:start;margin:28px 0 0}
-.hk-note{align-self:center}
-.hk-note h3{font-size:clamp(23px,2.15vw,34px);line-height:1.2;letter-spacing:-.02em;margin:12px 0 18px;text-wrap:balance}
-.hk-note p{font-size:16px;color:var(--rd-copy);line-height:1.7;margin:0}
-.hk-route .rd-image{background:none}
-.hk-route .rd-image img{width:100%;height:auto;max-height:none;object-fit:contain}
-.hk-route figcaption{font-size:13px;letter-spacing:0;overflow-wrap:anywhere}
-.hk-route figcaption a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.hk-route figcaption a:hover{color:#8d6022}
-@media(max-width:950px){.hk-route{grid-template-columns:repeat(2,minmax(0,1fr))}.hk-note{grid-column:1/-1}.hk-note h3{margin:8px 0}}
-@media(max-width:560px){.hk-route{grid-template-columns:minmax(0,1fr);gap:22px}.hk-route figure{max-width:377px;margin:auto}}
-</style><style>
-#exploration [hidden]{display:none!important}
-#exploration>.rd-heading{margin-bottom:clamp(22px,3vw,40px)}
-#exploration>.rd-heading h2{font-size:clamp(36px,4.1vw,67px);line-height:1.1;text-wrap:balance}
-.ex-view{display:grid;grid-template-columns:1.42fr 1fr;gap:5%;align-items:stretch}
-.ex-stage{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 51% 43%,#476258,#223d39 72%,#1c3432);min-height:clamp(430px,36vw,570px)}
-.ex-stage:before,.ex-stage:after{content:"";position:absolute;pointer-events:none}
-.ex-stage:before{inset:0;background-image:linear-gradient(#efdfb70c 1px,transparent 1px),linear-gradient(90deg,#efdfb70c 1px,transparent 1px);background-size:44px 44px;background-position:center}
-.ex-stage:after{left:50%;top:48%;width:64%;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #e2d2a338;border-radius:50%;box-shadow:0 0 0 30px #e2d2a308,0 0 0 31px #e2d2a314;z-index:-1}
-.ex-stage figure{position:absolute;inset:0}
-.ex-stage .rd-image{height:100%;background:none;position:relative;padding:12px 10px 30px}
-.ex-stage .rd-image:before{content:"";position:absolute;bottom:10%;left:18%;width:64%;height:11%;background:radial-gradient(ellipse,#0712109c,transparent 70%);filter:blur(7px)}
-.ex-stage .rd-image:after{content:"＋";position:absolute;bottom:16px;right:18px;border:1px solid #ffffff59;border-radius:50%;font:18px/30px var(--sans);width:30px;color:#fff}
-.ex-stage .rd-image img{height:100%;position:relative;object-fit:contain;max-height:none}
-.ex-stage .ex-engine .rd-image{padding:0 0 52px;background:#213b36}
-.ex-stage .ex-engine img{object-fit:cover}
-.ex-stage .rd-figure figcaption{position:absolute;left:4%;bottom:20px;pointer-events:none;color:#eef0df;font:500 11px/1.4 var(--sans);letter-spacing:.06em;padding:0}
-.ex-stage figcaption span{font:12px Georgia,serif;color:#efd09b;letter-spacing:.1em;border-right:1px solid #ffffff44;margin-right:12px;padding-right:12px}
-.ex-info{display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,2.3vw,38px);min-width:0}
-.ex-switch{display:flex;align-items:stretch;gap:0;border-bottom:1px solid var(--line)}
-.ex-switch button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:#565f52;font:500 14px/1.4 var(--sans);flex:1;cursor:pointer;padding:13px 6px;white-space:nowrap}
-.ex-switch button[aria-pressed=true]{border-bottom-color:var(--gold);color:#89591f;font-weight:700}
-.ex-switch button:hover{background:#98702d0a;color:#754815}
-#exploration button:focus-visible,#exploration summary:focus-visible{outline:3px solid #b58746;outline-offset:-3px}
-.ex-view h3,.ex-forms h3,.ex-forms h4{font-family:var(--serif);font-weight:400;line-height:1.25;color:var(--ink)}
-.ex-view h3,.ex-forms h3{font-size:clamp(26px,2.4vw,39px);margin:0 0 13px;text-wrap:balance}
-.ex-view p,.ex-forms p,.ex-ideas p{color:#596255;font-size:15px;line-height:1.82;margin:0}
-.ex-copy{min-height:10em}
-.ex-origin{display:grid;grid-template-columns:27% 1fr;gap:6%;align-items:center;border-top:1px solid var(--line);padding-top:24px}
-.ex-origin .rd-image,.ex-form-pic .rd-image{background:transparent;mix-blend-mode:multiply}
-.ex-origin .rd-image img{max-height:165px}
-.ex-origin.rd-figure figcaption{padding:0;font-size:13px;line-height:1.75;letter-spacing:0;color:#596255}
-.ex-origin b{display:block;font:500 19px/1.4 var(--serif);color:var(--ink);margin-bottom:6px}
-.ex-origin small{display:block;margin-top:7px;color:#855c27;font-size:11px}
-#exploration .ex-credit{color:#677060;margin:16px 0 0;font-size:12px;line-height:1.75}
-.ex-forms{margin-top:clamp(45px,5vw,80px)}
-.ex-intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}
-.ex-intro h3{margin:12px 0 0}
-.ex-intro button{padding:11px 18px}
-.ex-lineup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.8%}
-.ex-form-pic{background:#ede9de}
-.ex-form-pic img,.ex-form-pic .rd-image img{width:100%;height:auto;aspect-ratio:1.48;object-fit:contain}
-.ex-form-pic.ex-study .rd-image img{padding:5%}
-.ex-lineup h4{font-size:25px;margin:18px 0 8px;display:flex;align-items:center;gap:12px}
-.ex-lineup h4 i{font:italic 17px Georgia,serif;color:var(--gold)}
-.ex-lineup p{font-size:14px}
-.ex-ideas{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:45px}
-.ex-ideas summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font:500 clamp(17px,1.5vw,24px)/1.5 var(--serif);gap:15px}
-.ex-ideas summary::-webkit-details-marker{display:none}
-.ex-ideas summary:after{content:"+";font:26px Georgia;color:var(--gold)}
-.ex-ideas[open] summary:after{content:"−"}
-.ex-ideas p{margin:15px 0 22px;max-width:82ch}
-@media(max-width:1100px){.ex-view{grid-template-columns:1.1fr 1fr;gap:4%}.ex-switch button{font-size:13px}.ex-info{gap:18px}.ex-origin{padding-top:17px}.ex-copy{min-height:0}}
-@media(max-width:850px){
- .ex-view{grid-template-columns:1fr;gap:8px}
- .ex-stage{min-height:0;aspect-ratio:1.45}
- .ex-switch button{font-size:14px}
- .ex-info{gap:22px}.ex-origin{grid-template-columns:minmax(85px,19%) 1fr;gap:4%}
- .ex-copy{min-height:0}.ex-origin .rd-image img{max-height:135px}
- .ex-forms p{font-size:13px}
-}
-@media(max-width:620px){
- #exploration>.section-top{font-size:11px;gap:12px;margin-bottom:30px}
- #exploration>.rd-heading h2{font-size:34px}
- #exploration{padding-top:30px}
- .ex-stage{aspect-ratio:1/1.02}
- .ex-stage .rd-image{padding:6px 3px 34px}
- .ex-stage .rd-image:after{right:12px;bottom:10px;font-size:16px;width:26px;line-height:26px}
- .ex-stage .rd-figure figcaption{font-size:10px;bottom:16px}
- .ex-stage .rd-image:before{bottom:12%}
- .ex-stage .ex-engine img{object-fit:cover}
- .ex-info{gap:18px}.ex-switch button{font-size:13px;padding:11px 3px}
- .ex-view p,.ex-forms p,.ex-ideas p{font-size:14px;line-height:1.75}
- .ex-intro{display:block;margin-bottom:16px}
- .ex-forms .ex-intro{position:sticky;top:82px;z-index:2;background:var(--paper);padding-top:10px}
- .ex-intro .ex-switch{margin-top:14px}
- .ex-lineup{grid-template-columns:1fr;gap:30px}
- .ex-lineup h4{font-size:22px;margin-top:10px}
- .ex-lineup figcaption{padding-top:6px}
-}
-@media(max-width:360px){.ex-switch button{font-size:11px}.ex-origin{grid-template-columns:25% 1fr}.ex-stage .rd-figure figcaption{letter-spacing:0}}
-@media print{
- .ex-stage{min-height:300px;print-color-adjust:exact}.ex-switch,.ex-stage .rd-image:after{display:none}
- .ex-view,.ex-lineup article,.ex-origin,.ex-intro{break-inside:avoid}
-}
-</style><style id="gm-style">
-#mechanics [hidden]{display:none!important}
-#mechanics .rd-heading{margin-bottom:clamp(22px,2.6vw,36px)}
-#mechanics .rd-heading h2{font-size:clamp(36px,4.1vw,67px);line-height:1.1;text-wrap:balance}
-#mechanics kbd{display:inline-block;font:600 11px/1.5 var(--sans);color:#4b5549;background:#fbf8f1;border:1px solid #d6cfbf;border-bottom-color:#bdb29d;border-radius:3px;padding:1px 6px;white-space:nowrap;vertical-align:baseline}
-.gm-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));border-top:1px solid var(--rd-line);border-left:1px solid var(--rd-line);margin:0 0 clamp(30px,3.4vw,48px)}
-.gm-controls>div{display:flex;flex-direction:column;gap:6px;min-width:0;padding:14px 16px;border-right:1px solid var(--rd-line);border-bottom:1px solid var(--rd-line)}
-.gm-controls dt{font:600 10px/1.4 var(--sans);letter-spacing:.16em;color:var(--rd-accent);text-transform:uppercase}
-.gm-controls dd{margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:12px;line-height:1.6;color:var(--rd-copy)}
-.gm-controls dd>span{color:#a89f8d}
+  <section class="overview section-shell" id="overview">
+    <div class="section-top"><span class="eyebrow">PROJECT OVERVIEW</span><span class="folio">01 / 项目概览</span></div>
+    <div class="overview-grid"><h2>让选择道路，<br><em>成为冒险本身。</em></h2><div class="intro-copy"><p class="lead">我想让轮椅上的移动，拥有轻盈、自由、由自己决定方向的感觉。</p><p>为此，我以轮椅为核心制作第三人称动作冒险原型：让玩家先看地形，再选择形态，最后用行动穿过断墙与高差。轮椅、人物与城邦路径共同服务于这一种体验。</p><p>这份作品集展示我如何从现实中的路径观察出发，做出移动和关卡决定，并在引擎里检查它们是否成立。</p></div></div>
+    <dl class="project-facts"><div><dt>项目形式</dt><dd>独立开发</dd></div><div><dt>项目阶段</dt><dd>可演示原型 <small>／ 持续开发中</small></dd></div><div><dt>核心引擎</dt><dd>Unreal Engine 5</dd></div><div><dt>设计重点</dt><dd>移动机制 · 关卡 · 场景</dd></div></dl>
+    <div class="reading-note"><span class="small-label">阅读线索</span><p>按“我观察到什么 → 我做了什么决定 → 我怎样验证”阅读我的设计过程。</p><a href="#levels">直接查看关卡设计 ↗</a></div>
+  <figure class="demo"><iframe src="https://www.youtube-nocookie.com/embed/DJGUFtPr_eE?rel=0&amp;hl=zh-CN" title="风轮之旅 — 项目视频" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><figcaption><a href="https://youtu.be/DJGUFtPr_eE" target="_blank" rel="noopener noreferrer">在 YouTube 上观看 ↗</a></figcaption></figure>
+  </section>
 
-.gm-view{display:grid;grid-template-columns:1.42fr 1fr;gap:5%;align-items:stretch}
-.gm-stage{position:relative;isolation:isolate;overflow:hidden;background:#1b2f2c;min-height:clamp(340px,31vw,500px)}
-.gm-stage figure{position:absolute;inset:0}
-.gm-shot{display:block;position:relative;width:100%;height:100%;border:0;padding:0;background:none;cursor:zoom-in;overflow:hidden}
-.gm-shot img{display:block;width:100%;height:100%;object-fit:cover}
-.gm-shot::after{content:"＋";position:absolute;bottom:16px;right:18px;z-index:2;border:1px solid #ffffff59;border-radius:50%;font:18px/30px var(--sans);width:30px;height:30px;text-align:center;color:#fff;background:#00000026;pointer-events:none}
-.gm-caption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:46px 4% 18px;color:#f4f2e7;font:500 11px/1.4 var(--sans);letter-spacing:.05em;background:linear-gradient(0deg,#0d1917d9,transparent);pointer-events:none}
-.gm-caption span{font:12px Georgia,serif;color:#efd09b;letter-spacing:.1em;border-right:1px solid #ffffff44;margin-right:12px;padding-right:12px}
+  <section class="origin section-shell" id="intent">
+    <div class="section-top"><span class="eyebrow">DESIGN INTENT</span><span class="folio">02 / 创作动机</span></div>
+    <div class="split-heading"><h2>让选择，<br>真正变成行动。</h2><p>我关注的起点是出行路径能否连续。一次香港走访中，我注意到天桥电梯和二层连廊怎样把不同高度接起来；于是我开始思考，在一座连接受损的城里，玩家能怎样主动寻找道路。</p></div>
+    <div class="intent-grid"><article><span class="index">01</span><h3>从现实观察出发</h3><p>我观察到电梯、天桥与连廊的衔接会影响整段路的可达性，于是把“路径是否连续”作为城邦设计的问题。</p></article><article><span class="index">02</span><h3>赋予移动更多可能</h3><p>我保留轮椅的坐姿和座椅结构，再把雪橇、贴墙和滑翔设计成回应不同地形的动作，让变形有明确用途。</p></article><article><span class="index">03</span><h3>把主动权交给玩家</h3><p>我把障碍放在可见目标与玩家之间：先让人看懂要去哪里，再让“怎么过去”成为需要亲手作出的决定。</p></article></div>
+    <blockquote>我想让玩家在轮椅上，<br><span>拥有选择路线的主动权。</span></blockquote>
+  </section>
 
-.gm-info{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(18px,2vw,30px);min-width:0}
-.gm-switch{display:flex;border-bottom:1px solid var(--rd-line)}
-.gm-switch button{flex:1;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:#565f52;font:500 14px/1.4 var(--sans);padding:12px 6px;white-space:nowrap}
-.gm-switch button[aria-pressed=true]{border-bottom-color:var(--gold);color:#89591f;font-weight:700}
-.gm-switch button:hover{background:#98702d0a;color:#754815}
-#mechanics button:focus-visible,#mechanics summary:focus-visible{outline:3px solid #b58746;outline-offset:-3px}
-.gm-status{display:inline-block;color:var(--rd-accent);font:600 10px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase}
-.gm-copy h3,.gm-wall-info h3,.gm-wall-pair h4{font-family:var(--serif);font-weight:400;line-height:1.2;color:var(--ink);margin:0}
-.gm-copy h3{font-size:clamp(28px,2.6vw,40px);margin:12px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.gm-copy h3 small{font:italic 15px Georgia,serif;color:var(--gold);letter-spacing:.02em}
-.gm-copy>p{font-size:15px;line-height:1.82;color:#596255;margin:0}
-.gm-facts{margin:18px 0 0;border-top:1px solid var(--rd-line)}
-.gm-facts>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rd-line)}
-.gm-facts dt{font:600 10px/1.9 var(--sans);letter-spacing:.14em;color:var(--rd-accent);text-transform:uppercase}
-.gm-facts dd{margin:0;font-size:13px;line-height:1.75;color:#596255}
+  <section class="movement section-shell" id="movement">
+    <div class="section-top"><span class="eyebrow">MOVEMENT SYSTEM</span><span class="folio">03 / 核心玩法</span></div>
+    <div class="split-heading"><h2>同一段路，<br><em>不止一种走法。</em></h2><div><p>我把形态与地形一一对应，因为如果一种动作能解决所有障碍，观察路线就失去了意义。这里展示的是我的用途设计与相应的画面证据。</p><div class="loop"><span>观察地形</span><b>→</b><span>选择动作</span><b>→</b><span>继续前进</span></div></div></div>
+    <div class="strip-title">UI 概念图</div>
+    <div class="movement-tabs" role="tablist" aria-label="轮椅移动形态"><button role="tab" id="tab-explore" aria-controls="movement-panel" aria-selected="true" data-mode="explore"><span>01</span>基础探索<small>EXPLORE</small></button><button role="tab" id="tab-sled" aria-controls="movement-panel" aria-selected="false" tabindex="-1" data-mode="sled"><span>02</span>雪橇形态<small>SLED</small></button><button role="tab" id="tab-wall" aria-controls="movement-panel" aria-selected="false" tabindex="-1" data-mode="wall"><span>03</span>贴墙滑行<small>WALL SLIDE</small></button><button role="tab" id="tab-glide" aria-controls="movement-panel" aria-selected="false" tabindex="-1" data-mode="glide"><span>04</span>滑翔形态<small>GLIDING</small></button></div>
+    <div class="movement-panel" id="movement-panel" role="tabpanel" aria-labelledby="tab-explore" tabindex="0"><button class="image-button movement-image" data-zoom aria-label="放大基础探索画面"><img id="movement-img" src="media-502eb0f678b7.jpg" alt="玩家驾驶轮椅来到城邦入口" loading="lazy" width="1212" height="682"><span class="zoom-label">查看大图 ↗</span></button><div class="movement-caption" aria-live="polite"><span class="small-label" id="movement-category">城邦入口 / 探索起点</span><h3 id="movement-title">先看见目标，再寻找道路。</h3><p id="movement-description">我先把神庙放在视线终点，再用入口与断墙提出第一道路线问题：玩家能看见目的地，但需要自己判断怎么抵达。</p><div class="terrain"><span>对应场景</span><strong id="movement-terrain">入口与地面道路</strong></div></div></div>
+  <div class="strip-title">UE5 实机画面</div><div class="shot-grid"><figure><button type="button" class="image-button" data-zoom aria-label="UE5 城邦场景中的俄狄浦斯与轮足轮椅"><img loading="lazy" src="mechanics/stepleg.webp" alt="UE5 城邦场景中的俄狄浦斯与轮足轮椅"></button><figcaption>轮足行进</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="雪橇形态在沙地上移动的 UE5 实机画面"><img loading="lazy" src="mechanics/sled.webp" alt="雪橇形态在沙地上移动的 UE5 实机画面"></button><figcaption>雪橇滑行</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="轮足形态贴墙滑行"><img loading="lazy" src="mechanics/wallslide.webp" alt="轮足形态贴墙滑行"></button><figcaption>贴墙滑行</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="滑翔形态在城邦上空缓降的 UE5 实机画面"><img loading="lazy" src="mechanics/glide.webp" alt="滑翔形态在城邦上空缓降的 UE5 实机画面"></button><figcaption>空中滑翔</figcaption></figure></div>
+  </section>
 
-.gm-wall{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:start;margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--rd-line);padding-top:clamp(30px,3.4vw,46px)}
-.gm-wall-fig .gm-shot{height:auto}
-.gm-wall-fig .gm-shot img{height:auto}
-.gm-wall-fig figcaption{font-size:11px;line-height:1.6;color:var(--rd-copy);padding:10px 0 0;letter-spacing:.03em}
-.gm-wall-fig figcaption span{color:var(--rd-accent);font:600 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-right:8px}
-.gm-wall-info h3{font-size:clamp(30px,3vw,48px);margin:12px 0 12px}
-.gm-wall-info h3 em{font-style:normal;color:var(--rd-accent);margin-inline:.15em}
-.gm-wall-lede{font-size:15px;line-height:1.8;color:#596255;margin:0}
-.gm-wall-pair{margin:20px 0 0;border-top:1px solid var(--rd-line)}
-.gm-wall-pair article{padding:16px 0;border-bottom:1px solid var(--rd-line)}
-.gm-wall-pair article:last-child{border-bottom:0;padding-bottom:0}
-.gm-wall-pair h4{font-size:22px;margin:9px 0 9px;line-height:1.3}
-.gm-wall-pair h4 small{display:block;font:11px/1.6 var(--sans);color:#855c27;letter-spacing:.03em;margin-top:4px}
-.gm-wall-pair p{font-size:13px;line-height:1.8;color:#596255;margin:0}
-.gm-wall-note{font-size:12px;line-height:1.75;color:#677060;margin:14px 0 0}
+  <section class="world section-shell" id="world">
+    <div class="section-top"><span class="eyebrow">WORLD & SPATIAL DESIGN</span><span class="folio">04 / 场景设计</span></div>
+    <div class="split-heading"><h2>让高差成为<br><em>可探索的道路。</em></h2><p>我借鉴雅典卫城的层级，让神庙成为远处可见的目标；再把走访中观察到的电梯与连廊连接方式，转化为城邦的垂直路线。</p></div>
+    <figure class="world-main"><button class="image-button" data-zoom aria-label="放大城邦外部布局"><img src="media-8f6955bfe38a.jpg" alt="城邦外部布局：入口大厅、街区与高处的神庙主殿" width="1822" height="1025" loading="lazy"><span class="zoom-label">查看布局 ↗</span></button><figcaption><span>01 / 城邦外部布局</span><span>入口大厅 → 街区 → 神庙主殿</span></figcaption></figure>
+    <div class="spatial-notes"><article><span class="index">I.</span><h3>可见的目的地</h3><p>我把神庙放到入口视线内，让玩家先有方向，再开始寻找可走的路。</p></article><article><span class="index">II.</span><h3>连续的通行路径</h3><p>我用连廊和升降节点连接高处；部分连接受损后，轮椅动作才有介入空间的理由。</p></article><article><span class="index">III.</span><h3>向地下延伸</h3><p>我把灰烬覆盖的下层作为后续关卡概念，让“向下探索”与前面不断登高的体验形成转折。</p></article></div>
+    <details class="research"><summary><span><b>设计依据与空间研究</b><small>建筑参考 / 现实观察 / 内部结构概念</small></span><span class="details-symbol">＋</span></summary><div class="research-grid"><figure><button class="image-button" data-zoom aria-label="放大雅典卫城建筑参考"><img src="media-6d62d2cd67cb.jpg" alt="雅典卫城建筑结构参考图" loading="lazy"></button><figcaption>建筑参考 · 雅典卫城的层级结构与高处神庙</figcaption></figure><figure class="hk-photo"><button type="button" class="image-button" data-zoom aria-label="香港人行天桥上的直梯入口"><img src="hk-lift.png" alt="香港人行天桥上的直梯入口" loading="lazy"></button><figcaption>图片来源 · 普桑 / 小红书<br><a href="https://www.xiaohongshu.com/discovery/item/686e18340000000012021088" target="_blank" rel="noopener noreferrer">香港的交通——天桥直梯 ↗</a></figcaption></figure><figure class="hk-photo"><button type="button" class="image-button" data-zoom aria-label="香港的有盖连廊、天桥与楼梯"><img src="hk-walkways.png" alt="香港的有盖连廊、天桥与楼梯" loading="lazy"></button><figcaption>图片来源 · Violaノ行走日記 / 小红书<br><a href="https://www.xiaohongshu.com/discovery/item/696ce11b000000000e00e848" target="_blank" rel="noopener noreferrer">香港城市观察学｜空中的“立体交通网” ↗</a></figcaption></figure><figure><button class="image-button" data-zoom aria-label="放大内部结构概念图"><img src="media-6e9e67005ae4.jpg" alt="城邦地上与地下多层结构概念图" loading="lazy"></button><figcaption>概念研究 · 地下约三层的空间构想，非实机场景</figcaption></figure></div><p class="source-note">参考资料来自原作品集。原版同时提及《奥德赛》《沙丘》的建筑形态与色彩参考。</p></details>
+  </section>
 
-@media(max-width:1100px){
-  .gm-view{grid-template-columns:1.1fr 1fr;gap:4%}
-  .gm-switch button{font-size:13px}
-  .gm-copy>p,.gm-wall-lede{font-size:14px}
-  .gm-copy h3{font-size:32px}
-}
-@media(max-width:850px){
-  .gm-view{grid-template-columns:1fr;gap:14px}
-  .gm-stage{min-height:0;aspect-ratio:16/9}
-  .gm-switch button{font-size:14px}
-  .gm-wall{grid-template-columns:1fr;gap:22px}
-  .gm-wall-info h3{font-size:38px}
-}
-@media(max-width:900px){
-  .gm-controls>div{padding:12px 10px}
-  .gm-controls dd{gap:4px}
-  #mechanics kbd{padding:1px 5px}
-}
-@media(max-width:620px){
-  #mechanics>.section-top{font-size:11px;gap:12px;margin-bottom:30px}
-  #mechanics .rd-heading h2{font-size:34px}
-  .gm-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .gm-controls>div{padding:12px 10px}
-  .gm-stage{aspect-ratio:16/10}
-  .gm-shot::after{right:12px;bottom:12px;font-size:16px;width:26px;height:26px;line-height:26px}
-  .gm-caption{font-size:10px;padding:38px 4% 14px}
-  .gm-switch button{font-size:13px;padding:11px 3px}
-  .gm-copy h3{font-size:28px}
-  .gm-copy>p,.gm-wall-lede{font-size:14px;line-height:1.75}
-  .gm-facts>div{grid-template-columns:62px minmax(0,1fr);gap:10px}
-  .gm-facts dd{font-size:13px}
-  .gm-wall-info h3{font-size:32px}
-  .gm-wall-pair h4{font-size:21px}
-}
-@media(max-width:360px){
-  .gm-switch button{font-size:12px}
-  .gm-shot::after{display:none}
-}
-@media print{
-  .gm-switch{display:none}
-  .gm-stage{min-height:260px;print-color-adjust:exact}
-  .gm-shot::after{display:none}
-  .gm-view,.gm-wall,.gm-controls{break-inside:avoid}
-}
-</style><style id="wj-story-style">
-.wj-story{padding:clamp(44px,5vw,76px) max(6%,calc((100vw - 1260px)/2));background:var(--paper);color:var(--ink);scroll-margin-top:65px}
-.wj-story .rd-heading{grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);align-items:start;gap:6%;margin:0}
-.wj-story .rd-heading h2{font-size:clamp(30px,3.2vw,48px);margin-top:8px}
-.wj-story-copy{max-width:46rem}
-.wj-story .wj-story-copy p{font-size:clamp(16px,1.18vw,18px);line-height:1.9;margin:0;color:var(--ink);text-wrap:pretty}
-.wj-story .wj-story-copy p+p{margin-top:.8em}
-html[lang^="en"] .wj-story .wj-story-copy p{line-height:1.7}
-@media(max-width:760px){.wj-story .rd-heading{grid-template-columns:1fr;gap:20px}.wj-story .wj-story-copy p{line-height:1.78}}
-@media print{.wj-story{break-inside:avoid;break-before:page;padding:9mm 10mm 3mm}.wj-story+#overview{page-break-before:auto;break-before:auto;padding-top:6mm}.wj-story .wj-story-copy p{font-size:10pt;line-height:1.5}}
-</style><style>
-.site-header .case-lang{flex:none;display:inline-block;font:600 13px/1.25 "Segoe UI","Microsoft YaHei",sans-serif;color:#263a37;padding:7px 12px;border-radius:24px;border:1px solid currentColor;text-decoration:none}
-.site-header .case-lang:hover,.site-header .case-lang:focus-visible{background:#263a37;color:#fff8e9}
-@media(max-width:1024px){.site-header .case-lang{position:absolute;top:6px;right:calc(5% + 66px);font-size:12px;padding:6px 10px}}
-@media(max-width:400px){.rd-variant .site-header .brand-mark{display:none}.rd-variant .site-header .brand{font-size:14px}.site-header .case-lang{right:calc(5% + 62px);padding:6px 8px}}
-.dsh-back-home b{display:none}
-@media(max-width:1024px){.dsh-back-home b{display:inline;font-weight:inherit}.dsh-back-home{box-sizing:border-box;width:62px;padding-inline:4px;text-align:center}.site-header .case-lang{right:calc(5% + 70px)}}
-@media print{.site-header .case-lang{display:none}}
-</style></head><body class="rd-variant rd-a">
-<a class="dsh-back-home" href="../../index.html?lang=zh">← <span>返回个人网站</span><b>首页</b></a><a class="skip-link" href="#story">跳至作品内容</a><header class="site-header"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✳</span><span>风轮之旅<small>GAME DESIGN PORTFOLIO</small></span></a><nav aria-label="Sections"><a href="#overview">概览</a><a href="#exploration">探索</a><a href="#mechanics">机制</a><a href="#iteration">迭代</a><a href="#levels">关卡设计</a><a href="#reflection">反思</a></nav><a class="case-lang" href="index.html" lang="en" hreflang="en">English</a></header><main><section class="hero" id="top"><img class="hero-image" src="media-81b18ced207b.jpg" alt="实机城邦与神庙场景"><div class="hero-shade"></div><div class="hero-content"><span class="eyebrow light">GAME DESIGN · INTERACTIVE SYSTEMS · SPATIAL EXPERIENCE</span><h1 id="hero-title">风轮之旅</h1><p class="hero-line">从城外就能看见神庙。<br>沿地面绕行，还是从高处滑翔？</p><p class="hero-description">03　/　游戏设计案例 · 2026</p><a class="hero-link" href="#story">查看项目案例 <span>↓</span></a></div><div class="hero-bottom"><span>独立游戏设计 / 2026</span><span>UNREAL ENGINE 5 / SOLO PROJECT</span><span>01 — 06</span></div></section><div class="wj-story" id="story" role="region" aria-labelledby="wj-story-title"><div class="rd-heading"><div><span class="rd-kicker">STORY</span><h2 id="wj-story-title">故事背景</h2></div><div class="wj-story-copy"><p>为了逃避神谕，俄狄浦斯的生父在他尚是婴儿时刺穿了他的双脚，将他遗弃在城外。</p><p>机械师赫菲斯托斯收养了他。在城郊的工坊里，俄狄浦斯渐渐长大，养父为他制作的轮椅也随着他的成长一次次被改造。</p><p>多年后，当养父在废墟中被人掳走，俄狄浦斯决定驾驶这把轮椅，深入被灰烬掩埋的城邦。</p></div></div></div><section class="rd-section section-shell" id="overview"><div class="section-top"><span>01 / PROJECT OVERVIEW</span><span>项目概览</span></div><div class="rd-heading"><div><span class="rd-kicker">PROJECT OVERVIEW</span><h2>轮椅形态与路线选择</h2></div><p>在游戏里，玩家可以根据地形为这把轮椅切换底盘。轮足能在街巷里行进，雪橇能快速穿过开阔地，展开四翼则能从高台滑翔。我在 UE5 里搭了一座城，想看看玩家会在什么地方决定换一种走法。</p></div><div class="rd-facts"><div><b>形式</b><span>第三人称游戏设计与交互原型</span></div><div><b>职责</b><span>独立完成移动规则与路线设计、模型装配和原型测试</span></div><div><b>工具</b><span>UE 5.8 蓝图与 Enhanced Input · Blender · AI 辅助制作工具</span></div><div><b>阶段</b><span>原型开发中，已搭建城市灰盒和工坊场景，正在调整移动系统。</span></div></div></section><section class="rd-section section-shell" id="exploration">
-<div class="section-top"><span>02 / DESIGN EXPLORATION</span><span>角色与轮椅设计</span></div>
-<div class="rd-heading"><div><span class="rd-kicker">OEDIPUS &amp; THE WHEELCHAIR</span><h2>三种底盘下的坐姿调整</h2></div><p>我想让俄狄浦斯换底盘时保持同一个坐姿。装配时，我先固定手脚的位置，再逐一检查三种底盘的座椅高度。</p></div>
-<div class="ex-view" data-ex-group>
-<div class="ex-stage">
-<figure class="rd-figure ex-assembly" data-ex-pane="0"><button type="button" class="rd-image" data-zoom aria-label="放大查看 · 俄狄浦斯与轮足轮椅的组合模型"><img src="exploration/assembly.webp" loading="lazy" decoding="async" alt="俄狄浦斯与轮足轮椅的组合模型"></button><figcaption><span>01 / 04</span> 项目模型 · Blender 渲染</figcaption></figure><figure class="rd-figure ex-rider" data-ex-pane="1" hidden><button type="button" class="rd-image" data-zoom aria-label="放大查看 · 去掉底盘后，俄狄浦斯的坐姿与手臂位置"><img src="exploration/rider.webp" loading="lazy" decoding="async" alt="去掉底盘后，俄狄浦斯的坐姿与手臂位置"></button><figcaption><span>02 / 04</span> 项目模型 · Blender 渲染</figcaption></figure><figure class="rd-figure ex-chassis" data-ex-pane="2" hidden><button type="button" class="rd-image" data-zoom aria-label="放大查看 · 轮足模型的靠背、扶手、摇杆与四条轮腿"><img src="exploration/chassis.webp" loading="lazy" decoding="async" alt="轮足模型的靠背、扶手、摇杆与四条轮腿"></button><figcaption><span>03 / 04</span> 项目模型 · Blender 渲染</figcaption></figure><figure class="rd-figure ex-engine" data-ex-pane="3" hidden><button type="button" class="rd-image" data-zoom aria-label="放大查看 · UE5 城邦场景中的俄狄浦斯和轮足轮椅"><img src="exploration/engine.webp" loading="lazy" decoding="async" alt="UE5 城邦场景中的俄狄浦斯和轮足轮椅"></button><figcaption><span>04 / 04</span> UE5 引擎截图</figcaption></figure>
-</div>
-<div class="ex-info">
-<div class="ex-switch" role="group" aria-label="查看角色与轮椅"><button type="button" data-ex-choice="0" aria-pressed="true">组装</button><button type="button" data-ex-choice="1" aria-pressed="false">骑手</button><button type="button" data-ex-choice="2" aria-pressed="false">底盘</button><button type="button" data-ex-choice="3" aria-pressed="false">实机</button></div>
-<div class="ex-copy" aria-live="polite"><div data-ex-pane="0"><h3>右手与摇杆的距离</h3><p>把骑手放上座椅后，我从侧前方检查两处间距。右手要能自然够到摇杆，双腿前伸时，脚也得和前轮留出空隙。</p></div><div data-ex-pane="1" hidden><h3>坐姿导入与缩放</h3><p>动画导入 UE5 后，骨骼位移被放大了 100 倍。我在 Blender 里统一缩放，把坐姿烘焙为参考姿势。手脚的位置固定了下来，骑手暂时没有独立的待机动画。</p></div><div data-ex-pane="2" hidden><h3>座椅挂点</h3><p>轮足的四条腿末端各有一只轮子。车身起伏时，我让骑手跟随座椅上的 Seat 挂点。雪橇和滑翔还没有这个挂点，分别用固定偏移对齐。</p></div><div data-ex-pane="3" hidden><h3>游戏视角下的轮廓</h3><p>把镜头拉回城邦，手指和摇杆已经很难看清。这时更重要的是坐姿、靠背和四条轮腿的轮廓。它们让人从远处也能看出骑手坐在哪里、轮子如何接触地面。</p></div></div>
-<figure class="ex-origin rd-figure"><button type="button" class="rd-image" data-zoom aria-label="放大查看 · 早期概念中的俄狄浦斯身披红色披风，坐在手动轮椅上"><img src="exploration/portrait.webp" loading="lazy" decoding="async" alt="早期概念中的俄狄浦斯身披红色披风，坐在手动轮椅上"></button><figcaption><b>早期角色设定</b>概念稿里，披风垂在轮圈旁。制作坐姿模型时，我去掉了披风，露出肩膀、手臂和扶手。<small>AI 辅助概念图</small></figcaption></figure>
-</div></div>
-<p class="ex-credit">制作说明 · 概念图和基础模型使用了 AI 辅助工具。我在 Blender 中处理坐姿、比例与装配，在 UE5 中完成挂载和形态切换。</p>
-<div class="ex-forms" data-ex-group>
-<div class="ex-intro"><div><span class="rd-kicker">CHASSIS STUDIES</span><h3>同一坐姿，三种底盘</h3></div><div class="ex-switch" role="group" aria-label="对比底盘的早期概念和项目模型"><button type="button" data-ex-choice="0" aria-pressed="true">项目模型</button><button type="button" data-ex-choice="1" aria-pressed="false">早期概念</button></div></div>
-<div class="ex-lineup"><article><figure class="rd-figure"><div class="ex-form-pic" data-ex-pane="0"><button type="button" class="rd-image" data-zoom aria-label="放大查看 · 轮足 · 项目模型 · Blender 渲染"><img src="exploration/stepleg.webp" loading="lazy" decoding="async" alt="轮足 · 项目模型 · Blender 渲染"></button></div><div class="ex-form-pic ex-study" data-ex-pane="1" hidden><button type="button" class="rd-image" data-zoom aria-label="放大查看 · 轮足 · AI 辅助概念图"><img src="exploration/study0.webp" loading="lazy" decoding="async" alt="轮足 · AI 辅助概念图"></button></div><figcaption><span data-ex-pane="0">项目模型 · Blender 渲染</span><span data-ex-pane="1" hidden>AI 辅助概念图</span></figcaption></figure><h4><i>01</i>轮足</h4><p>四条关节腿末端各有一轮。概念稿中的红金座椅在项目模型里换成了橙白配色。</p></article><article><figure class="rd-figure"><div class="ex-form-pic" data-ex-pane="0"><button type="button" class="rd-image" data-zoom aria-label="放大查看 · 雪橇 · 项目模型 · Blender 渲染"><img src="exploration/sled.webp" loading="lazy" decoding="async" alt="雪橇 · 项目模型 · Blender 渲染"></button></div><div class="ex-form-pic ex-study" data-ex-pane="1" hidden><button type="button" class="rd-image" data-zoom aria-label="放大查看 · 雪橇 · AI 辅助概念图"><img src="exploration/study1.webp" loading="lazy" decoding="async" alt="雪橇 · AI 辅助概念图"></button></div><figcaption><span data-ex-pane="0">项目模型 · Blender 渲染</span><span data-ex-pane="1" hidden>AI 辅助概念图</span></figcaption></figure><h4><i>02</i>雪橇</h4><p>用滑板代替车轮，保持低矮的底盘。原型里雪橇的地面速度更高，转向手感还需要试玩。</p></article><article><figure class="rd-figure"><div class="ex-form-pic" data-ex-pane="0"><button type="button" class="rd-image" data-zoom aria-label="放大查看 · 滑翔 · 项目模型 · Blender 渲染"><img src="exploration/glide.webp" loading="lazy" decoding="async" alt="滑翔 · 项目模型 · Blender 渲染"></button></div><div class="ex-form-pic ex-study" data-ex-pane="1" hidden><button type="button" class="rd-image" data-zoom aria-label="放大查看 · 滑翔 · AI 辅助概念图"><img src="exploration/study2.webp" loading="lazy" decoding="async" alt="滑翔 · AI 辅助概念图"></button></div><figcaption><span data-ex-pane="0">项目模型 · Blender 渲染</span><span data-ex-pane="1" hidden>AI 辅助概念图</span></figcaption></figure><h4><i>03</i>滑翔</h4><p>概念图用左右两只环形旋翼，项目模型用四片展开的翼面。进入滑翔状态后，角色在空中缓降。</p></article></div>
-</div>
-<p class="rd-decision"><b>原型范围</b> 三个底盘都有独立模型。第四种形态“墙跑”暂用轮足模型，目前只能切换和锁定状态。早期攀爬方案已搁置。</p>
-<details class="ex-ideas"><summary>四个早期设计方向</summary><p>同一把轮椅，可以用来送信、修复街道、拆解机关，也可以随地形改变形态。我选了最后一种，因为我想让玩家看到断墙或落差时，先想一想该怎么过去。</p><div class="rd-comparison"><div><b>A · 轮椅机甲</b><span>让轮椅变成四足轮腿机甲，随地形切换移动方式。</span></div><div><b>B · 城市信使</b><span>以送信和巡检任务串起城中的日常路线。</span></div><div><b>C · 轮迹画师</b><span>用轮迹修复被灰烬掩埋的道路。</span></div><div><b>D · 旋轴排爆</b><span>转动轮轴解除机关，在巡守途中排除险情。</span></div></div></details>
-<div class="hk-route"><div class="hk-note"><span class="rd-kicker">城市观察 · 香港</span><h3>香港天桥的入口与高差</h3><p>看这两组香港街景照片时，天桥一眼就能认出来，上桥的直梯却没那么好找。再看游戏里的城门，我也有了同样的疑问。玩家一眼就能看到神庙，可从轮椅所在的位置，能看出该往哪儿走吗？</p></div><figure class="rd-figure"><button type="button" class="rd-image" data-zoom aria-label="香港人行天桥上的直梯入口"><img src="hk-lift.png" alt="香港人行天桥上的直梯入口" loading="lazy"></button><figcaption>图片来源 · 普桑 / 小红书<br><a href="https://www.xiaohongshu.com/discovery/item/686e18340000000012021088" target="_blank" rel="noopener noreferrer">香港的交通——天桥直梯 ↗</a></figcaption></figure><figure class="rd-figure"><button type="button" class="rd-image" data-zoom aria-label="香港的有盖连廊、天桥与楼梯"><img src="hk-walkways.png" alt="香港的有盖连廊、天桥与楼梯" loading="lazy"></button><figcaption>图片来源 · Violaノ行走日記 / 小红书<br><a href="https://www.xiaohongshu.com/discovery/item/696ce11b000000000e00e848" target="_blank" rel="noopener noreferrer">香港城市观察学｜空中的“立体交通网” ↗</a></figcaption></figure></div></section><section class="rd-section section-shell" id="mechanics">
-<div class="section-top"><span>03 / GAMEPLAY MECHANICS</span><span>移动机制</span></div>
-<div class="rd-heading"><div><span class="rd-kicker">GAMEPLAY MECHANICS</span><h2>三种底盘的操作与适用地形</h2></div><p>我把雪橇的速度设为轮足的两倍，让它在长直路上更有优势。下面的测试记录来自 UE5 脚本。键鼠和手柄的操作手感还需要试玩验证。</p></div>
-<dl class="gm-controls"><div><dt>移动</dt><dd><kbd>WASD</kbd><span>/</span><kbd>左摇杆</kbd></dd></div><div><dt>视角</dt><dd><kbd>鼠标</kbd><span>/</span><kbd>右摇杆</kbd></dd></div><div><dt>跳跃</dt><dd><kbd>Space</kbd><span>/</span><kbd>A</kbd></dd></div><div><dt>冲刺</dt><dd><kbd>Shift</kbd><span>/</span><kbd>LT</kbd></dd></div><div><dt>形态</dt><dd><kbd>1–4</kbd><span>/</span><kbd>十字键</kbd></dd></div></dl>
-<div class="gm-view" data-gm-group>
-<div class="gm-stage"><figure data-gm-pane="0"><button class="gm-shot" type="button" data-zoom aria-label="UE5 城邦场景中的俄狄浦斯与轮足轮椅"><img src="mechanics/stepleg.webp" width="1600" height="900" loading="lazy" decoding="async" alt="UE5 城邦场景中的俄狄浦斯与轮足轮椅"></button><figcaption class="gm-caption"><span>01 / 03</span> 引擎画面 · 轮足形态</figcaption></figure><figure data-gm-pane="1" hidden><button class="gm-shot" type="button" data-zoom aria-label="雪橇形态在沙地上移动的 UE5 实机画面"><img src="mechanics/sled.webp" width="1600" height="900" loading="lazy" decoding="async" alt="雪橇形态在沙地上移动的 UE5 实机画面"></button><figcaption class="gm-caption"><span>02 / 03</span> 引擎画面 · 雪橇形态移动</figcaption></figure><figure data-gm-pane="2" hidden><button class="gm-shot" type="button" data-zoom aria-label="滑翔形态在城邦上空缓降的 UE5 实机画面"><img src="mechanics/glide.webp" width="1600" height="900" loading="lazy" decoding="async" alt="滑翔形态在城邦上空缓降的 UE5 实机画面"></button><figcaption class="gm-caption"><span>03 / 03</span> 引擎画面 · 空中滑翔</figcaption></figure></div>
-<div class="gm-info">
-<div class="gm-switch" role="group" aria-label="选择查看的形态"><button type="button" data-gm-choice="0" aria-pressed="true">轮足</button><button type="button" data-gm-choice="1" aria-pressed="false">雪橇</button><button type="button" data-gm-choice="2" aria-pressed="false">滑翔</button></div>
-<div class="gm-copy" data-gm-pane="0"><span class="gm-status">已实现 · 待试玩</span><h3>轮足 <small>StepLeg / 轮行</small></h3><p>轮足是默认形态。四条支腿末端的轮子沿地面滚动，骑手跟着座椅一起起伏。</p><dl class="gm-facts"><div><dt>操作</dt><dd><kbd>WASD</kbd> / 左摇杆移动，<kbd>Space</kbd> / A 跳跃。在空中撞向墙面会自动进入贴墙滑行。</dd></div><div><dt>地形</dt><dd>街道、台阶和起伏不平的路面。</dd></div><div><dt>脚本测试</dt><dd>角色在地面保持轮足状态。下方另有空中撞墙后的滑行记录。</dd></div></dl></div><div class="gm-copy" data-gm-pane="1" hidden><span class="gm-status">已实现 · 待试玩</span><h3>雪橇 <small>Sled</small></h3><p>雪橇用滑板代替轮腿，适合快速穿过开阔地带。我单独调整了骑手的位置，使他坐在较低的座椅上。</p><dl class="gm-facts"><div><dt>操作</dt><dd>按 <kbd>2</kbd> / 十字键下切换；<kbd>WASD</kbd> / 左摇杆在灰烬与沙地上移动。</dd></div><div><dt>地形</dt><dd>沙地和铺满灰烬的开阔地。移动速度为每秒 1,600 厘米。</dd></div><div><dt>脚本测试</dt><dd>轮椅连续滑行约 9.1 米，途中一直保持雪橇形态。转向和漂移的手感尚待试玩。</dd></div></dl></div><div class="gm-copy" data-gm-pane="2" hidden><span class="gm-status">已实现 · 待试玩</span><h3>滑翔 <small>Glide</small></h3><p>四翼展开后，重力加速度从 980 降至 50 厘米/秒²，轮椅缓慢下降。落地后自动切回轮足。</p><dl class="gm-facts"><div><dt>操作</dt><dd>在空中再按一次 <kbd>Space</kbd> / A（排除墙跳，且向下 330&nbsp;cm 内没有地面）即可展开；也可按 <kbd>3</kbd> / 十字键左直接切换。</dd></div><div><dt>地形</dt><dd>高台、断崖与需要跨越的空隙。</dd></div><div><dt>脚本测试</dt><dd>展开四翼后，轮椅以约每秒 62 厘米的速度下降，水平速度仍为每秒 800 厘米。</dd></div></dl></div>
-</div>
-</div>
-<div class="gm-wall">
-<figure class="gm-wall-fig"><button class="gm-shot" type="button" data-zoom aria-label="轮足形态贴墙滑行的 UE5 画面"><img src="mechanics/wallslide.webp" width="606" height="335" loading="lazy" decoding="async" alt="轮足形态贴墙滑行"></button><figcaption><span>引擎画面</span> 轮足形态沿墙滑行（WALL_SLIDE）。</figcaption></figure>
-<div class="gm-wall-info">
-<span class="rd-kicker">WALL MOVEMENT</span>
-<h3>贴墙滑行 <em>≠</em> 墙跑</h3>
-<p class="gm-wall-lede">截图里，轮椅在空中撞墙后顺着墙面向下滑。这个动作属于轮足形态。</p>
-<div class="gm-wall-pair">
-<article><span class="gm-status">已实现 · 待试玩</span><h4>贴墙滑行<small>WallSlide · 轮足形态的空中状态</small></h4><p>贴墙时，轮椅以每秒 720 厘米的速度沿墙移动，下降速度上限为每秒 110 厘米。短暂离墙后，系统保留 0.15 秒的宽限时间。贴墙按跳跃键，轮椅会蹬墙跃出。</p></article>
-<article><span class="gm-status">开发中</span><h4>墙跑<small>WallRun · 第四形态</small></h4><p>按 <kbd>4</kbd> / 十字键右切换。当前可以切换和锁定状态，模型沿用轮足。沿墙跑动的功能尚未完成。</p></article>
-</div>
-<p class="gm-wall-note">一次脚本测试中，轮椅沿墙移动时下降了 37 厘米。接下来我想试试，经过两段墙面的接缝时，滑行动作会不会突然中断。</p>
-</div>
-</div>
-<p class="rd-decision"><b>形态切换</b> 数字键 1–4 或十字键上、下、左、右依次对应轮足、雪橇、滑翔和墙跑。每次切换后约 0.2 秒才能再次切换。目前切换时直接替换模型，轮足和雪橇会短暂下沉 2 厘米并闪过一圈光。机械变形动画还在计划中。</p>
-</section><section class="rd-section section-shell" id="iteration"><div class="section-top"><span>04 / PROTOTYPING & ITERATION</span><span>原型迭代</span></div><div class="rd-heading"><div><span class="rd-kicker">PROTOTYPING &amp; ITERATION</span><h2>墙面碰撞与坐姿校准</h2></div><p>测试时，轮椅一碰墙就停，切换成雪橇后，骑手又悬在了座椅上方。下面是我排查这两个问题的过程。</p></div><div class="rd-case"><div class="rd-case-copy"><span class="rd-status">案例 01 · 墙面移动</span><h3>斜向撞墙后保留沿墙移动</h3><ol><li><b>设计挑战</b> 斜向碰撞会打断沿墙移动。</li><li><b>技术分析</b> 碰撞检测在接触墙面时丢弃了这一帧剩余的位移。</li><li><b>设计决定</b> 保留沿墙方向的位移，另行判断轮椅有没有落地。</li><li><b>实现</b> 我把剩余位移投影到墙面上，再用球形检测和 0.15 秒的宽限时间处理短暂的接触中断。</li><li><b>验证</b> UE5 测试记录显示，轮椅进入 WallSlide 状态后仍在沿墙移动。</li><li><b>后续开发</b> 下次试玩时，我会让玩家从不同角度接近墙面，观察滑行能否接上下一次跳跃。</li></ol></div><figure class="rd-figure "><button class="rd-image" type="button" data-zoom aria-label="引擎中的贴墙移动测试"><img src="media-5ced2247c094.jpg" alt="引擎中的贴墙移动测试" loading="lazy"></button><figcaption>引擎测试 · 脚本检查记录了墙面接触与位移。</figcaption></figure></div><div class="rd-case rd-case-alt"><div class="rd-case-copy"><span class="rd-status">案例 02 · 骑手对齐</span><h3>切换底盘后的座椅对齐</h3><ol><li><b>设计挑战</b> 切换底盘后，骑手悬在雪橇座椅上方。</li><li><b>技术分析</b> 切换后仍沿用了轮足的骑手位置，雪橇的座椅却更低。</li><li><b>设计决定</b> 根据各底盘的骨骼结构，分别确定骑手的位置。</li><li><b>实现</b> 轮足通过座椅挂点跟随车身。雪橇和滑翔分别使用固定偏移。</li><li><b>验证</b> 我在 UE5 编辑器里切换底盘，对照修正前后的画面，确认骑手已经坐到了雪橇座椅上。</li><li><b>后续开发</b> 雪橇和滑翔还不能跟随座椅起伏。要实现跟随，需要先调整底盘骨骼并添加座椅挂点。</li></ol></div><div class="rd-pair"><figure class="rd-figure "><button class="rd-image" type="button" data-zoom aria-label="修正前骑手悬在雪橇座位上方"><img src="media-589a82c23c56.jpg" alt="修正前骑手悬在雪橇座位上方" loading="lazy"></button><figcaption>修正前 · 骑手高于座椅</figcaption></figure><figure class="rd-figure "><button class="rd-image" type="button" data-zoom aria-label="修正后骑手与雪橇座位对齐"><img src="media-3773cb8ee929.jpg" alt="修正后骑手与雪橇座位对齐" loading="lazy"></button><figcaption>修正后 · 固定偏移已校正</figcaption></figure></div></div></section><section class="rd-section section-shell" id="levels"><div class="section-top"><span>05 / LEVEL DESIGN & PLAYER EXPERIENCE</span><span>关卡设计</span></div><div class="rd-heading"><div><span class="rd-kicker">LEVEL DESIGN &amp; PLAYER EXPERIENCE</span><h2>从城门到神庙的路线设计</h2></div><p>从俄狄浦斯身后看过去，神庙的白色立柱露在城墙上方，入口却在画面左侧。我想看看玩家会不会先朝着神庙直走，到了墙边才转向入口。</p></div><figure class="rd-figure rd-wide"><button class="rd-image" type="button" data-zoom aria-label="实机城市入口与远处神庙"><img src="media-bd075eb5721b.jpg" alt="实机城市入口与远处神庙" loading="lazy"></button><figcaption>UE5 实机画面 · 城墙上方的神庙与左侧的入口</figcaption></figure><div class="rd-questions"><div><b>神庙的位置</b><p>神庙高出城墙，玩家寻找入口时，也能抬头确认目的地的方向。</p></div><div><b>高台与滑翔</b><p>在规划的滑翔路线上，断墙挡住直路，玩家可以从附近的高台起跳，展开四翼越过障碍。</p></div><div><b>雪橇绕行路线</b><p>另一条路线绕得更远。我打算在沿途留出一段铺满灰烬的直路，让玩家换上雪橇，用速度补回绕路的时间。</p></div></div><div class="rd-motion"><iframe src="https://www.youtube-nocookie.com/embed/DJGUFtPr_eE?rel=0&amp;hl=zh-CN" title="风轮之旅 — 项目视频" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><div><span class="rd-status">项目视频</span><h3>风轮之旅</h3><p><a href="https://youtu.be/DJGUFtPr_eE" target="_blank" rel="noopener noreferrer">在 YouTube 上观看 ↗</a></p></div></div><div class="rd-triptych"><figure class="rd-figure "><button class="rd-image" type="button" data-zoom aria-label="城邦空间布局图"><img src="media-8f6955bfe38a.jpg" alt="城邦空间布局图" loading="lazy"></button><figcaption>空间研究 · 城市构图与高差关系</figcaption></figure><figure class="rd-figure "><button class="rd-image" type="button" data-zoom aria-label="城邦中的倒塌石柱"><img src="media-39b7625fbae2.jpg" alt="城邦中的倒塌石柱" loading="lazy"></button><figcaption>引擎内 · 城市尺度上的障碍布置</figcaption></figure><figure class="rd-figure "><button class="rd-image" type="button" data-zoom aria-label="引擎中的神庙庭院"><img src="media-06d524b8538e.jpg" alt="引擎中的神庙庭院" loading="lazy"></button><figcaption>引擎内 · 目的地构图</figcaption></figure></div><p class="rd-decision"><b>项目状态</b> 目前已搭建城市灰盒和工坊场景。后续关卡将围绕进城、寻找地图和面对日辇三个情节展开。</p></section><section class="rd-section section-shell" id="reflection"><div class="section-top"><span>06 / CRITICAL REFLECTION</span><span>设计反思</span></div><div class="rd-heading"><div><span class="rd-kicker">CRITICAL REFLECTION</span><h2>玩家会在哪里切换形态？</h2></div><p>脚本测试能确认四翼是否展开。至于玩家看见断墙时会不会想到滑翔，还得等他们亲自走一遍这条路。</p></div><div class="rd-reflection"><article><span>01</span><h3>雪橇需要多长的直路？</h3><p>最初我把精力放在三种底盘的外形上。做出雪橇后，我还得给它留一段足够长的开阔地，玩家才有理由换上它。</p></article><article><span>02</span><h3>从游戏镜头检查坐姿</h3><p>装配时我仔细对齐了手和摇杆。切回游戏镜头后，最显眼的却是骑手与座椅之间的空隙。现在每次换底盘，我都会退回游玩距离再看一遍。</p></article><article><span>03</span><h3>AI 辅助流程</h3><p>我用 AI 工具辅助概念探索、基础模型制作、功能实现和排错。我筛选素材，在 Blender 中调整装配，再到 UE5 里逐项检查。</p></article><article><span>04</span><h3>墙面移动的用途</h3><p>轮椅贴墙后还能向前滑一段。下一步，我想调整落脚平台的位置，看看这段距离在什么情况下能让玩家刚好落到平台上。</p></article><article><span>05</span><h3>测试范围</h3><p>我已经检查过形态切换、沿墙位移和座椅对齐。玩家能否自己找到两条路线，仍待验证。</p></article></div><div class="rd-next"><b>下一步验证</b><p>两条路线搭好后，我会先让玩家自由选路，再限制形态切换，对比他们在哪里停步、转向，以及最后走了哪条路。</p></div></section><footer class="rd-footer"><span>WINDWHEEL JOURNEY · 2026</span><p>试玩时，我会先留意玩家在城门前往哪边走。</p><button type="button" id="print-button">打印项目案例 ↗</button></footer></main><dialog class="rd-lightbox" aria-label="Image preview"><button type="button" class="rd-close" aria-label="Close">×</button><img alt=""><p></p></dialog><script>
-(()=>{const dialog=document.querySelector('.rd-lightbox'),large=dialog.querySelector('img'),caption=dialog.querySelector('p');let prev;
-document.querySelectorAll('[data-zoom]').forEach(button=>button.addEventListener('click',()=>{const img=button.querySelector('img');prev=button;large.src=img.src;large.alt=img.alt;caption.textContent=button.closest('figure')?.querySelector('figcaption')?.textContent||img.alt;dialog.showModal();dialog.querySelector('.rd-close').focus();}));
-dialog.querySelector('.rd-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener('close',()=>prev?.focus({preventScroll:true}));
-document.querySelector('#print-button')?.addEventListener('click',()=>window.print());
-const links=[...document.querySelectorAll('.site-header nav a')];function mark(){let current=null;for(const a of links){const target=document.querySelector(a.getAttribute('href'));if(target&&target.getBoundingClientRect().top<160)current=a}links.forEach(a=>{a.classList.toggle('active',a===current);if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}addEventListener('scroll',mark,{passive:true});addEventListener('load',mark);mark();})();
-</script><script>
-document.querySelectorAll('[data-ex-group]').forEach(group=>{
- const buttons=[...group.querySelectorAll('[data-ex-choice]')];
- const panes=[...group.querySelectorAll('[data-ex-pane]')];
- function select(btn){
-  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-  panes.forEach(p=>p.hidden=p.dataset.exPane!==btn.dataset.exChoice);
- }
- buttons.forEach((b,i)=>{
-  b.addEventListener('click',()=>select(b));
-  b.addEventListener('keydown',e=>{
-   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
-   e.preventDefault();
-   const next=buttons[(i+(e.key==='ArrowLeft'?-1:1)+buttons.length)%buttons.length];
-   next.focus();select(next);
+  <section class="levels section-shell" id="levels">
+    <div class="section-top"><span class="eyebrow light">LEVEL DESIGN</span><span class="folio">05 / 关卡设计</span></div>
+    <div class="split-heading"><h2>从城邦入口，<br>走向地下的秘密。</h2><p>我先用高处神庙建立可见目标，再用入口障碍检验移动方式。第二、三关仍是路线方案，用人物线索与地下装置规划后续探索。</p></div>
+    <div class="chapter-rail" aria-label="关卡进程"><a href="#level-one"><span>01</span>抵达神庙</a><a href="#level-two"><span>02</span>寻找三把钥匙</a><a href="#level-three"><span>03</span>关闭“日琴”</a></div>
+    <article class="level-feature" id="level-one"><div class="level-copy"><span class="small-label gold">LEVEL 01 / 画面与路线</span><h3>通向神庙的一段路</h3><p>我把关卡起点放在城缘，让玩家先看到神庙；再用断墙、倒塌石柱和高差，逐步提出“从哪里通过、何时切换形态”的问题。</p><dl class="level-facts"><div><dt>目标</dt><dd>让玩家在入口看见高处神庙。</dd></div><div><dt>安排</dt><dd>我用断墙和石柱引出路线判断与形态选择。</dd></div><div><dt>检验</dt><dd>用入口、障碍与庭院画面检查这段路径是否清楚。</dd></div></dl></div><figure><button class="image-button" data-zoom aria-label="放大城邦入口游戏画面"><img src="media-bd075eb5721b.jpg" alt="主角在城邦入口望向高处神庙" width="1654" height="934" loading="lazy"><span class="zoom-label">查看场景 ↗</span></button><figcaption>我的关卡决定：先给方向，再让路线成为问题。</figcaption></figure></article>
+    <div class="route-sequence"><figure><button class="image-button" data-zoom aria-label="放大城邦入口"><img src="media-08ae1b9dc1c4.jpg" alt="第一步：主角来到城邦入口" loading="lazy"></button><figcaption><span>01</span>来到城邦入口</figcaption></figure><figure><button class="image-button" data-zoom aria-label="放大倒塌石柱障碍"><img src="media-39b7625fbae2.jpg" alt="第二步：倒塌石柱占据通道" loading="lazy"></button><figcaption><span>02</span>观察障碍，选择路径</figcaption></figure><figure><button class="image-button" data-zoom aria-label="放大神庙内部"><img src="media-06d524b8538e.jpg" alt="第三步：主角进入主殿庭院" loading="lazy"></button><figcaption><span>03</span>抵达神庙，寻找线索</figcaption></figure></div>
+    <div class="level-maps"><article id="level-two"><div class="map-heading"><span class="small-label gold">LEVEL 02 / 路线规划</span><span class="status-tag">关卡方案</span></div><h3>寻找三把钥匙</h3><p>我计划用珀耳塞福涅的提示把探索引向剧场、居民区与塔，让三个地点承担钥匙线索，再让玩家返回神庙开启电梯。</p><button class="image-button map-image" data-zoom aria-label="放大地面层钥匙收集路线"><img src="media-47f2a507d592.jpg" alt="地面层地图，标注第二关与第三关的探索路线及神庙电梯" loading="lazy"><span class="zoom-label">放大阅读路线 ↗</span></button></article><article id="level-three"><div class="map-heading"><span class="small-label gold">LEVEL 03 / 路线规划</span><span class="status-tag">关卡方案</span></div><h3>关闭“日琴”</h3><p>我把第三关规划为从神庙向地下深入：地图和钥匙提示路径，控制室收束路线，最终把“日琴”作为故事与空间的终点。</p><button class="image-button map-image" data-zoom aria-label="放大地下一层探索路线"><img src="media-80d15682a218.jpg" alt="地下一层地图，标注电梯、控制室、研究所与装置内部路线" loading="lazy"><span class="zoom-label">放大阅读路线 ↗</span></button></article></div>
+  </section>
+
+  <section class="characters section-shell" id="characters">
+    <div class="section-top"><span class="eyebrow">CHARACTERS & NARRATIVE</span><span class="folio">06 / 人物与叙事</span></div>
+    <div class="split-heading"><h2>这座城邦里，<br><em>还有谁在生活？</em></h2><p>我从希腊神话人物中挑选能回应主题的身份，分别赋予他们制造工具、提示道路和保存地图的作用。以下画面是角色与对话的概念展示。</p></div>
+    <div class="character-list"><article><button class="image-button" data-zoom aria-label="放大赫菲斯托斯对话画面"><img src="media-5d228bab2ebc.jpg" alt="赫菲斯托斯与主角对话，说明轮椅与道路选择" loading="lazy"></button><div><span class="small-label">01 / THE CRAFTSMAN</span><h3>赫菲斯托斯</h3><span class="character-role">制造轮椅</span><p>我把神话中的工匠改编为主角的养父和轮椅制造者，让轮椅有情感来历，也让“道路由主角决定”有一个人物关系上的起点。</p><blockquote>“轮椅由我打造，道路由你选择。”<small>画面对话意译</small></blockquote></div></article><article><button class="image-button" data-zoom aria-label="放大提瑞西阿斯对话画面"><img src="media-f8a84b3fe7ef.jpg" alt="提瑞西阿斯在神庙中为主角提供道路指引" loading="lazy"></button><div><span class="small-label">02 / THE GUIDE</span><h3>提瑞西阿斯</h3><span class="character-role">提供指引</span><p>我借用先知身份，把他设计为提示路线的人；他给出线索，仍把判断哪条通道可走的任务留给玩家。</p></div></article><article><button class="image-button" data-zoom aria-label="放大珀耳塞福涅对话画面"><img src="media-cf4278405b35.jpg" alt="珀耳塞福涅站在城邦中的花园，与主角对话" loading="lazy"></button><div><span class="small-label">03 / THE KEEPER</span><h3>珀耳塞福涅</h3><span class="character-role">交出城底地图</span><p>我用园丁与入殓师的双重身份连接绿洲、生命和地下空间，并把城底地图交给她，让人物线索自然引向下一层。</p></div></article></div>
+    
+  <details class="research studies"><summary><span><b>俄狄浦斯与轮椅</b><small>角色装配 · 三种底盘 · 概念与模型对照</small></span><span class="details-symbol">＋</span></summary><p>概念图和基础模型使用了 AI 辅助工具。我在 Blender 中调整坐姿和比例，组装模型，再在 UE5 里测试骑手的位置和底盘切换。</p><div class="shot-grid"><figure><button type="button" class="image-button" data-zoom aria-label="俄狄浦斯与轮足轮椅的组合模型"><img loading="lazy" src="exploration/assembly.webp" alt="俄狄浦斯与轮足轮椅的组合模型"></button><figcaption>俄狄浦斯与轮足轮椅的组合模型</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="去掉底盘后，俄狄浦斯的坐姿与手臂位置"><img loading="lazy" src="exploration/rider.webp" alt="去掉底盘后，俄狄浦斯的坐姿与手臂位置"></button><figcaption>去掉底盘后，俄狄浦斯的坐姿与手臂位置</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="轮足模型的靠背、扶手、摇杆与四条轮腿"><img loading="lazy" src="exploration/chassis.webp" alt="轮足模型的靠背、扶手、摇杆与四条轮腿"></button><figcaption>轮足模型的靠背、扶手、摇杆与四条轮腿</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="UE5 城邦场景中的俄狄浦斯和轮足轮椅"><img loading="lazy" src="exploration/engine.webp" alt="UE5 城邦场景中的俄狄浦斯和轮足轮椅"></button><figcaption>UE5 城邦场景中的俄狄浦斯和轮足轮椅</figcaption></figure></div><div class="study-grid"><figure><button type="button" class="image-button" data-zoom aria-label="早期概念中的俄狄浦斯身披红色披风，坐在手动轮椅上"><img loading="lazy" src="exploration/portrait.webp" alt="早期概念中的俄狄浦斯身披红色披风，坐在手动轮椅上"></button><figcaption>早期概念中的俄狄浦斯身披红色披风，坐在手动轮椅上</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="轮足 · AI 辅助概念图"><img loading="lazy" src="exploration/study0.webp" alt="轮足 · AI 辅助概念图"></button><figcaption>轮足 · AI 辅助概念图</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="轮足 · 项目模型 · Blender 渲染"><img loading="lazy" src="exploration/stepleg.webp" alt="轮足 · 项目模型 · Blender 渲染"></button><figcaption>轮足 · 项目模型 · Blender 渲染</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="雪橇 · AI 辅助概念图"><img loading="lazy" src="exploration/study1.webp" alt="雪橇 · AI 辅助概念图"></button><figcaption>雪橇 · AI 辅助概念图</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="雪橇 · 项目模型 · Blender 渲染"><img loading="lazy" src="exploration/sled.webp" alt="雪橇 · 项目模型 · Blender 渲染"></button><figcaption>雪橇 · 项目模型 · Blender 渲染</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="滑翔 · AI 辅助概念图"><img loading="lazy" src="exploration/study2.webp" alt="滑翔 · AI 辅助概念图"></button><figcaption>滑翔 · AI 辅助概念图</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="滑翔 · 项目模型 · Blender 渲染"><img loading="lazy" src="exploration/glide.webp" alt="滑翔 · 项目模型 · Blender 渲染"></button><figcaption>滑翔 · 项目模型 · Blender 渲染</figcaption></figure></div></details>
+  </section>
+
+  <section class="process section-shell" id="process">
+    <div class="section-top"><span class="eyebrow">BUILD, TEST, ITERATE</span><span class="folio">07 / 制作与迭代</span></div>
+    <div class="split-heading"><h2>让城邦清晰，<br><em>让轮椅真正可控。</em></h2><p>我把设计目标带进引擎测试：沿墙移动能否保持连续，形态切换后骑手是否仍坐在轮椅上。下面两次修改分别回应这两个问题。</p></div>
+    <article class="iteration"><div><span class="small-label">ITERATION 01</span><h3>让墙面成为路径</h3><dl class="iteration-steps"><div><dt>我发现</dt><dd>斜向碰墙后轮椅会停住，墙面还不能成为一条可用的路。</dd></div><div><dt>我修改</dt><dd>重新处理碰撞后的剩余移动距离，补充贴墙、离墙与落地判定。</dd></div><div><dt>我验证</dt><dd>测试场景已能沿墙移动并主动离墙落地；键盘与手柄的最终手感仍需试玩复核。</dd></div></dl></div><figure><button class="image-button" data-zoom aria-label="放大贴墙移动测试画面"><img src="media-5ced2247c094.jpg" alt="轮椅在测试场景中沿墙移动" loading="lazy"></button><figcaption>测试画面 / 沿墙移动</figcaption></figure></article>
+    <article class="iteration iteration-wide"><div><span class="small-label">ITERATION 02</span><h3>让骑手始终坐在轮椅上</h3><p>我在切换雪橇形态时发现骑手悬在座位上方。于是调整模型层级和挂载位置，再在运行画面里核对坐姿；当前对照图显示骑手已与座椅对齐。</p></div><div class="comparison"><figure><button class="image-button" data-zoom aria-label="放大修复前的骑手位置"><img src="media-589a82c23c56.jpg" alt="修复前：骑手悬在座位上方" loading="lazy"></button><figcaption><span>BEFORE</span>骑手悬空</figcaption></figure><figure><button class="image-button" data-zoom aria-label="放大修复后的骑手位置"><img src="media-3773cb8ee929.jpg" alt="修复后：骑手与雪橇座椅对齐" loading="lazy"></button><figcaption><span>AFTER</span>骑手与座椅对齐</figcaption></figure></div></article>
+    <div class="workflow"><div><span class="small-label">MY WORKFLOW</span><h3>我确定体验目标，<br>再用运行结果判断方案。</h3></div><div><p>我的工作顺序是先提出体验目标，再借助 AI 辅助实现与排查，最后根据引擎画面和运行测试筛选、修改方案。</p><dl><div><dt>体验与判断</dt><dd>创作动机、移动目标、空间组织与测试反馈</dd></div><div><dt>制作工具</dt><dd>UE5、Blender、Opencode、Codex、RunningHub、Tripo 3D、混元 3D、Mixamo、Kimodo</dd></div></dl><p class="source-note">当前成果是移动系统与城邦入口的可演示原型；第二、三关为规划。接下来需要验证完整路线的操作负担与空间可读性。</p></div></div>
+  </section>
+  <footer class="site-footer"><span class="eyebrow">THE JOURNEY CONTINUES</span><h2>让选择道路，<br>成为一次行动。</h2><p>我以轮椅移动、人物身份和城邦路径组织这段探索；下一步会用完整路线测试它们能否被玩家清楚地读懂。</p><div class="footer-bottom"><span>独立开发 / 进行中</span><a href="#top">回到城邦入口 ↑</a><button id="print-button" type="button">打印作品集 ↗</button></div></footer>
+</main>
+<dialog class="lightbox" aria-label="图片大图查看器"><div class="lightbox-bar"><p id="lightbox-title"></p><div><a id="original-image" href="#" target="_blank" rel="noopener">打开原图 ↗</a><button id="close-lightbox" type="button" aria-label="关闭图片">关闭 ×</button></div></div><div class="lightbox-canvas"><img id="lightbox-image" alt=""></div><p class="lightbox-hint">点击图片切换原尺寸 · Esc 关闭</p></dialog>
+<script>
+const modeImages={"24":"media-502eb0f678b7.jpg","29":"media-747acac4578e.jpg","31":"media-d86857b931ca.jpg","30":"media-c1ce2f5881b2.jpg"};
+(() => {
+  'use strict';
+  const modes = {
+    explore: { image: '24', alt: '玩家驾驶轮椅来到城邦入口', category: '城邦入口 / 探索起点', title: '先看见目标，再寻找道路。', description: '我把神庙放在入口视线内，再用断墙提示玩家观察路线。目的地先被看见，抵达方式由玩家判断。', terrain: '入口与地面道路' },
+    sled: { image: '29', alt: '轮椅切换雪橇形态，在城邦沙地上移动', category: '雪橇形态 / 沙地移动', title: '顺着沙地，继续前行。', description: '我用雪橇回应沙地，让形态变化有明确的地形理由。这张图为基于实机截图制作的 UI 概念效果图。', terrain: '沙地与开阔地面' },
+    wall: { image: '31', alt: '轮椅贴住城墙滑行，控制下落', category: '贴墙滑行 / 控制下落', title: '墙面，也可以成为道路。', description: '我希望墙面也能成为路径，因此补充了贴墙、离墙与落地判定。这张图为基于实机截图制作的 UI 概念效果图。', terrain: '城墙与垂直高差' },
+    glide: { image: '30', alt: '轮椅展开滑翔形态，在城邦建筑之间延长滞空', category: '滑翔形态 / 延长滞空', title: '借一阵风，越过高差。', description: '我用滑翔回应建筑之间的高差，让玩家在起跳前判断前方空间。这张图为基于实机截图制作的 UI 概念效果图。', terrain: '高处与空中路径' }
+  };
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const panel = document.querySelector('#movement-panel');
+  function selectMode(tab, focus = false) {
+    const mode = modes[tab.dataset.mode];
+    tabs.forEach(item => { const selected = item === tab; item.setAttribute('aria-selected', String(selected)); item.tabIndex = selected ? 0 : -1; });
+    panel.setAttribute('aria-labelledby', tab.id);
+    const img = document.querySelector('#movement-img');
+    img.src = modeImages[mode.image]; img.alt = mode.alt;
+    img.closest('button').setAttribute('aria-label', `放大${tab.textContent.trim()}画面`);
+    ['category','title','description','terrain'].forEach(key => { document.querySelector(`#movement-${key}`).textContent = mode[key]; });
+    if (focus) tab.focus();
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectMode(tab));
+    tab.addEventListener('keydown', event => {
+      let next;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+      if (event.key === 'Home') next = 0;
+      if (event.key === 'End') next = tabs.length - 1;
+      if (next !== undefined) { event.preventDefault(); selectMode(tabs[next], true); }
+    });
   });
- });
-});
-</script><script id="gm-script">
-document.querySelectorAll('[data-gm-group]').forEach(group=>{
- const buttons=[...group.querySelectorAll('[data-gm-choice]')];
- const panes=[...group.querySelectorAll('[data-gm-pane]')];
- function select(btn){
-  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-  panes.forEach(p=>p.hidden=p.dataset.gmPane!==btn.dataset.gmChoice);
- }
- buttons.forEach((b,i)=>{
-  b.addEventListener('click',()=>select(b));
-  b.addEventListener('keydown',e=>{
-   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
-   e.preventDefault();
-   const next=buttons[(i+(e.key==='ArrowLeft'?-1:1)+buttons.length)%buttons.length];
-   next.focus();select(next);
+  const dialog = document.querySelector('.lightbox');
+  const canvas = document.querySelector('.lightbox-canvas');
+  const largeImage = document.querySelector('#lightbox-image');
+  let previousFocus;
+  document.querySelectorAll('[data-zoom]').forEach(button => {
+    button.addEventListener('click', () => {
+      const img = button.querySelector('img');
+      previousFocus = button;
+      largeImage.src = img.src; largeImage.alt = img.alt;
+      document.querySelector('#lightbox-title').textContent = img.alt;
+      document.querySelector('#original-image').href = img.src;
+      canvas.classList.remove('is-zoomed');
+      dialog.showModal(); document.body.classList.add('modal-open');
+      document.querySelector('#close-lightbox').focus();
+    });
   });
- });
-});
-</script></body></html>
+  document.querySelector('#close-lightbox').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => { document.body.classList.remove('modal-open'); previousFocus?.focus({preventScroll:true}); });
+  largeImage.addEventListener('click', () => canvas.classList.toggle('is-zoomed'));
+  const navLinks = [...document.querySelectorAll('.site-header nav a')];
+  let navUpdatePending = false;
+  function updateNavigation() {
+    let current = null;
+    const threshold = document.querySelector('.site-header').offsetHeight + 160;
+    navLinks.forEach(link => { if (document.querySelector(link.hash).getBoundingClientRect().top <= threshold) current = link; });
+    navLinks.forEach(link => {
+      const active = link === current;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+    });
+    navUpdatePending = false;
+  }
+  function scheduleNavigation() { if (!navUpdatePending) { navUpdatePending = true; requestAnimationFrame(updateNavigation); } }
+  window.addEventListener('scroll', scheduleNavigation, { passive: true });
+  window.addEventListener('resize', scheduleNavigation);
+  window.addEventListener('load', updateNavigation);
+  updateNavigation();
+  document.querySelector('#print-button').addEventListener('click', () => window.print());
+  let previousDetails = [];
+  window.addEventListener('beforeprint', () => {
+    previousDetails = [...document.querySelectorAll('details')].map(el => [el, el.open]);
+    previousDetails.forEach(([el]) => { el.open = true; });
+    document.querySelector('.print-modes')?.remove();
+    const printModes = document.createElement('div'); printModes.className = 'print-modes';
+    const current = document.querySelector('[role="tab"][aria-selected="true"]').dataset.mode;
+    Object.entries(modes).filter(([key]) => key !== current).forEach(([, mode]) => {
+      const figure = document.createElement('figure');
+      const image = document.createElement('img'); image.src = modeImages[mode.image]; image.alt = mode.alt;
+      const caption = document.createElement('figcaption'); caption.textContent = mode.category;
+      figure.append(image, caption); printModes.append(figure);
+    });
+    panel.after(printModes);
+  });
+  window.addEventListener('afterprint', () => {
+    previousDetails.forEach(([el, open]) => { el.open = open; });
+    document.querySelector('.print-modes')?.remove();
+  });
+})();
+
+</script>
+</body>
+</html>

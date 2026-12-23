@@ -1,5 +1,12 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><meta name="description" content="Windwheel Journey explores how movement systems shape spatial navigation and player choice in an Unreal Engine 5 prototype."><title>Windwheel Journey — Game Design Research &amp; Interactive Prototyping</title><style>:root{--paper:#f6f3eb;--paper-dark:#ede7db;--ink:#30392f;--muted:#697064;--gold:#976d35;--line:#d9d5c8;--dark:#263a37;--serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;--sans:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windwheel Journey · Game Design Portfolio</title>
+  <meta name="description" content="A game design portfolio tracing my idea from observations of accessible routes to a transformable wheelchair, a layered city, and a playable movement prototype.">
+  <meta name="theme-color" content="#f6f3eb"><link rel="icon" href="media-0cdccf3260a1.svg" type="image/svg+xml">
+  <style>
+:root{--paper:#f6f3eb;--paper-dark:#ede7db;--ink:#30392f;--muted:#697064;--gold:#976d35;--line:#d9d5c8;--dark:#263a37;--serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;--sans:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:105px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.9}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #bc883f;outline-offset:5px}button{color:inherit}img{max-width:100%;display:block}figure,blockquote,dl,dd{margin:0}h1,h2,h3,p{margin:0}p+p{margin-top:18px}h2{font-family:var(--serif);font-size:clamp(32px,3.5vw,51px);font-weight:500;line-height:1.5;letter-spacing:.035em}h2 em{font-style:normal;color:var(--gold)}h3{font-size:23px;line-height:1.6;font-weight:600}p{color:var(--muted)}.skip-link{position:fixed;top:-100px;left:20px;padding:10px 20px;background:white;z-index:100}.skip-link:focus{top:15px}.site-header{height:88px;padding:0 5%;display:flex;justify-content:space-between;align-items:center;background:rgba(246,243,235,.97);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;line-height:1.2;font-size:19px;letter-spacing:.12em;font-weight:600}.brand-mark{font-size:44px;line-height:1;color:var(--gold);font-weight:400}.brand small{display:block;font-size:8px;letter-spacing:.14em;margin-top:8px;font-weight:400}.site-header nav{display:flex;gap:30px;font-size:13px}.site-header nav a{padding:7px 0;border-bottom:1px solid transparent;transition:color .2s}.site-header nav a:hover,.site-header nav a.active{color:var(--gold);border-color:var(--gold)}.header-note{font-size:11px;display:flex;align-items:center;gap:12px;color:var(--muted)}.header-note i{width:6px;height:6px;border-radius:50%;background:#8a9b65}.hero{height:min(780px,calc(100svh - 88px));min-height:590px;position:relative;color:#fff8e9;overflow:hidden}.hero-image{height:100%;width:100%;object-fit:cover;object-position:60% 48%}.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,39,40,.69) 0%,rgba(25,41,38,.38) 37%,transparent 72%),linear-gradient(0deg,rgba(20,37,31,.65),transparent 28%)}.hero-content{position:absolute;top:16%;left:8%;width:70%}.eyebrow{font-size:10px;letter-spacing:.22em;font-weight:600;color:var(--gold)}.eyebrow.light{color:#e2d5b4}.hero h1{font-family:var(--serif);font-size:clamp(64px,7.7vw,116px);font-weight:500;letter-spacing:.11em;line-height:1.3;margin:19px 0 24px;text-shadow:0 2px 25px #23382c22}.hero-line{font-family:var(--serif);font-size:clamp(23px,2.2vw,32px);line-height:1.65;color:inherit;letter-spacing:.1em}.hero-description{font-size:12px;letter-spacing:.15em;color:#e2e3d4;margin-top:26px}.hero-link{display:inline-flex;gap:40px;align-items:center;margin-top:32px;border-bottom:1px solid #ffffff77;padding:9px 0;font-size:13px}.hero-link span{font-size:22px}.hero-bottom{position:absolute;bottom:25px;left:5%;right:5%;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.1em;color:#e8e6d8}.section-shell{padding:85px max(6%,calc((100vw - 1260px)/2));scroll-margin-top:0}.section-top{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:16px;margin-bottom:50px}.folio{font-size:11px;letter-spacing:.08em;color:var(--muted)}.overview-grid,.split-heading{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:start}.intro-copy .lead{font-size:19px;color:var(--ink);line-height:1.8;margin-bottom:20px}.project-facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:54px;padding:27px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);gap:20px}.project-facts dt{font-size:11px;color:var(--muted);margin-bottom:7px}.project-facts dd{font-size:16px}.project-facts small{display:block;font-size:10px;color:var(--muted);font-weight:400}.reading-note{display:flex;align-items:center;gap:25px;margin-top:30px;font-size:11px}.reading-note p{flex:1}.reading-note a{color:var(--gold);white-space:nowrap}.small-label{font-size:10px;letter-spacing:.12em;color:var(--muted)}.origin{background:var(--paper-dark)}.split-heading>p,.split-heading>div>p{max-width:510px;padding-top:8px}.intent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:55px 0}.intent-grid article{border-top:1px solid #ccc6b6;padding-top:23px}.index{font-family:Georgia,serif;font-size:28px;color:var(--gold)}.intent-grid h3,.spatial-notes h3{font-size:19px;margin:12px 0}.intent-grid p,.spatial-notes p{font-size:13px;line-height:2}.origin>blockquote{font-family:var(--serif);text-align:center;font-size:clamp(24px,2.7vw,37px);line-height:1.8;padding:40px 0 12px;letter-spacing:.05em}.origin>blockquote span{color:var(--gold)}.loop{display:flex;align-items:center;gap:15px;font-size:12px;margin-top:27px;color:var(--gold)}.loop b{font-weight:400}.movement-tabs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:50px;border-bottom:1px solid var(--line)}.movement-tabs button{background:none;border:0;text-align:left;padding:18px 12px 18px 0;position:relative;font-size:16px}.movement-tabs button>span{font-family:Georgia,serif;font-size:12px;margin-right:13px;color:var(--gold)}.movement-tabs button small{font-size:8px;letter-spacing:.12em;display:block;margin:3px 0 0 28px;color:var(--muted)}.movement-tabs button[aria-selected=true]{color:var(--gold)}.movement-tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:-1px;height:3px;background:var(--gold);left:0;right:22px}.movement-panel{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);margin-top:28px;background:var(--paper-dark)}.image-button{display:block;padding:0;border:0;background:none;width:100%;position:relative;overflow:hidden;text-align:left}.image-button img{width:100%;height:auto;transition:filter .25s}.image-button:hover img{filter:brightness(1.045)}.zoom-label{position:absolute;bottom:14px;right:14px;font-size:10px;letter-spacing:.06em;padding:5px 12px;color:#fff7e8;background:#23332dbb;backdrop-filter:blur(5px);border:1px solid #ffffff44}.movement-image{align-self:start}.movement-caption{padding:28px 30px}.movement-caption h3{font-family:var(--serif);font-size:26px;font-weight:500;margin:14px 0}.movement-caption p{font-size:13px}.terrain{margin-top:23px;padding-top:16px;border-top:1px solid #d2c9b7;display:flex;gap:15px;flex-wrap:wrap;font-size:11px}.terrain>span{color:var(--muted)}.terrain strong{font-weight:500}.world{padding-top:25px}.world-main{margin-top:45px}.world-main .image-button{max-height:620px}.world-main img{aspect-ratio:1.9;object-fit:cover}.world-main figcaption{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:16px 0;font-size:11px;color:var(--muted)}.spatial-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:45px;margin:35px 0 40px}.research{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:35px}.research summary{display:flex;justify-content:space-between;align-items:center;list-style:none;padding:22px 0;cursor:pointer}.research summary::-webkit-details-marker{display:none}.research summary b{font-size:14px;font-weight:500}.research summary small{display:block;font-size:10px;color:var(--muted);margin-top:4px}.details-symbol{font-size:22px;font-weight:300;color:var(--gold)}details[open] .details-symbol{transform:rotate(45deg)}.research-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:12px 0 20px}.research-grid img{aspect-ratio:1.4;object-fit:contain;background:#2c2e2a}.research figcaption{font-size:11px;color:var(--muted);padding:12px 0}.source-note{font-size:11px;color:var(--muted);padding-bottom:20px}.levels{background:var(--dark);color:#f0ecdc}.levels .section-top{border-color:#6b7a6c66}.levels .folio,.levels p{color:#b9c3b5}.levels h2{font-weight:400}.chapter-rail{display:grid;grid-template-columns:repeat(3,1fr);margin:50px 0 65px;border-top:1px solid #7a84735c;border-bottom:1px solid #7a84735c}.chapter-rail a{padding:20px 0;font-size:13px}.chapter-rail span{font-family:Georgia,serif;color:#d3b37c;margin-right:15px}.chapter-rail a:hover{color:#d3b37c}.level-feature{display:grid;grid-template-columns:1fr 1.5fr;gap:55px;align-items:center;scroll-margin-top:115px}.gold{color:#d3b37c}.level-copy h3{font-family:var(--serif);font-size:30px;font-weight:400;margin:15px 0}.level-copy>p{font-size:13px}.level-facts{margin-top:25px}.level-facts div{display:grid;grid-template-columns:35px 1fr;gap:18px;font-size:12px;margin-top:15px}.level-facts dt{color:#d3b37c}.level-facts dd{color:#b9c3b5}.levels figcaption{font-size:11px;color:#b9c3b5;padding-top:12px}.route-sequence{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:42px 0 65px}.route-sequence figcaption>span{color:#d3b37c;margin-right:10px;font-family:Georgia,serif}.level-maps{display:grid;grid-template-columns:1fr 1fr;gap:40px;border-top:1px solid #7a84735c;padding-top:45px}.level-maps article{scroll-margin-top:120px}.map-heading{display:flex;justify-content:space-between;gap:15px;align-items:center}.status-tag{border:1px solid #7a84736b;border-radius:2px;padding:2px 7px;font-size:9px;color:#b9c3b5}.level-maps h3{font-family:var(--serif);font-size:29px;font-weight:400;margin:16px 0}.level-maps p{font-size:12px;min-height:70px}.map-image{margin-top:24px;background:#2c2e2a}.map-image img{aspect-ratio:1.4;object-fit:contain}.character-list{margin-top:48px}.character-list article{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:55px;padding:35px 0;border-bottom:1px solid var(--line)}.character-list article:nth-child(2){grid-template-columns:1fr 1.5fr}.character-list article:nth-child(2) .image-button{order:2}.character-list h3{font-family:var(--serif);font-weight:500;font-size:29px;margin:9px 0}.character-role{font-size:11px;color:var(--gold);display:inline-block;border-bottom:1px solid #c3ac83;padding:2px 0;margin-bottom:16px}.character-list p{font-size:13px}.character-list blockquote{font-family:var(--serif);font-size:20px;line-height:1.7;padding-top:20px;color:var(--gold)}.character-list blockquote small{display:block;font-family:var(--sans);font-size:9px;color:var(--muted);margin-top:5px}.character-board{padding-bottom:15px}.process{background:var(--paper-dark)}.iteration{display:grid;grid-template-columns:1fr 1.3fr;gap:55px;margin-top:55px;padding-bottom:45px;border-bottom:1px solid #ccc6b6;align-items:center}.iteration h3{font-family:var(--serif);font-size:30px;font-weight:500;margin:12px 0 22px}.iteration-steps{font-size:12px}.iteration-steps div{display:grid;grid-template-columns:55px 1fr;gap:18px;margin-top:16px}.iteration-steps dt{color:var(--gold)}.iteration-steps dd{color:var(--muted)}.iteration figcaption{font-size:11px;padding-top:10px;color:var(--muted)}.iteration-wide{grid-template-columns:1fr;gap:25px}.iteration-wide>div:first-child{display:grid;grid-template-columns:1fr 1.3fr;column-gap:55px}.iteration-wide .small-label{grid-column:1/-1}.iteration-wide p{font-size:13px}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:24px}.comparison figcaption span{font-size:9px;letter-spacing:.14em;margin-right:16px;color:var(--gold)}.workflow{display:grid;grid-template-columns:1fr 1.3fr;gap:55px;margin-top:50px}.workflow h3{font-family:var(--serif);font-size:27px;font-weight:400;margin-top:13px}.workflow p{font-size:13px}.workflow dl{font-size:12px;margin:24px 0}.workflow dl>div{display:grid;grid-template-columns:85px 1fr;gap:20px;margin-top:15px}.workflow dt{color:var(--gold)}.workflow dd{color:var(--muted)}.workflow .source-note{font-size:10px}.site-footer{text-align:center;padding:90px 6% 30px}.site-footer h2{margin:24px 0 18px;font-size:clamp(29px,3.5vw,47px)}.site-footer>p{font-size:12px}.footer-bottom{border-top:1px solid var(--line);display:flex;justify-content:space-between;margin-top:70px;padding-top:22px;font-size:11px;color:var(--muted)}.footer-bottom button{background:none;border:0;padding:0;font-size:11px;color:var(--muted)}.lightbox{border:0;width:96vw;max-width:1700px;height:94svh;max-height:94svh;padding:0;background:#202724;color:#f6f3eb}.lightbox::backdrop{background:#11231de8;backdrop-filter:blur(6px)}.lightbox[open]{display:flex;flex-direction:column}.lightbox-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 25px;border-bottom:1px solid #ffffff22}.lightbox-bar p{font-size:12px;color:#e2e4d8}.lightbox-bar>div{display:flex;gap:20px;align-items:center;flex-shrink:0;font-size:11px}.lightbox-bar button{border:1px solid #ffffff55;padding:5px 14px;background:none;color:white;font-size:12px}.lightbox-canvas{flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:15px}.lightbox-canvas img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}.lightbox-canvas.is-zoomed{display:block}.lightbox-canvas.is-zoomed img{max-width:none;max-height:none;width:auto;cursor:zoom-out}.lightbox-hint{font-size:10px;text-align:center;color:#aebbac;padding:10px}.modal-open{overflow:hidden}
 @media(min-width:1600px){.hero-content{left:max(8%,calc((100vw - 1220px)/2))}.hero{height:820px;max-height:900px}.movement-caption{padding:35px}}
 @media(max-width:1050px){.site-header nav{gap:22px}.header-note{display:none}.section-shell{padding:65px 6%}.movement-panel{grid-template-columns:1.6fr 1fr}.movement-caption{padding:22px}.movement-caption h3{font-size:23px}.movement-caption p{font-size:12px}.level-feature,.iteration{gap:30px}.hero-content{top:15%}.character-list article{gap:30px}.world{padding-top:20px}.project-facts dd{font-size:14px}}
@@ -7,6 +14,7 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 @media print{html{scroll-behavior:auto}body{font-size:11px;background:white;color:#222}.site-header,.hero-link,.zoom-label,.skip-link,.lightbox,.footer-bottom button{display:none!important}.hero{height:170mm;min-height:0;max-height:none;print-color-adjust:exact}.hero-content{top:20%}.hero h1{font-size:65px}.section-shell{padding:22mm 10mm 12mm;break-before:page}.section-top{margin-bottom:20px}.overview-grid,.split-heading{grid-template-columns:1fr 1fr;gap:25px}h2{font-size:30px}.levels{background:#f0f0e9;color:#222;print-color-adjust:exact}.levels p,.levels .folio,.levels dd,.levels figcaption{color:#444}.gold{color:#765423}.image-button img{filter:none!important}.chapter-rail{margin:25px 0}.level-feature{grid-template-columns:1fr 1.2fr;gap:20px}.level-maps{gap:20px}.map-image{background:#2c2e2a;print-color-adjust:exact}.iteration,.character-list article,.level-maps article,figure{break-inside:avoid}.site-footer{padding-top:25mm}.research summary{padding:12px 0}.movement-tabs button{font-size:11px}.movement-panel{grid-template-columns:1.6fr 1fr}.movement-caption{padding:15px}.movement-caption h3{font-size:20px}.print-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.print-modes figcaption{font-size:10px}.site-footer{break-before:page}}
 
+</style><style>
 :root{--serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI",Arial,Helvetica,sans-serif}
 body{font-size:15px;line-height:1.7}
 h1,h2,h3{letter-spacing:-.025em}
@@ -85,351 +93,203 @@ h3{line-height:1.3}
 @media(max-width:370px){.site-header nav{font-size:9px}.hero h1{font-size:53px}.hero-description{font-size:9px}.chapter-rail a{font-size:9px}.movement-tabs button{font-size:11px}}
 @media print{.ending{break-before:page;padding:25mm 10mm}.ending h2{font-size:45px}.ending-links{display:none}}
 
+</style>
+<style>
+.site-links{display:flex;align-items:center;gap:17px;font-size:13px;white-space:nowrap}
+.site-links a:hover,.site-links a:focus-visible,.demo a:hover{color:var(--gold)}
+.case-lang{border:1px solid currentColor;padding:4px 13px;border-radius:30px}
+.demo{margin:40px auto 0;max-width:960px}
+.demo iframe{display:block;border:0;width:100%;aspect-ratio:16/9;background:#172421}
+.demo figcaption{text-align:right;margin-top:9px}
+.strip-title{font-size:12px;letter-spacing:.14em;font-weight:600;margin:36px 0 14px}
+.strip-title+.movement-tabs{margin-top:0}
+.movement-image .zoom-label{top:12px;bottom:auto;right:12px}
+.movement-caption h3{text-wrap:balance}
+.shot-grid,.study-grid,.world .research-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.shot-grid figure,.study-grid figure{margin:0;min-width:0}
+.shot-grid img,.study-grid img,.world .research-grid img{aspect-ratio:16/9;width:100%;height:auto;object-fit:contain;background:#0001}
+.movement .shot-grid figcaption{color:inherit}
+.shot-grid figcaption,.study-grid figcaption{font-size:13px;line-height:1.6;margin:8px 0}
+.hk-photo a{text-decoration:underline;text-underline-offset:3px}
+.studies p{max-width:67ch;margin-bottom:26px}
+.study-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0}
+.study-grid figure:first-child{grid-row:span 3}
+.study-grid img{aspect-ratio:4/3}
+.study-grid figure:first-child img{aspect-ratio:auto;max-height:620px}
+@media(max-width:980px){.site-header nav{gap:13px}.site-links{gap:9px;font-size:12px}.brand{font-size:15px;gap:7px}.brand-mark{font-size:27px}.shot-grid,.study-grid,.world .research-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.study-grid figure:first-child{grid-column:1/-1;grid-row:auto;max-width:300px;justify-self:center}}
+@media(max-width:760px){.site-links{position:absolute;right:5%;top:10px;font-size:11px}.case-lang{padding:2px 8px}.brand{max-width:max-content}.site-header nav{gap:6px}.demo{margin-top:24px}.shot-grid,.study-grid{gap:14px}.world .research-grid{grid-template-columns:1fr}.shot-grid figcaption,.study-grid figcaption{font-size:12px}}
+@media(max-width:410px){.brand-mark{display:none}.site-header .brand{font-size:13px;letter-spacing:0}.site-links{gap:6px}}
+@media print{.demo{display:none}.shot-grid,.study-grid figure{break-inside:avoid}}
 
-.rd-variant{--rd-line:var(--line);--rd-accent:var(--gold);--rd-surface:var(--paper-dark,#21221f);--rd-copy:var(--muted,#b9b9ad)}
-.rd-variant .site-header nav{gap:clamp(8px,1.5vw,25px);overflow-x:auto;white-space:nowrap;scrollbar-width:none}.rd-variant .site-header nav::-webkit-scrollbar{display:none}.rd-variant .site-header nav a{font-size:clamp(10px,.85vw,13px)}
-.rd-section{position:relative}.rd-a .rd-section:nth-of-type(even){background:var(--paper-dark)}.rd-b .rd-section:nth-of-type(even){background:#20211e}.rd-b .rd-section:nth-of-type(odd){background:#151614}.rd-section .chapter-top{margin-bottom:50px}.rd-heading{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:7%;align-items:end;margin-bottom:48px}.rd-heading h2{margin:12px 0 0;font-size:clamp(34px,4vw,65px);line-height:1.26}.rd-heading>p{font-size:clamp(13px,1.05vw,16px);line-height:1.8;max-width:590px}.rd-kicker{font:600 10px var(--sans);letter-spacing:.18em;color:var(--rd-accent)}
-.rd-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--rd-line);border-bottom:1px solid var(--rd-line);padding:24px 0}.rd-facts>div{display:flex;flex-direction:column;gap:8px}.rd-facts b,.rd-decision b,.rd-next b{font:600 11px var(--sans);letter-spacing:.1em;color:var(--rd-accent)}.rd-facts span{font-size:12px;line-height:1.7}
-.rd-comparison{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rd-line);border-bottom:1px solid var(--rd-line)}.rd-comparison>div{padding:25px 18px 30px;border-right:1px solid var(--rd-line);min-height:175px}.rd-comparison>div:last-child{border-right:0}.rd-comparison b{display:block;color:var(--rd-accent);font-family:var(--serif);font-size:18px;margin-bottom:12px}.rd-comparison span{font-size:12px;line-height:1.8;color:var(--rd-copy)}.rd-decision{padding:22px 0;margin:28px 0;border-top:1px solid var(--rd-line);border-bottom:1px solid var(--rd-line);line-height:1.8;font-size:13px}.rd-decision b{margin-right:18px}
-.rd-figure{margin:0}.rd-image{display:block;border:0;padding:0;background:#272927;width:100%;cursor:zoom-in;overflow:hidden}.rd-image img{display:block;width:100%;height:auto;max-height:630px;object-fit:contain}.rd-wide .rd-image img{max-height:680px;object-fit:cover}.rd-figure figcaption{font-size:11px;letter-spacing:.03em;line-height:1.6;color:var(--rd-copy);padding:10px 0 0}.rd-mechanic-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px 6%;align-items:center}.rd-mechanic-grid .rd-figure img{max-height:390px}.rd-mechanic-copy{border-top:1px solid var(--rd-line);padding-top:18px}.rd-mechanic-copy h3{font-family:var(--serif);font-size:clamp(22px,2.3vw,31px);font-weight:400;margin:13px 0 7px}.rd-mechanic-copy p{font-size:13px;line-height:1.85}.rd-mechanic-copy p+h3{margin-top:26px}.rd-status{display:inline-block;color:var(--rd-accent);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
-.rd-case{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6%;align-items:center;border-top:1px solid var(--rd-line);padding:48px 0}.rd-case-alt{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);border-bottom:1px solid var(--rd-line)}.rd-case h3{font-size:clamp(24px,2.6vw,39px);font-weight:400;margin:14px 0 20px}.rd-case ol{list-style:none;margin:0;padding:0}.rd-case li{font-size:12px;line-height:1.75;border-top:1px solid var(--rd-line);padding:7px 0}.rd-case li b{color:var(--rd-accent);font-weight:600;margin-right:10px}.rd-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rd-pair img{aspect-ratio:1.4;object-fit:cover}.rd-questions{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin:42px 0}.rd-questions>div{border-top:1px solid var(--rd-line);padding-top:18px}.rd-questions b{font-family:var(--serif);font-size:22px;color:var(--rd-accent);font-weight:400}.rd-questions p{font-size:12px;margin-top:10px}.rd-triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.rd-triptych img{aspect-ratio:1.4;object-fit:cover;max-height:300px}.rd-reflection{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 7%;margin:40px 0}.rd-reflection article{border-top:1px solid var(--rd-line);padding-top:17px;display:grid;grid-template-columns:38px 1fr;column-gap:15px}.rd-reflection article>span{font:20px Georgia,serif;color:var(--rd-accent)}.rd-reflection h3{font:400 clamp(20px,2vw,27px) var(--serif)}.rd-reflection p{grid-column:2;font-size:12px;margin:9px 0 0}.rd-next{padding:24px;border:1px solid var(--rd-line);display:grid;grid-template-columns:180px 1fr;gap:20px;margin-bottom:48px}.rd-next p{font-size:13px}.rd-character img{max-height:480px;object-fit:contain}.rd-footer{text-align:center;padding:80px 5% 45px;border-top:1px solid var(--rd-line)}.rd-footer span{font-size:10px;letter-spacing:.16em;color:var(--rd-accent)}.rd-footer p{font-family:var(--serif);font-size:clamp(19px,2.3vw,28px);margin:24px 0}.rd-footer button{border:0;border-bottom:1px solid var(--rd-accent);background:none;color:var(--rd-accent);font-size:12px;padding:8px 0}
-.rd-motion{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,.5fr);gap:30px;align-items:center;margin:35px 0 45px;padding:25px 0;border-top:1px solid var(--rd-line);border-bottom:1px solid var(--rd-line)}.rd-motion iframe{display:block;width:100%;aspect-ratio:16/9;background:#121512;border:0}.rd-motion h3{font-family:var(--serif);font-size:clamp(23px,2.4vw,32px);font-weight:400;margin:13px 0}.rd-motion p{font-size:12px;line-height:1.8}
-.rd-lightbox{border:0;padding:30px;background:#121513;color:#fff;max-width:94vw;max-height:94vh}.rd-lightbox::backdrop{background:#050807e8}.rd-lightbox img{display:block;max-width:88vw;max-height:79vh;object-fit:contain}.rd-lightbox p{font-size:12px;color:#ddd;margin:9px 0 0}.rd-close{position:absolute;right:8px;top:4px;border:0;background:none;color:#fff;font-size:32px}
-.rd-b .hero-body{max-width:760px}.rd-b .hero-body .overline{max-width:550px;line-height:1.7}.rd-b .hero h1{font-size:clamp(64px,8.3vw,130px)}.rd-a .hero-description{font-size:11px}.rd-a .hero h1{line-height:1.18}
-@media(max-width:850px){.rd-heading{grid-template-columns:1fr;gap:17px}.rd-facts,.rd-comparison{grid-template-columns:1fr 1fr}.rd-comparison>div:nth-child(2){border-right:0}.rd-comparison>div:nth-child(-n+2){border-bottom:1px solid var(--rd-line)}.rd-case,.rd-case-alt{grid-template-columns:1fr;gap:22px}.rd-mechanic-grid{gap:20px}.rd-mechanic-grid>div:nth-child(3){order:4}.rd-mechanic-grid>figure:nth-child(4){order:3}.rd-questions{grid-template-columns:1fr}}
-@media(max-width:850px){.rd-motion{grid-template-columns:1fr}}
-@media(max-width:620px){.rd-variant .site-header{display:block;height:auto;min-height:83px;padding:9px 5%}.rd-variant .site-header nav{display:flex;overflow-x:auto;max-width:100%;gap:8px;padding:7px 0 3px;letter-spacing:.02em}.rd-variant .header-note,.rd-variant .edition{display:none}.rd-variant .site-header nav a{font-size:9px;flex:0 0 auto}.rd-heading{margin-bottom:28px}.rd-facts,.rd-comparison,.rd-mechanic-grid,.rd-reflection,.rd-triptych,.rd-pair{grid-template-columns:1fr}.rd-comparison>div{border-right:0;border-bottom:1px solid var(--rd-line);min-height:auto;padding:15px 5px}.rd-comparison>div:last-child{border-bottom:0}.rd-mechanic-grid>div:nth-child(3){order:3}.rd-mechanic-grid>figure:nth-child(4){order:4}.rd-reflection article{grid-template-columns:30px 1fr}.rd-next{grid-template-columns:1fr;gap:9px}.rd-b .hero-body{left:6%;right:6%;top:18%;max-width:none}.rd-b .hero h1{font-size:clamp(54px,14vw,84px)}.rd-b .hero h1 i{margin-left:.35em}.rd-b .hero-body p{font-size:20px;letter-spacing:0;line-height:1.5}.rd-b .hero-body .overline{font-size:9px;letter-spacing:.12em}.rd-b .hero-meta{left:6%;right:6%}.rd-b .hero-meta span:last-child{display:none}.rd-a .hero h1{font-size:clamp(49px,13vw,70px)}.rd-a .hero-line{font-size:21px;letter-spacing:0;line-height:1.5}.rd-a .hero-bottom span:last-child{display:none}.rd-wide .rd-image img{max-height:450px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<a class="skip-link" href="#overview">Skip to portfolio</a>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Windwheel Journey, back to top"><span class="brand-mark" aria-hidden="true">✳</span><span>Windwheel Journey<small>GAME DESIGN PORTFOLIO</small></span></a>
+  <nav aria-label="Sections"><a href="#overview">Overview</a><a href="#movement">Movement</a><a href="#world">World</a><a href="#levels">Levels</a><a href="#process">Process</a></nav>
+  <div class="site-links"><a href="../../index.html?lang=en">← Home</a><a class="case-lang" href="index_zh.html" lang="zh-CN" hreflang="zh-CN">中文</a></div>
+</header>
+<main>
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <img class="hero-image" src="media-81b18ced207b.jpg" alt="A classical city rises between desert dunes and the coast, with a temple above it" fetchpriority="high" width="2000" height="1039">
+    <div class="hero-shade"></div>
+    <div class="hero-content"><span class="eyebrow light">A JOURNEY OF CHOICE</span><h1 id="hero-title">Windwheel<br>Journey</h1><p class="hero-line">I wanted choosing a path<br>to become something you do.</p><p class="hero-description">Transformable wheelchair · layered city · action adventure</p><a class="hero-link" href="#overview">Explore the project <span>↓</span></a></div>
+    <div class="hero-bottom"><span>THIRD-PERSON ACTION ADVENTURE</span><span>UNREAL ENGINE 5 / SOLO PROJECT</span><span>01 — FIRST SIGHT OF THE CITY</span></div>
+  </section>
 
-/* Keep each original portfolio mode image beside its matching mechanism. */
-@media(max-width:850px){
-  .rd-mechanic-grid>*:nth-child(1){order:1}
-  .rd-mechanic-grid>*:nth-child(2){order:2}
-  .rd-mechanic-grid>*:nth-child(3){order:4}
-  .rd-mechanic-grid>*:nth-child(4){order:3}
-  .rd-mechanic-grid>*:nth-child(5){order:5}
-  .rd-mechanic-grid>*:nth-child(6){order:6}
-}
-</style><style>
-.dsh-back-home{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-block;padding:10px 15px;border-radius:999px;background:#263a37;color:#fff8e9;font:600 12px/1 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:.02em;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.22)}
-.dsh-back-home b{display:none}
-@media(max-width:1024px){.dsh-back-home b{display:inline;font-weight:inherit}}
-.dsh-back-home:hover{background:#976d35;color:#fff}
-@media(max-width:1024px){
-  .dsh-back-home{top:6px;bottom:auto;right:5%;padding:9px 12px;font-size:11px;box-shadow:none}
-  .dsh-back-home span{display:none}
-  .rd-variant .site-header .brand{width:fit-content}
-  .rd-variant .site-header nav{gap:5px;padding-top:10px}
-}
-@media(min-width:621px) and (max-width:1024px){
-  .rd-variant .site-header{display:block;height:88px;padding:9px 5%}
-  .rd-variant .site-header .brand small,.rd-variant .header-note{display:none}
-  .rd-variant .site-header .brand-mark{font-size:26px}
-  .rd-variant .site-header nav{justify-content:space-between;font-size:12px}
-  .dsh-back-home{top:9px}
-}
-@media(max-width:355px){
-  .rd-variant .site-header .brand{font-size:15px;gap:5px}
-  .rd-variant .site-header nav{letter-spacing:0;gap:4px}
-  .dsh-back-home{padding-inline:9px}
-}
-@media print{.dsh-back-home{display:none!important}}
-</style><style>
-.hk-route{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1.08fr));gap:clamp(16px,2.2vw,36px);align-items:start;margin:28px 0 0}
-.hk-note{align-self:center}
-.hk-note h3{font-size:clamp(23px,2.15vw,34px);line-height:1.2;letter-spacing:-.02em;margin:12px 0 18px;text-wrap:balance}
-.hk-note p{font-size:16px;color:var(--rd-copy);line-height:1.7;margin:0}
-.hk-route .rd-image{background:none}
-.hk-route .rd-image img{width:100%;height:auto;max-height:none;object-fit:contain}
-.hk-route figcaption{font-size:13px;letter-spacing:0;overflow-wrap:anywhere}
-.hk-route figcaption a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.hk-route figcaption a:hover{color:#8d6022}
-@media(max-width:950px){.hk-route{grid-template-columns:repeat(2,minmax(0,1fr))}.hk-note{grid-column:1/-1}.hk-note h3{margin:8px 0}}
-@media(max-width:560px){.hk-route{grid-template-columns:minmax(0,1fr);gap:22px}.hk-route figure{max-width:377px;margin:auto}}
-</style><style>
-#exploration [hidden]{display:none!important}
-#exploration>.rd-heading{margin-bottom:clamp(22px,3vw,40px)}
-#exploration>.rd-heading h2{font-size:clamp(36px,4.1vw,67px);line-height:1.1;text-wrap:balance}
-.ex-view{display:grid;grid-template-columns:1.42fr 1fr;gap:5%;align-items:stretch}
-.ex-stage{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 51% 43%,#476258,#223d39 72%,#1c3432);min-height:clamp(430px,36vw,570px)}
-.ex-stage:before,.ex-stage:after{content:"";position:absolute;pointer-events:none}
-.ex-stage:before{inset:0;background-image:linear-gradient(#efdfb70c 1px,transparent 1px),linear-gradient(90deg,#efdfb70c 1px,transparent 1px);background-size:44px 44px;background-position:center}
-.ex-stage:after{left:50%;top:48%;width:64%;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #e2d2a338;border-radius:50%;box-shadow:0 0 0 30px #e2d2a308,0 0 0 31px #e2d2a314;z-index:-1}
-.ex-stage figure{position:absolute;inset:0}
-.ex-stage .rd-image{height:100%;background:none;position:relative;padding:12px 10px 30px}
-.ex-stage .rd-image:before{content:"";position:absolute;bottom:10%;left:18%;width:64%;height:11%;background:radial-gradient(ellipse,#0712109c,transparent 70%);filter:blur(7px)}
-.ex-stage .rd-image:after{content:"＋";position:absolute;bottom:16px;right:18px;border:1px solid #ffffff59;border-radius:50%;font:18px/30px var(--sans);width:30px;color:#fff}
-.ex-stage .rd-image img{height:100%;position:relative;object-fit:contain;max-height:none}
-.ex-stage .ex-engine .rd-image{padding:0 0 52px;background:#213b36}
-.ex-stage .ex-engine img{object-fit:cover}
-.ex-stage .rd-figure figcaption{position:absolute;left:4%;bottom:20px;pointer-events:none;color:#eef0df;font:500 11px/1.4 var(--sans);letter-spacing:.06em;padding:0}
-.ex-stage figcaption span{font:12px Georgia,serif;color:#efd09b;letter-spacing:.1em;border-right:1px solid #ffffff44;margin-right:12px;padding-right:12px}
-.ex-info{display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,2.3vw,38px);min-width:0}
-.ex-switch{display:flex;align-items:stretch;gap:0;border-bottom:1px solid var(--line)}
-.ex-switch button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:#565f52;font:500 14px/1.4 var(--sans);flex:1;cursor:pointer;padding:13px 6px;white-space:nowrap}
-.ex-switch button[aria-pressed=true]{border-bottom-color:var(--gold);color:#89591f;font-weight:700}
-.ex-switch button:hover{background:#98702d0a;color:#754815}
-#exploration button:focus-visible,#exploration summary:focus-visible{outline:3px solid #b58746;outline-offset:-3px}
-.ex-view h3,.ex-forms h3,.ex-forms h4{font-family:var(--serif);font-weight:400;line-height:1.25;color:var(--ink)}
-.ex-view h3,.ex-forms h3{font-size:clamp(26px,2.4vw,39px);margin:0 0 13px;text-wrap:balance}
-.ex-view p,.ex-forms p,.ex-ideas p{color:#596255;font-size:15px;line-height:1.82;margin:0}
-.ex-copy{min-height:10em}
-.ex-origin{display:grid;grid-template-columns:27% 1fr;gap:6%;align-items:center;border-top:1px solid var(--line);padding-top:24px}
-.ex-origin .rd-image,.ex-form-pic .rd-image{background:transparent;mix-blend-mode:multiply}
-.ex-origin .rd-image img{max-height:165px}
-.ex-origin.rd-figure figcaption{padding:0;font-size:13px;line-height:1.75;letter-spacing:0;color:#596255}
-.ex-origin b{display:block;font:500 19px/1.4 var(--serif);color:var(--ink);margin-bottom:6px}
-.ex-origin small{display:block;margin-top:7px;color:#855c27;font-size:11px}
-#exploration .ex-credit{color:#677060;margin:16px 0 0;font-size:12px;line-height:1.75}
-.ex-forms{margin-top:clamp(45px,5vw,80px)}
-.ex-intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}
-.ex-intro h3{margin:12px 0 0}
-.ex-intro button{padding:11px 18px}
-.ex-lineup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.8%}
-.ex-form-pic{background:#ede9de}
-.ex-form-pic img,.ex-form-pic .rd-image img{width:100%;height:auto;aspect-ratio:1.48;object-fit:contain}
-.ex-form-pic.ex-study .rd-image img{padding:5%}
-.ex-lineup h4{font-size:25px;margin:18px 0 8px;display:flex;align-items:center;gap:12px}
-.ex-lineup h4 i{font:italic 17px Georgia,serif;color:var(--gold)}
-.ex-lineup p{font-size:14px}
-.ex-ideas{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:45px}
-.ex-ideas summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font:500 clamp(17px,1.5vw,24px)/1.5 var(--serif);gap:15px}
-.ex-ideas summary::-webkit-details-marker{display:none}
-.ex-ideas summary:after{content:"+";font:26px Georgia;color:var(--gold)}
-.ex-ideas[open] summary:after{content:"−"}
-.ex-ideas p{margin:15px 0 22px;max-width:82ch}
-@media(max-width:1100px){.ex-view{grid-template-columns:1.1fr 1fr;gap:4%}.ex-switch button{font-size:13px}.ex-info{gap:18px}.ex-origin{padding-top:17px}.ex-copy{min-height:0}}
-@media(max-width:850px){
- .ex-view{grid-template-columns:1fr;gap:8px}
- .ex-stage{min-height:0;aspect-ratio:1.45}
- .ex-switch button{font-size:14px}
- .ex-info{gap:22px}.ex-origin{grid-template-columns:minmax(85px,19%) 1fr;gap:4%}
- .ex-copy{min-height:0}.ex-origin .rd-image img{max-height:135px}
- .ex-forms p{font-size:13px}
-}
-@media(max-width:620px){
- #exploration>.section-top{font-size:11px;gap:12px;margin-bottom:30px}
- #exploration>.rd-heading h2{font-size:34px}
- #exploration{padding-top:30px}
- .ex-stage{aspect-ratio:1/1.02}
- .ex-stage .rd-image{padding:6px 3px 34px}
- .ex-stage .rd-image:after{right:12px;bottom:10px;font-size:16px;width:26px;line-height:26px}
- .ex-stage .rd-figure figcaption{font-size:10px;bottom:16px}
- .ex-stage .rd-image:before{bottom:12%}
- .ex-stage .ex-engine img{object-fit:cover}
- .ex-info{gap:18px}.ex-switch button{font-size:13px;padding:11px 3px}
- .ex-view p,.ex-forms p,.ex-ideas p{font-size:14px;line-height:1.75}
- .ex-intro{display:block;margin-bottom:16px}
- .ex-forms .ex-intro{position:sticky;top:82px;z-index:2;background:var(--paper);padding-top:10px}
- .ex-intro .ex-switch{margin-top:14px}
- .ex-lineup{grid-template-columns:1fr;gap:30px}
- .ex-lineup h4{font-size:22px;margin-top:10px}
- .ex-lineup figcaption{padding-top:6px}
-}
-@media(max-width:360px){.ex-switch button{font-size:11px}.ex-origin{grid-template-columns:25% 1fr}.ex-stage .rd-figure figcaption{letter-spacing:0}}
-@media print{
- .ex-stage{min-height:300px;print-color-adjust:exact}.ex-switch,.ex-stage .rd-image:after{display:none}
- .ex-view,.ex-lineup article,.ex-origin,.ex-intro{break-inside:avoid}
-}
-</style><style id="gm-style">
-#mechanics [hidden]{display:none!important}
-#mechanics .rd-heading{margin-bottom:clamp(22px,2.6vw,36px)}
-#mechanics .rd-heading h2{font-size:clamp(36px,4.1vw,67px);line-height:1.1;text-wrap:balance}
-#mechanics kbd{display:inline-block;font:600 11px/1.5 var(--sans);color:#4b5549;background:#fbf8f1;border:1px solid #d6cfbf;border-bottom-color:#bdb29d;border-radius:3px;padding:1px 6px;white-space:nowrap;vertical-align:baseline}
-.gm-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));border-top:1px solid var(--rd-line);border-left:1px solid var(--rd-line);margin:0 0 clamp(30px,3.4vw,48px)}
-.gm-controls>div{display:flex;flex-direction:column;gap:6px;min-width:0;padding:14px 16px;border-right:1px solid var(--rd-line);border-bottom:1px solid var(--rd-line)}
-.gm-controls dt{font:600 10px/1.4 var(--sans);letter-spacing:.16em;color:var(--rd-accent);text-transform:uppercase}
-.gm-controls dd{margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:12px;line-height:1.6;color:var(--rd-copy)}
-.gm-controls dd>span{color:#a89f8d}
+  <section class="overview section-shell" id="overview">
+    <div class="section-top"><span class="eyebrow">PROJECT OVERVIEW</span><span class="folio">01 / THE IDEA</span></div>
+    <div class="overview-grid"><h2>Make the choice of a route<br><em>the adventure itself.</em></h2><div class="intro-copy"><p class="lead">I wanted movement in a wheelchair to feel light, free, and directed by the person using it.</p><p>I built a third-person action-adventure prototype around a transformable wheelchair. The player reads the terrain, chooses a movement form, and crosses broken walls and changes in height. Character, machine, and city routes all support that experience.</p><p>This portfolio follows how I turned observations of real routes into movement and level decisions, then checked those decisions in-engine.</p></div></div>
+    <dl class="project-facts"><div><dt>PROJECT</dt><dd>Solo development</dd></div><div><dt>STAGE</dt><dd>Playable prototype <small>/ In development</small></dd></div><div><dt>ENGINE</dt><dd>Unreal Engine 5</dd></div><div><dt>FOCUS</dt><dd>Movement · levels · environment</dd></div></dl>
+    <div class="reading-note"><span class="small-label">HOW TO READ THIS</span><p>What I observed → the design choice I made → how I tested it.</p><a href="#levels">Go to level design ↗</a></div>
+  <figure class="demo"><iframe src="https://www.youtube-nocookie.com/embed/DJGUFtPr_eE?rel=0&amp;hl=en" title="Windwheel Journey — Project video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><figcaption><a href="https://youtu.be/DJGUFtPr_eE" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption></figure>
+  </section>
 
-.gm-view{display:grid;grid-template-columns:1.42fr 1fr;gap:5%;align-items:stretch}
-.gm-stage{position:relative;isolation:isolate;overflow:hidden;background:#1b2f2c;min-height:clamp(340px,31vw,500px)}
-.gm-stage figure{position:absolute;inset:0}
-.gm-shot{display:block;position:relative;width:100%;height:100%;border:0;padding:0;background:none;cursor:zoom-in;overflow:hidden}
-.gm-shot img{display:block;width:100%;height:100%;object-fit:cover}
-.gm-shot::after{content:"＋";position:absolute;bottom:16px;right:18px;z-index:2;border:1px solid #ffffff59;border-radius:50%;font:18px/30px var(--sans);width:30px;height:30px;text-align:center;color:#fff;background:#00000026;pointer-events:none}
-.gm-caption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:46px 4% 18px;color:#f4f2e7;font:500 11px/1.4 var(--sans);letter-spacing:.05em;background:linear-gradient(0deg,#0d1917d9,transparent);pointer-events:none}
-.gm-caption span{font:12px Georgia,serif;color:#efd09b;letter-spacing:.1em;border-right:1px solid #ffffff44;margin-right:12px;padding-right:12px}
+  <section class="origin section-shell" id="intent">
+    <div class="section-top"><span class="eyebrow">DESIGN INTENT</span><span class="folio">02 / WHY I MADE IT</span></div>
+    <div class="split-heading"><h2>Turn a decision<br>into an action.</h2><p>My starting question was whether a journey remains possible when parts of its route break. During a visit to Hong Kong, I noticed how lifts, footbridges, and elevated walkways connect different heights. I began to ask how a player might find their own way through a city whose links had been damaged.</p></div>
+    <div class="intent-grid"><article><span class="index">01</span><h3>Observe real routes</h3><p>The joins between lifts, bridges, and walkways determine whether the whole trip remains accessible. I made continuity the city's core spatial question.</p></article><article><span class="index">02</span><h3>Give movement a purpose</h3><p>I kept the seated posture and chair structure, then assigned sled travel, wall sliding, and gliding distinct terrain problems to solve.</p></article><article><span class="index">03</span><h3>Give players agency</h3><p>I place an obstacle between the player and a visible destination. The goal is clear; deciding how to reach it becomes the player's action.</p></article></div>
+    <blockquote>I want the player to have<br><span>the power to choose a route.</span></blockquote>
+  </section>
 
-.gm-info{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(18px,2vw,30px);min-width:0}
-.gm-switch{display:flex;border-bottom:1px solid var(--rd-line)}
-.gm-switch button{flex:1;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:#565f52;font:500 14px/1.4 var(--sans);padding:12px 6px;white-space:nowrap}
-.gm-switch button[aria-pressed=true]{border-bottom-color:var(--gold);color:#89591f;font-weight:700}
-.gm-switch button:hover{background:#98702d0a;color:#754815}
-#mechanics button:focus-visible,#mechanics summary:focus-visible{outline:3px solid #b58746;outline-offset:-3px}
-.gm-status{display:inline-block;color:var(--rd-accent);font:600 10px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase}
-.gm-copy h3,.gm-wall-info h3,.gm-wall-pair h4{font-family:var(--serif);font-weight:400;line-height:1.2;color:var(--ink);margin:0}
-.gm-copy h3{font-size:clamp(28px,2.6vw,40px);margin:12px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.gm-copy h3 small{font:italic 15px Georgia,serif;color:var(--gold);letter-spacing:.02em}
-.gm-copy>p{font-size:15px;line-height:1.82;color:#596255;margin:0}
-.gm-facts{margin:18px 0 0;border-top:1px solid var(--rd-line)}
-.gm-facts>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rd-line)}
-.gm-facts dt{font:600 10px/1.9 var(--sans);letter-spacing:.14em;color:var(--rd-accent);text-transform:uppercase}
-.gm-facts dd{margin:0;font-size:13px;line-height:1.75;color:#596255}
+  <section class="movement section-shell" id="movement">
+    <div class="section-top"><span class="eyebrow">MOVEMENT SYSTEM</span><span class="folio">03 / CORE INTERACTION</span></div>
+    <div class="split-heading"><h2>One route.<br><em>More than one way through.</em></h2><div><p>I matched each form to a terrain condition. If one action solved every obstacle, reading the environment would lose its purpose. The forms below show my intended uses and the visual evidence behind them.</p><div class="loop"><span>READ TERRAIN</span><b>→</b><span>CHOOSE A FORM</span><b>→</b><span>MOVE FORWARD</span></div></div></div>
+    <div class="strip-title">UI CONCEPTS</div>
+    <div class="movement-tabs" role="tablist" aria-label="Wheelchair movement forms"><button role="tab" id="tab-explore" aria-controls="movement-panel" aria-selected="true" data-mode="explore"><span>01</span>Explore<small>GROUNDED</small></button><button role="tab" id="tab-sled" aria-controls="movement-panel" aria-selected="false" tabindex="-1" data-mode="sled"><span>02</span>Sled<small>SAND</small></button><button role="tab" id="tab-wall" aria-controls="movement-panel" aria-selected="false" tabindex="-1" data-mode="wall"><span>03</span>Wall slide<small>VERTICAL</small></button><button role="tab" id="tab-glide" aria-controls="movement-panel" aria-selected="false" tabindex="-1" data-mode="glide"><span>04</span>Glide<small>AIR</small></button></div>
+    <div class="movement-panel" id="movement-panel" role="tabpanel" aria-labelledby="tab-explore" tabindex="0"><button class="image-button movement-image" data-zoom aria-label="Enlarge exploration concept image"><img id="movement-img" src="media-e3382b0d51a4.png" alt="English UI concept: the wheelchair approaches the city gate" loading="lazy" width="1672" height="940"><span class="zoom-label">VIEW IMAGE ↗</span></button><div class="movement-caption" aria-live="polite"><span class="small-label" id="movement-category">CITY GATE / STARTING POINT</span><h3 id="movement-title">Show the goal, then ask for a route.</h3><p id="movement-description">I put the temple in the player's sightline and used the broken entrance to pose the first question: the destination is visible, but reaching it requires judgment. This UI image is a concept mock-up based on an in-engine screenshot.</p><div class="terrain"><span>TERRAIN</span><strong id="movement-terrain">Gate and ground-level paths</strong></div></div></div>
+  <div class="strip-title">UE5 IN-ENGINE CAPTURES</div><div class="shot-grid"><figure><button type="button" class="image-button" data-zoom aria-label="Oedipus in the StepLeg wheelchair in the UE5 city scene"><img loading="lazy" src="mechanics/stepleg.webp" alt="Oedipus in the StepLeg wheelchair in the UE5 city scene"></button><figcaption>StepLeg</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="Sled form moving across sand in a UE5 in-engine capture"><img loading="lazy" src="mechanics/sled.webp" alt="Sled form moving across sand in a UE5 in-engine capture"></button><figcaption>Sled</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="StepLeg sliding along a wall"><img loading="lazy" src="mechanics/wallslide.webp" alt="StepLeg sliding along a wall"></button><figcaption>Wall slide</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="Glide form descending over the city in a UE5 in-engine capture"><img loading="lazy" src="mechanics/glide.webp" alt="Glide form descending over the city in a UE5 in-engine capture"></button><figcaption>Glide</figcaption></figure></div>
+  </section>
 
-.gm-wall{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:start;margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--rd-line);padding-top:clamp(30px,3.4vw,46px)}
-.gm-wall-fig .gm-shot{height:auto}
-.gm-wall-fig .gm-shot img{height:auto}
-.gm-wall-fig figcaption{font-size:11px;line-height:1.6;color:var(--rd-copy);padding:10px 0 0;letter-spacing:.03em}
-.gm-wall-fig figcaption span{color:var(--rd-accent);font:600 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-right:8px}
-.gm-wall-info h3{font-size:clamp(30px,3vw,48px);margin:12px 0 12px}
-.gm-wall-info h3 em{font-style:normal;color:var(--rd-accent);margin-inline:.15em}
-.gm-wall-lede{font-size:15px;line-height:1.8;color:#596255;margin:0}
-.gm-wall-pair{margin:20px 0 0;border-top:1px solid var(--rd-line)}
-.gm-wall-pair article{padding:16px 0;border-bottom:1px solid var(--rd-line)}
-.gm-wall-pair article:last-child{border-bottom:0;padding-bottom:0}
-.gm-wall-pair h4{font-size:22px;margin:9px 0 9px;line-height:1.3}
-.gm-wall-pair h4 small{display:block;font:11px/1.6 var(--sans);color:#855c27;letter-spacing:.03em;margin-top:4px}
-.gm-wall-pair p{font-size:13px;line-height:1.8;color:#596255;margin:0}
-.gm-wall-note{font-size:12px;line-height:1.75;color:#677060;margin:14px 0 0}
+  <section class="world section-shell" id="world">
+    <div class="section-top"><span class="eyebrow">WORLD & SPATIAL DESIGN</span><span class="folio">04 / THE CITY</span></div>
+    <div class="split-heading"><h2>Make changes in height<br><em>routes worth exploring.</em></h2><p>I drew on the layered Acropolis to make the temple a visible destination. I then translated the lifts and elevated links I observed into vertical routes through the city.</p></div>
+    <figure class="world-main"><button class="image-button" data-zoom aria-label="Enlarge city layout"><img src="media-d6f6b0f7c3e1.svg" alt="Annotated city layout: entrance gate, district, and temple hall" width="1822" height="1025" loading="lazy"><span class="zoom-label">VIEW LAYOUT ↗</span></button><figcaption><span>01 / EXTERIOR CITY LAYOUT</span><span>Entrance gate → district → temple hall</span></figcaption></figure>
+    <div class="spatial-notes"><article><span class="index">I.</span><h3>A visible destination</h3><p>The temple sits in the entrance sightline so players have a direction before searching for a traversable route.</p></article><article><span class="index">II.</span><h3>Continuous circulation</h3><p>Walkways and lifts connect higher ground. Broken links give the wheelchair's movement forms a spatial reason to exist.</p></article><article><span class="index">III.</span><h3>A route below</h3><p>I planned an ash-covered lower city as a later level, turning the earlier climb into a descent.</p></article></div>
+    <details class="research"><summary><span><b>Spatial research and references</b><small>ARCHITECTURE / HONG KONG / CONCEPT STRUCTURE</small></span><span class="details-symbol">＋</span></summary><div class="research-grid"><figure><button class="image-button" data-zoom aria-label="Enlarge Acropolis reference"><img src="media-6d62d2cd67cb.jpg" alt="Acropolis architectural reference" loading="lazy"></button><figcaption>Architectural reference · layered city and elevated temple</figcaption></figure><figure class="hk-photo"><button type="button" class="image-button" data-zoom aria-label="Lift entrance on a Hong Kong footbridge"><img src="hk-lift.png" alt="Lift entrance on a Hong Kong footbridge" loading="lazy"></button><figcaption>Photo · 普桑 / Xiaohongshu<br><a href="https://www.xiaohongshu.com/discovery/item/686e18340000000012021088" target="_blank" rel="noopener noreferrer">Footbridge lift in Hong Kong ↗</a></figcaption></figure><figure class="hk-photo"><button type="button" class="image-button" data-zoom aria-label="Covered walkways, footbridges and stairs in Hong Kong"><img src="hk-walkways.png" alt="Covered walkways, footbridges and stairs in Hong Kong" loading="lazy"></button><figcaption>Photo · Violaノ行走日記 / Xiaohongshu<br><a href="https://www.xiaohongshu.com/discovery/item/696ce11b000000000e00e848" target="_blank" rel="noopener noreferrer">Hong Kong’s elevated walkway network ↗</a></figcaption></figure><figure><button class="image-button" data-zoom aria-label="Enlarge city cross-section concept"><img src="media-038b693556d3.svg" alt="English city cross-section showing above- and below-ash routes" loading="lazy"></button><figcaption>Concept study · a buried lower city, not a playable scene</figcaption></figure></div><p class="source-note">Architectural form and color references in the original project also include Odyssey and Dune.</p></details>
+  </section>
 
-@media(max-width:1100px){
-  .gm-view{grid-template-columns:1.1fr 1fr;gap:4%}
-  .gm-switch button{font-size:13px}
-  .gm-copy>p,.gm-wall-lede{font-size:14px}
-  .gm-copy h3{font-size:32px}
-}
-@media(max-width:850px){
-  .gm-view{grid-template-columns:1fr;gap:14px}
-  .gm-stage{min-height:0;aspect-ratio:16/9}
-  .gm-switch button{font-size:14px}
-  .gm-wall{grid-template-columns:1fr;gap:22px}
-  .gm-wall-info h3{font-size:38px}
-}
-@media(max-width:900px){
-  .gm-controls>div{padding:12px 10px}
-  .gm-controls dd{gap:4px}
-  #mechanics kbd{padding:1px 5px}
-}
-@media(max-width:620px){
-  #mechanics>.section-top{font-size:11px;gap:12px;margin-bottom:30px}
-  #mechanics .rd-heading h2{font-size:34px}
-  .gm-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .gm-controls>div{padding:12px 10px}
-  .gm-stage{aspect-ratio:16/10}
-  .gm-shot::after{right:12px;bottom:12px;font-size:16px;width:26px;height:26px;line-height:26px}
-  .gm-caption{font-size:10px;padding:38px 4% 14px}
-  .gm-switch button{font-size:13px;padding:11px 3px}
-  .gm-copy h3{font-size:28px}
-  .gm-copy>p,.gm-wall-lede{font-size:14px;line-height:1.75}
-  .gm-facts>div{grid-template-columns:62px minmax(0,1fr);gap:10px}
-  .gm-facts dd{font-size:13px}
-  .gm-wall-info h3{font-size:32px}
-  .gm-wall-pair h4{font-size:21px}
-}
-@media(max-width:360px){
-  .gm-switch button{font-size:12px}
-  .gm-shot::after{display:none}
-}
-@media print{
-  .gm-switch{display:none}
-  .gm-stage{min-height:260px;print-color-adjust:exact}
-  .gm-shot::after{display:none}
-  .gm-view,.gm-wall,.gm-controls{break-inside:avoid}
-}
-</style><style id="wj-story-style">
-.wj-story{padding:clamp(44px,5vw,76px) max(6%,calc((100vw - 1260px)/2));background:var(--paper);color:var(--ink);scroll-margin-top:65px}
-.wj-story .rd-heading{grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);align-items:start;gap:6%;margin:0}
-.wj-story .rd-heading h2{font-size:clamp(30px,3.2vw,48px);margin-top:8px}
-.wj-story-copy{max-width:46rem}
-.wj-story .wj-story-copy p{font-size:clamp(16px,1.18vw,18px);line-height:1.9;margin:0;color:var(--ink);text-wrap:pretty}
-.wj-story .wj-story-copy p+p{margin-top:.8em}
-html[lang^="en"] .wj-story .wj-story-copy p{line-height:1.7}
-@media(max-width:760px){.wj-story .rd-heading{grid-template-columns:1fr;gap:20px}.wj-story .wj-story-copy p{line-height:1.78}}
-@media print{.wj-story{break-inside:avoid;break-before:page;padding:9mm 10mm 3mm}.wj-story+#overview{page-break-before:auto;break-before:auto;padding-top:6mm}.wj-story .wj-story-copy p{font-size:10pt;line-height:1.5}}
-</style><style>
-.site-header .case-lang{flex:none;display:inline-block;font:600 13px/1.25 "Segoe UI","Microsoft YaHei",sans-serif;color:#263a37;padding:7px 12px;border-radius:24px;border:1px solid currentColor;text-decoration:none}
-.site-header .case-lang:hover,.site-header .case-lang:focus-visible{background:#263a37;color:#fff8e9}
-@media(max-width:1024px){.site-header .case-lang{position:absolute;top:6px;right:calc(5% + 66px);font-size:12px;padding:6px 10px}}
-@media(max-width:400px){.rd-variant .site-header .brand-mark{display:none}.rd-variant .site-header .brand{font-size:14px}.site-header .case-lang{right:calc(5% + 62px);padding:6px 8px}}
-.dsh-back-home b{display:none}
-@media(max-width:1024px){.dsh-back-home b{display:inline;font-weight:inherit}.dsh-back-home{box-sizing:border-box;width:62px;padding-inline:4px;text-align:center}.site-header .case-lang{right:calc(5% + 70px)}}
-@media print{.site-header .case-lang{display:none}}
-</style></head><body class="rd-variant rd-a">
-<a class="dsh-back-home" href="../../index.html?lang=en">← <span>Back to Chen Yang's site</span><b>Home</b></a><a class="skip-link" href="#story">Skip to portfolio</a><header class="site-header"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✳</span><span>Windwheel Journey<small>GAME DESIGN PORTFOLIO</small></span></a><nav aria-label="Sections"><a href="#overview">Overview</a><a href="#exploration">Exploration</a><a href="#mechanics">Mechanics</a><a href="#iteration">Iteration</a><a href="#levels">Level Design</a><a href="#reflection">Reflection</a></nav><a class="case-lang" href="index_zh.html" lang="zh-CN" hreflang="zh-CN">中文</a></header><main><section class="hero" id="top"><img class="hero-image" src="media-81b18ced207b.jpg" alt="City and temple in an in-engine scene"><div class="hero-shade"></div><div class="hero-content"><span class="eyebrow light">GAME DESIGN · INTERACTIVE SYSTEMS · SPATIAL EXPERIENCE</span><h1 id="hero-title">Windwheel<br>Journey</h1><p class="hero-line">The temple rises above the city walls.<br>Would you go around or glide across?</p><p class="hero-description">03　/　GAME DESIGN CASE STUDY · 2026</p><a class="hero-link" href="#story">Explore the case <span>↓</span></a></div><div class="hero-bottom"><span>INDEPENDENT GAME DESIGN / 2026</span><span>UNREAL ENGINE 5 / SOLO PROJECT</span><span>01 — 06</span></div></section><div class="wj-story" id="story" role="region" aria-labelledby="wj-story-title"><div class="rd-heading"><div><span class="rd-kicker">WINDWHEEL JOURNEY</span><h2 id="wj-story-title">Story</h2></div><div class="wj-story-copy"><p>Hoping to defy a prophecy, Oedipus’s father pierced his infant son’s feet and abandoned him outside the city.</p><p>Hephaestus, a mechanic, took Oedipus in and raised him in his workshop on the outskirts of the city. As the boy grew, Hephaestus kept adapting the wheelchair he had built for him.</p><p>Years later, when Hephaestus is taken captive among the ruins, Oedipus sets out in that same wheelchair to find him, venturing deep into a city buried in ash.</p></div></div></div><section class="rd-section section-shell" id="overview"><div class="section-top"><span>01 / PROJECT OVERVIEW</span><span>Project overview</span></div><div class="rd-heading"><div><span class="rd-kicker">PROJECT OVERVIEW</span><h2>How the wheelchair changes the route</h2></div><p>Players can switch between three wheelchair chassis to suit the terrain. Wheeled legs carry Oedipus along the streets, runners let him speed across open ground, and four wings let him glide from a ledge. I built the city in UE5 to explore where players might decide to switch forms.</p></div><div class="rd-facts"><div><b>FORMAT</b><span>Third-person game design and interactive prototyping</span></div><div><b>ROLE</b><span>Solo project. I designed the movement rules and routes, assembled the models and tested the prototype.</span></div><div><b>TOOLS</b><span>UE 5.8 Blueprints and Enhanced Input · Blender · AI-assisted production tools</span></div><div><b>STAGE</b><span>Prototype in development. I’ve built the city greybox and workshop scene and am refining the movement controls.</span></div></div></section><section class="rd-section section-shell" id="exploration">
-<div class="section-top"><span>02 / DESIGN EXPLORATION</span><span>Character & wheelchair design</span></div>
-<div class="rd-heading"><div><span class="rd-kicker">OEDIPUS &amp; THE WHEELCHAIR</span><h2>Fitting the rider to three chassis</h2></div><p>I wanted Oedipus to stay in the same seated pose as the chassis changed. I fixed the position of his hands and feet, then checked the seat height on each model.</p></div>
-<div class="ex-view" data-ex-group>
-<div class="ex-stage">
-<figure class="rd-figure ex-assembly" data-ex-pane="0"><button type="button" class="rd-image" data-zoom aria-label="Enlarge · Oedipus seated on the StepLeg chassis"><img src="exploration/assembly.webp" loading="lazy" decoding="async" alt="Oedipus seated on the StepLeg chassis"></button><figcaption><span>01 / 04</span> Project model · Blender render</figcaption></figure><figure class="rd-figure ex-rider" data-ex-pane="1" hidden><button type="button" class="rd-image" data-zoom aria-label="Enlarge · The seated pose with the chassis hidden"><img src="exploration/rider.webp" loading="lazy" decoding="async" alt="The seated pose with the chassis hidden"></button><figcaption><span>02 / 04</span> Project model · Blender render</figcaption></figure><figure class="rd-figure ex-chassis" data-ex-pane="2" hidden><button type="button" class="rd-image" data-zoom aria-label="Enlarge · Backrest, armrests, joystick and four wheeled legs"><img src="exploration/chassis.webp" loading="lazy" decoding="async" alt="Backrest, armrests, joystick and four wheeled legs"></button><figcaption><span>03 / 04</span> Project model · Blender render</figcaption></figure><figure class="rd-figure ex-engine" data-ex-pane="3" hidden><button type="button" class="rd-image" data-zoom aria-label="Enlarge · Oedipus and StepLeg in the UE5 city scene"><img src="exploration/engine.webp" loading="lazy" decoding="async" alt="Oedipus and StepLeg in the UE5 city scene"></button><figcaption><span>04 / 04</span> UE5 capture</figcaption></figure>
-</div>
-<div class="ex-info">
-<div class="ex-switch" role="group" aria-label="Rider and wheelchair views"><button type="button" data-ex-choice="0" aria-pressed="true">Assembly</button><button type="button" data-ex-choice="1" aria-pressed="false">Rider</button><button type="button" data-ex-choice="2" aria-pressed="false">Chassis</button><button type="button" data-ex-choice="3" aria-pressed="false">UE5</button></div>
-<div class="ex-copy" aria-live="polite"><div data-ex-pane="0"><h3>Reach and clearance</h3><p>From a three-quarter view, I could check whether the rider could reach the joystick comfortably and whether his feet cleared the front wheels.</p></div><div data-ex-pane="1" hidden><h3>Importing the seated pose</h3><p>When I imported the animation into UE5, the bones moved 100 times too far. I corrected the scale in Blender and baked the seated pose into the model. The rider’s hands and feet stay in place, though he currently has no separate idle animation.</p></div><div data-ex-pane="2" hidden><h3>The seat attachment</h3><p>Each of the four legs ends in a wheel. In UE5, I attached the rider to a Seat socket so he moves with the StepLeg chassis. Sled and Glide still use individual fixed offsets.</p></div><div data-ex-pane="3" hidden><h3>Silhouette in the game camera</h3><p>At gameplay distance, the joystick almost disappears. I look at the outline of the rider against the seat back and the gaps between the four legs to judge how clearly the pose and wheel contact read.</p></div></div>
-<figure class="ex-origin rd-figure"><button type="button" class="rd-image" data-zoom aria-label="Enlarge · Early Oedipus concept with a red cloak and manual wheelchair"><img src="exploration/portrait.webp" loading="lazy" decoding="async" alt="Early Oedipus concept with a red cloak and manual wheelchair"></button><figcaption><b>Early character study</b>In the concept, a cloak hangs by the wheel rim. I left it off the seated model to expose the shoulders, arms and armrests.<small>AI-assisted concept</small></figcaption></figure>
-</div></div>
-<p class="ex-credit">Production · I used AI tools for concept art and base models. I worked on posing, scale and assembly in Blender, then set up rider attachment and form switching in UE5.</p>
-<div class="ex-forms" data-ex-group>
-<div class="ex-intro"><div><span class="rd-kicker">CHASSIS STUDIES</span><h3>One pose, three chassis</h3></div><div class="ex-switch" role="group" aria-label="Compare models and early concepts"><button type="button" data-ex-choice="0" aria-pressed="true">Models</button><button type="button" data-ex-choice="1" aria-pressed="false">Concepts</button></div></div>
-<div class="ex-lineup"><article><figure class="rd-figure"><div class="ex-form-pic" data-ex-pane="0"><button type="button" class="rd-image" data-zoom aria-label="Enlarge · StepLeg · Project model · Blender render"><img src="exploration/stepleg.webp" loading="lazy" decoding="async" alt="StepLeg · Project model · Blender render"></button></div><div class="ex-form-pic ex-study" data-ex-pane="1" hidden><button type="button" class="rd-image" data-zoom aria-label="Enlarge · StepLeg · AI-assisted concept"><img src="exploration/study0.webp" loading="lazy" decoding="async" alt="StepLeg · AI-assisted concept"></button></div><figcaption><span data-ex-pane="0">Project model · Blender render</span><span data-ex-pane="1" hidden>AI-assisted concept</span></figcaption></figure><h4><i>01</i>StepLeg</h4><p>Each jointed leg ends in a wheel. The concept uses red and gold, while the project model uses orange and white.</p></article><article><figure class="rd-figure"><div class="ex-form-pic" data-ex-pane="0"><button type="button" class="rd-image" data-zoom aria-label="Enlarge · Sled · Project model · Blender render"><img src="exploration/sled.webp" loading="lazy" decoding="async" alt="Sled · Project model · Blender render"></button></div><div class="ex-form-pic ex-study" data-ex-pane="1" hidden><button type="button" class="rd-image" data-zoom aria-label="Enlarge · Sled · AI-assisted concept"><img src="exploration/study1.webp" loading="lazy" decoding="async" alt="Sled · AI-assisted concept"></button></div><figcaption><span data-ex-pane="0">Project model · Blender render</span><span data-ex-pane="1" hidden>AI-assisted concept</span></figcaption></figure><h4><i>02</i>Sled</h4><p>Runners replace the wheels and keep the chassis low. The prototype moves faster on the ground. Steering still needs a playtest.</p></article><article><figure class="rd-figure"><div class="ex-form-pic" data-ex-pane="0"><button type="button" class="rd-image" data-zoom aria-label="Enlarge · Glide · Project model · Blender render"><img src="exploration/glide.webp" loading="lazy" decoding="async" alt="Glide · Project model · Blender render"></button></div><div class="ex-form-pic ex-study" data-ex-pane="1" hidden><button type="button" class="rd-image" data-zoom aria-label="Enlarge · Glide · AI-assisted concept"><img src="exploration/study2.webp" loading="lazy" decoding="async" alt="Glide · AI-assisted concept"></button></div><figcaption><span data-ex-pane="0">Project model · Blender render</span><span data-ex-pane="1" hidden>AI-assisted concept</span></figcaption></figure><h4><i>03</i>Glide</h4><p>The concept uses two circular rotors. The model has four open wings. In the prototype, Glide slows the rider’s descent.</p></article></div>
-</div>
-<p class="rd-decision"><b>PROTOTYPE SCOPE</b> Each of these three forms has its own model. Wall Run reuses the StepLeg model. So far, only state switching and locking work. I set aside an earlier climbing concept.</p>
-<details class="ex-ideas"><summary>Four early concepts</summary><p>I explored four ways to use the wheelchair. It could carry messages, repair roads, disarm devices or change form to suit the terrain. I chose the last idea because I wanted a broken wall or a sudden drop to make players pause and consider how to get across.</p><div class="rd-comparison"><div><b>A · Wheelchair mecha</b><span>Give the wheelchair four wheeled legs and let players switch forms as the terrain changes.</span></div><div><b>B · City courier</b><span>Connect districts through deliveries and patrols.</span></div><div><b>C · Track painter</b><span>Use wheel tracks to restore roads buried under ash.</span></div><div><b>D · Bomb disposal</b><span>Pivot the chair to line up a wheel hub with a device and disarm it.</span></div></div></details>
-<div class="hk-route"><div class="hk-note"><span class="rd-kicker">URBAN REFERENCE · HONG KONG</span><h3>Finding the way onto a footbridge</h3><p>In these photographs of Hong Kong, the footbridge stood out immediately. The lift was harder to find. That gave me a question to take back to my level. From behind the wheelchair, the temple is easy to spot. Is the way up just as clear?</p></div><figure class="rd-figure"><button type="button" class="rd-image" data-zoom aria-label="Lift entrance on a Hong Kong footbridge"><img src="hk-lift.png" alt="Lift entrance on a Hong Kong footbridge" loading="lazy"></button><figcaption>Photo · 普桑 / Xiaohongshu<br><a href="https://www.xiaohongshu.com/discovery/item/686e18340000000012021088" target="_blank" rel="noopener noreferrer">Footbridge lift in Hong Kong ↗</a></figcaption></figure><figure class="rd-figure"><button type="button" class="rd-image" data-zoom aria-label="Covered walkways, footbridges and stairs in Hong Kong"><img src="hk-walkways.png" alt="Covered walkways, footbridges and stairs in Hong Kong" loading="lazy"></button><figcaption>Photo · Violaノ行走日記 / Xiaohongshu<br><a href="https://www.xiaohongshu.com/discovery/item/696ce11b000000000e00e848" target="_blank" rel="noopener noreferrer">Hong Kong’s elevated walkway network ↗</a></figcaption></figure></div></section><section class="rd-section section-shell" id="mechanics">
-<div class="section-top"><span>03 / GAMEPLAY MECHANICS</span><span>Movement mechanics</span></div>
-<div class="rd-heading"><div><span class="rd-kicker">GAMEPLAY MECHANICS</span><h2>Controls and terrain for each chassis</h2></div><p>I made the sled twice as fast as StepLeg to give it an advantage on long, straight stretches. The results below come from UE5 scripts. I still need to test how the controls feel on a keyboard and mouse and on a controller.</p></div>
-<dl class="gm-controls"><div><dt>Move</dt><dd><kbd>WASD</kbd><span>/</span><kbd>Left stick</kbd></dd></div><div><dt>Look</dt><dd><kbd>Mouse</kbd><span>/</span><kbd>Right stick</kbd></dd></div><div><dt>Jump</dt><dd><kbd>Space</kbd><span>/</span><kbd>A</kbd></dd></div><div><dt>Boost</dt><dd><kbd>Shift</kbd><span>/</span><kbd>LT</kbd></dd></div><div><dt>Forms</dt><dd><kbd>1–4</kbd><span>/</span><kbd>D-pad</kbd></dd></div></dl>
-<div class="gm-view" data-gm-group>
-<div class="gm-stage"><figure data-gm-pane="0"><button class="gm-shot" type="button" data-zoom aria-label="Oedipus in the StepLeg wheelchair in the UE5 city scene"><img src="mechanics/stepleg.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Oedipus in the StepLeg wheelchair in the UE5 city scene"></button><figcaption class="gm-caption"><span>01 / 03</span> In-engine · StepLeg</figcaption></figure><figure data-gm-pane="1" hidden><button class="gm-shot" type="button" data-zoom aria-label="Sled form moving across sand in a UE5 in-engine capture"><img src="mechanics/sled.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Sled form moving across sand in a UE5 in-engine capture"></button><figcaption class="gm-caption"><span>02 / 03</span> In-engine · Sled movement</figcaption></figure><figure data-gm-pane="2" hidden><button class="gm-shot" type="button" data-zoom aria-label="Glide form descending over the city in a UE5 in-engine capture"><img src="mechanics/glide.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Glide form descending over the city in a UE5 in-engine capture"></button><figcaption class="gm-caption"><span>03 / 03</span> In-engine · Gliding in midair</figcaption></figure></div>
-<div class="gm-info">
-<div class="gm-switch" role="group" aria-label="Choose a form to view"><button type="button" data-gm-choice="0" aria-pressed="true">StepLeg</button><button type="button" data-gm-choice="1" aria-pressed="false">Sled</button><button type="button" data-gm-choice="2" aria-pressed="false">Glide</button></div>
-<div class="gm-copy" data-gm-pane="0"><span class="gm-status">IMPLEMENTED · AWAITING PLAYTEST</span><h3>StepLeg <small>wheel roll</small></h3><p>StepLeg is the default form. A wheel at the end of each leg rolls along the ground, and the rider moves up and down with the seat.</p><dl class="gm-facts"><div><dt>Controls</dt><dd><kbd>WASD</kbd> / left stick to move, <kbd>Space</kbd> / A to jump. Hitting a wall in mid-air starts a wall slide.</dd></div><div><dt>Terrain</dt><dd>Streets, steps and uneven ground.</dd></div><div><dt>Scripted test</dt><dd>The wheelchair stayed in StepLeg mode on the ground. The wall test below shows what happened when it hit a wall in mid-air.</dd></div></dl></div><div class="gm-copy" data-gm-pane="1" hidden><span class="gm-status">IMPLEMENTED · AWAITING PLAYTEST</span><h3>Sled <small>fast ground form</small></h3><p>Runners replace the wheeled legs for faster travel across open ground. I adjusted the rider’s position to fit the lower seat.</p><dl class="gm-facts"><div><dt>Controls</dt><dd>Press <kbd>2</kbd> / D-pad down to switch. <kbd>WASD</kbd> / left stick moves across ash and sand.</dd></div><div><dt>Terrain</dt><dd>Sand and open stretches of ash. The sled travels at 1,600 cm/s.</dd></div><div><dt>Scripted test</dt><dd>The sled travelled about 9.1 m without switching forms. Turning and drifting still need a playtest.</dd></div></dl></div><div class="gm-copy" data-gm-pane="2" hidden><span class="gm-status">IMPLEMENTED · AWAITING PLAYTEST</span><h3>Glide <small>slow descent</small></h3><p>Opening the four wings reduces gravitational acceleration from 980 to 50 cm/s². The chair descends slowly and switches back to StepLeg on landing.</p><dl class="gm-facts"><div><dt>Controls</dt><dd>Press <kbd>Space</kbd> / A again in midair—after a wall jump is ruled out and with no surface within 330&nbsp;cm below—to open Glide. Pressing <kbd>3</kbd> / D-pad left also enters the form directly.</dd></div><div><dt>Terrain</dt><dd>Ledges, cliffs and gaps between platforms.</dd></div><div><dt>Scripted test</dt><dd>With the wings open, the wheelchair descended at about 62 cm/s while travelling horizontally at 800 cm/s.</dd></div></dl></div>
-</div>
-</div>
-<div class="gm-wall">
-<figure class="gm-wall-fig"><button class="gm-shot" type="button" data-zoom aria-label="StepLeg sliding along a wall in a UE5 in-engine capture"><img src="mechanics/wallslide.webp" width="606" height="335" loading="lazy" decoding="async" alt="StepLeg sliding along a wall"></button><figcaption><span>IN-ENGINE</span> StepLeg sliding along a wall (WALL_SLIDE).</figcaption></figure>
-<div class="gm-wall-info">
-<span class="rd-kicker">WALL MOVEMENT</span>
-<h3>Wall Sliding <em>≠</em> Wall Run</h3>
-<p class="gm-wall-lede">The screenshot shows the wheelchair sliding down a wall after hitting it in mid-air. This move belongs to StepLeg.</p>
-<div class="gm-wall-pair">
-<article><span class="gm-status">IMPLEMENTED · AWAITING PLAYTEST</span><h4>Wall Sliding<small>WallSlide · airborne state of StepLeg</small></h4><p>The chair slides along the wall at 720 cm/s and descends at up to 110 cm/s. A 0.15-second grace period keeps the slide active across brief gaps in contact. Press jump to spring away from the wall.</p></article>
-<article><span class="gm-status">IN DEVELOPMENT</span><h4>Wall Run<small>the fourth form</small></h4><p>Press <kbd>4</kbd> / D-pad right to switch. Wall Run uses the StepLeg model. Switching and locking the state work, but the chair cannot yet run along a wall.</p></article>
-</div>
-<p class="gm-wall-note">In one scripted test, the chair descended 37 cm as it slid along the wall. Next I want to check whether crossing a seam between two walls interrupts the slide.</p>
-</div>
-</div>
-<p class="rd-decision"><b>FORM SWITCHING</b> Use keys 1–4 or D-pad up, down, left and right for StepLeg, Sled, Glide and Wall Run respectively. There is a 0.2-second delay between changes. The prototype swaps models directly. StepLeg and Sled dip 2 cm as a temporary ring of light appears. I plan to animate the mechanical transition.</p>
-</section><section class="rd-section section-shell" id="iteration"><div class="section-top"><span>04 / PROTOTYPING & ITERATION</span><span>Prototype iterations</span></div><div class="rd-heading"><div><span class="rd-kicker">PROTOTYPING &amp; ITERATION</span><h2>Wall collisions and rider alignment</h2></div><p>In my tests, the wheelchair stopped on contact with a wall, and the rider floated above the seat after switching to the sled. I traced the two problems separately.</p></div><div class="rd-case"><div class="rd-case-copy"><span class="rd-status">CASE 01 · WALL MOVEMENT</span><h3>Keeping momentum along a wall</h3><ol><li><b>Design Challenge</b> A diagonal collision interrupted movement along a wall.</li><li><b>Technical Analysis</b> The collision check discarded the rest of the frame’s movement as soon as the chair touched the wall.</li><li><b>Design Decision</b> I kept the part of the movement that ran along the wall and checked for ground contact separately.</li><li><b>Implementation</b> I projected the remaining movement onto the wall and used a sphere trace with a 0.15-second grace period to handle brief gaps in contact.</li><li><b>Verification</b> UE5 logs showed that the chair kept moving along the wall after entering WallSlide.</li><li><b>Further Development</b> In the next playtest, I’ll ask players to approach the wall from different angles and see whether they can jump smoothly out of the slide.</li></ol></div><figure class="rd-figure "><button class="rd-image" type="button" data-zoom aria-label="In-engine wall movement test"><img src="media-5ced2247c094.jpg" alt="In-engine wall movement test" loading="lazy"></button><figcaption>IN-ENGINE TEST · Wall contact and displacement recorded in scripted checks.</figcaption></figure></div><div class="rd-case rd-case-alt"><div class="rd-case-copy"><span class="rd-status">CASE 02 · RIDER ALIGNMENT</span><h3>Seat alignment after a chassis change</h3><ol><li><b>Design Challenge</b> A chassis switch left the rider above the Sled seat.</li><li><b>Technical Analysis</b> The rider kept his StepLeg offset even though the sled seat was lower.</li><li><b>Design Decision</b> Position the rider according to the skeleton of each chassis.</li><li><b>Implementation</b> In StepLeg, the rider follows a seat socket on the chassis. Sled and Glide each use a fixed offset.</li><li><b>Verification</b> I switched forms in the UE5 editor and compared the two screenshots to check that the rider now sat on the sled seat.</li><li><b>Further Development</b> The rider cannot yet follow seat movement in Sled or Glide. Both models need rig changes and seat sockets for that to work.</li></ol></div><div class="rd-pair"><figure class="rd-figure "><button class="rd-image" type="button" data-zoom aria-label="Rider above the sled seat before correction"><img src="media-589a82c23c56.jpg" alt="Rider above the sled seat before correction" loading="lazy"></button><figcaption>BEFORE · Rider above seat</figcaption></figure><figure class="rd-figure "><button class="rd-image" type="button" data-zoom aria-label="Rider aligned with sled seat after correction"><img src="media-3773cb8ee929.jpg" alt="Rider aligned with sled seat after correction" loading="lazy"></button><figcaption>AFTER · Corrected fixed offset</figcaption></figure></div></div></section><section class="rd-section section-shell" id="levels"><div class="section-top"><span>05 / LEVEL DESIGN & PLAYER EXPERIENCE</span><span>Level design</span></div><div class="rd-heading"><div><span class="rd-kicker">LEVEL DESIGN &amp; PLAYER EXPERIENCE</span><h2>Planning a route from the gate to the temple</h2></div><p>From behind Oedipus, the temple’s white columns rise above the wall, while the gate sits off to the left. I want to see whether players head straight for the temple and only turn towards the gate when they reach the wall.</p></div><figure class="rd-figure rd-wide"><button class="rd-image" type="button" data-zoom aria-label="In-engine city gate and distant temple"><img src="media-bd075eb5721b.jpg" alt="In-engine city gate and distant temple" loading="lazy"></button><figcaption>UE5 capture · The temple above the wall and the entrance on the left</figcaption></figure><div class="rd-questions"><div><b>The temple as a landmark</b><p>The temple rises high enough for players to keep their bearings while looking for the gate.</p></div><div><b>Gliding from a ledge</b><p>On the proposed gliding route, a broken wall blocks the direct path. Players could launch from a nearby ledge and open the wings to clear it.</p></div><div><b>A detour by sled</b><p>The second route would be longer. I plan to give it a straight stretch of ash where players could switch to the sled and make up time.</p></div></div><div class="rd-motion"><iframe src="https://www.youtube-nocookie.com/embed/DJGUFtPr_eE?rel=0&amp;hl=en" title="Windwheel Journey — Project video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><div><span class="rd-status">PROJECT VIDEO</span><h3>Windwheel Journey</h3><p><a href="https://youtu.be/DJGUFtPr_eE" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p></div></div><div class="rd-triptych"><figure class="rd-figure "><button class="rd-image" type="button" data-zoom aria-label="Annotated city layout"><img src="media-d6f6b0f7c3e1.svg" alt="Annotated city layout" loading="lazy"></button><figcaption>SPATIAL STUDY · City composition and height relationships</figcaption></figure><figure class="rd-figure "><button class="rd-image" type="button" data-zoom aria-label="Fallen column in the city scene"><img src="media-39b7625fbae2.jpg" alt="Fallen column in the city scene" loading="lazy"></button><figcaption>IN-ENGINE · Obstacle placement at city scale</figcaption></figure><figure class="rd-figure "><button class="rd-image" type="button" data-zoom aria-label="Temple courtyard in engine"><img src="media-06d524b8538e.jpg" alt="Temple courtyard in engine" loading="lazy"></button><figcaption>IN-ENGINE · Destination composition</figcaption></figure></div><p class="rd-decision"><b>STATUS</b> The UE5 project currently contains a city greybox and a workshop scene. I plan to build the remaining levels around entering the city, finding a map and confronting the Sun Chariot.</p></section><section class="rd-section section-shell" id="reflection"><div class="section-top"><span>06 / CRITICAL REFLECTION</span><span>Reflection</span></div><div class="rd-heading"><div><span class="rd-kicker">CRITICAL REFLECTION</span><h2>Where will players switch forms?</h2></div><p>A script can tell me whether the wings open. To find out whether the broken wall makes players think of gliding, I need to watch them find their way through the level.</p></div><div class="rd-reflection"><article><span>01</span><h3>How much room does the sled need?</h3><p>I started with the silhouettes of the three chassis. Once I had a faster sled, I needed a stretch of open ground long enough to make switching worthwhile.</p></article><article><span>02</span><h3>Checking the pose from the game camera</h3><p>Up close, I concentrated on the hand and joystick. From the game camera, the gap above the seat stood out. I now check each chassis from playing distance.</p></article><article><span>03</span><h3>AI-assisted process</h3><p>I used AI tools for concept exploration, base models, implementation and debugging. I selected the assets, adjusted the assembly in Blender and checked the results in UE5.</p></article><article><span>04</span><h3>Where wall movement helps</h3><p>The chair keeps moving after it touches the wall. I want to move the landing platform closer and farther away to see when that extra distance puts it within reach.</p></article><article><span>05</span><h3>Test coverage</h3><p>I checked form changes, movement along walls and seat alignment. Whether players can find both routes on their own remains open.</p></article></div><div class="rd-next"><b>NEXT VALIDATION</b><p>Once both routes are in place, I’ll let players switch forms freely on one run and restrict switching on another. I’ll compare where they stop, where they turn and which route they take.</p></div><figure class="rd-figure rd-character"><button class="rd-image" type="button" data-zoom aria-label="Character and equipment concept ensemble"><img src="media-813ca359f6cb.png" alt="Character and equipment concept ensemble" loading="lazy"></button><figcaption>VISUAL CONCEPT · AI-assisted material used for exploration, shown separately from in-engine and hand-drawn work.</figcaption></figure></section><footer class="rd-footer"><span>WINDWHEEL JOURNEY · 2026</span><p>The first thing I’ll watch is which way players turn at the gate.</p><button type="button" id="print-button">Print case study ↗</button></footer></main><dialog class="rd-lightbox" aria-label="Image preview"><button type="button" class="rd-close" aria-label="Close">×</button><img alt=""><p></p></dialog><script>
-(()=>{const dialog=document.querySelector('.rd-lightbox'),large=dialog.querySelector('img'),caption=dialog.querySelector('p');let prev;
-document.querySelectorAll('[data-zoom]').forEach(button=>button.addEventListener('click',()=>{const img=button.querySelector('img');prev=button;large.src=img.src;large.alt=img.alt;caption.textContent=button.closest('figure')?.querySelector('figcaption')?.textContent||img.alt;dialog.showModal();dialog.querySelector('.rd-close').focus();}));
-dialog.querySelector('.rd-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener('close',()=>prev?.focus({preventScroll:true}));
-document.querySelector('#print-button')?.addEventListener('click',()=>window.print());
-const links=[...document.querySelectorAll('.site-header nav a')];function mark(){let current=null;for(const a of links){const target=document.querySelector(a.getAttribute('href'));if(target&&target.getBoundingClientRect().top<160)current=a}links.forEach(a=>{a.classList.toggle('active',a===current);if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}addEventListener('scroll',mark,{passive:true});addEventListener('load',mark);mark();})();
-</script><script>
-document.querySelectorAll('[data-ex-group]').forEach(group=>{
- const buttons=[...group.querySelectorAll('[data-ex-choice]')];
- const panes=[...group.querySelectorAll('[data-ex-pane]')];
- function select(btn){
-  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-  panes.forEach(p=>p.hidden=p.dataset.exPane!==btn.dataset.exChoice);
- }
- buttons.forEach((b,i)=>{
-  b.addEventListener('click',()=>select(b));
-  b.addEventListener('keydown',e=>{
-   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
-   e.preventDefault();
-   const next=buttons[(i+(e.key==='ArrowLeft'?-1:1)+buttons.length)%buttons.length];
-   next.focus();select(next);
+  <section class="levels section-shell" id="levels">
+    <div class="section-top"><span class="eyebrow light">LEVEL DESIGN</span><span class="folio">05 / ROUTE & PROGRESSION</span></div>
+    <div class="split-heading"><h2>From the city gate<br>to what lies beneath.</h2><p>I first use the high temple to establish a visible objective and gate obstacles to test movement choices. Levels two and three remain route plans: character clues and the underground device shape the intended later exploration.</p></div>
+    <div class="chapter-rail" aria-label="Level progression"><a href="#level-one"><span>01</span>Reach the temple</a><a href="#level-two"><span>02</span>Find three keys</a><a href="#level-three"><span>03</span>Shut down the Sun Lyre</a></div>
+    <article class="level-feature" id="level-one"><div class="level-copy"><span class="small-label gold">LEVEL 01 / SCENE & ROUTE</span><h3>The first stretch to the temple</h3><p>I begin at the edge of the city so the player sees the temple first. Broken walls, a fallen column, and changes in height then ask where to pass and when to switch forms.</p><dl class="level-facts"><div><dt>GOAL</dt><dd>Make the elevated temple legible from the gate.</dd></div><div><dt>DESIGN</dt><dd>Use walls and columns to prompt route and form choices.</dd></div><div><dt>CHECK</dt><dd>Review sightlines and the path from gate to courtyard in-engine.</dd></div></dl></div><figure><button class="image-button" data-zoom aria-label="Enlarge city gate scene"><img src="media-bd075eb5721b.jpg" alt="The protagonist looks toward the temple from the city gate" width="1654" height="934" loading="lazy"><span class="zoom-label">VIEW SCENE ↗</span></button><figcaption>My level decision: give direction first, then let the route become the problem.</figcaption></figure></article>
+    <div class="route-sequence"><figure><button class="image-button" data-zoom aria-label="Enlarge city entrance"><img src="media-08ae1b9dc1c4.jpg" alt="Step one: the protagonist arrives at the city entrance" loading="lazy"></button><figcaption><span>01</span>See the entrance</figcaption></figure><figure><button class="image-button" data-zoom aria-label="Enlarge fallen column obstacle"><img src="media-39b7625fbae2.jpg" alt="Step two: a fallen column blocks the passage" loading="lazy"></button><figcaption><span>02</span>Read the obstacle</figcaption></figure><figure><button class="image-button" data-zoom aria-label="Enlarge temple courtyard"><img src="media-06d524b8538e.jpg" alt="Step three: the protagonist enters the temple courtyard" loading="lazy"></button><figcaption><span>03</span>Reach the temple</figcaption></figure></div>
+    <div class="level-maps"><article id="level-two"><div class="map-heading"><span class="small-label gold">LEVEL 02 / ROUTE PLAN</span><span class="status-tag">PLANNED</span></div><h3>Find the three keys</h3><p>I plan to let Persephone point toward the theater, residential district, and tower. Each location becomes a clue to a key, and the route returns to the temple lift.</p><button class="image-button map-image" data-zoom aria-label="Enlarge ground-level route map"><img src="media-b1eabc2887da.svg" alt="English ground-level map with the key-collection route and temple lift" loading="lazy"><span class="zoom-label">READ MAP ↗</span></button></article><article id="level-three"><div class="map-heading"><span class="small-label gold">LEVEL 03 / ROUTE PLAN</span><span class="status-tag">PLANNED</span></div><h3>Shut down the Sun Lyre</h3><p>I plan the third level as a descent from the temple. The map and keys guide the route, the control room narrows it, and the Sun Lyre becomes its spatial and narrative endpoint.</p><button class="image-button map-image" data-zoom aria-label="Enlarge underground route map"><img src="media-019fb0526ad4.svg" alt="English underground map with lifts, research lab, control room, and device interior" loading="lazy"><span class="zoom-label">READ MAP ↗</span></button></article></div>
+  </section>
+
+  <section class="characters section-shell" id="characters">
+    <div class="section-top"><span class="eyebrow">CHARACTERS & NARRATIVE</span><span class="folio">06 / PEOPLE & CLUES</span></div>
+    <div class="split-heading"><h2>Who else lives<br><em>in this city?</em></h2><p>I adapted figures from Greek myth to serve the theme: one makes the wheelchair, one offers a direction, and one keeps the map. These are character and dialogue concepts.</p></div>
+    <div class="character-list"><article><button class="image-button" data-zoom aria-label="Enlarge Hephaestus dialogue concept"><img src="media-5d228bab2ebc.jpg" alt="English dialogue concept with Hephaestus, the wheelchair's maker" loading="lazy"></button><div><span class="small-label">01 / THE MAKER</span><h3>Hephaestus</h3><span class="character-role">MAKES THE WHEELCHAIR</span><p>I recast the mythic craftsman as the protagonist's adoptive father and the chair's maker. That gives the equipment an emotional origin while placing the choice of route with the player.</p><blockquote>“I made the chair. The road is yours to choose.”<small>Adapted from the dialogue concept</small></blockquote></div></article><article><button class="image-button" data-zoom aria-label="Enlarge Tiresias dialogue concept"><img src="media-f8a84b3fe7ef.jpg" alt="English dialogue concept with Tiresias at the temple" loading="lazy"></button><div><span class="small-label">02 / THE GUIDE</span><h3>Tiresias</h3><span class="character-role">OFFERS DIRECTION</span><p>I use the prophet to offer a clue, while leaving the choice of a traversable passage to the player.</p></div></article><article><button class="image-button" data-zoom aria-label="Enlarge Persephone dialogue concept"><img src="media-cf4278405b35.jpg" alt="English dialogue concept with Persephone in a garden" loading="lazy"></button><div><span class="small-label">03 / THE KEEPER</span><h3>Persephone</h3><span class="character-role">KEEPS THE LOWER-CITY MAP</span><p>Her roles as gardener and funerary keeper connect oasis, life, and the buried city. Giving her the map leads the story naturally below ground.</p></div></article></div>
+    <details class="research"><summary><span><b>Character ensemble</b><small>VISUAL CONCEPT ART</small></span><span class="details-symbol">＋</span></summary><figure class="character-board"><button class="image-button" data-zoom aria-label="Enlarge character ensemble concept"><img src="media-813ca359f6cb.png" alt="Concept illustration of the protagonist and three supporting characters" loading="lazy"></button><figcaption>Character ensemble · a visual concept, not an in-game screenshot</figcaption></figure></details>
+  <details class="research studies"><summary><span><b>Oedipus and the wheelchair</b><small>RIDER ASSEMBLY · THREE CHASSIS DESIGNS</small></span><span class="details-symbol">＋</span></summary><p>I used AI tools for concept art and base models. I adjusted the seated pose and proportions in Blender, assembled the models and tested the rider position and chassis changes in UE5.</p><div class="shot-grid"><figure><button type="button" class="image-button" data-zoom aria-label="Oedipus seated on the StepLeg chassis"><img loading="lazy" src="exploration/assembly.webp" alt="Oedipus seated on the StepLeg chassis"></button><figcaption>Oedipus seated on the StepLeg chassis</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="The seated pose with the chassis hidden"><img loading="lazy" src="exploration/rider.webp" alt="The seated pose with the chassis hidden"></button><figcaption>The seated pose with the chassis hidden</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="Backrest, armrests, joystick and four wheeled legs"><img loading="lazy" src="exploration/chassis.webp" alt="Backrest, armrests, joystick and four wheeled legs"></button><figcaption>Backrest, armrests, joystick and four wheeled legs</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="Oedipus and StepLeg in the UE5 city scene"><img loading="lazy" src="exploration/engine.webp" alt="Oedipus and StepLeg in the UE5 city scene"></button><figcaption>Oedipus and StepLeg in the UE5 city scene</figcaption></figure></div><div class="study-grid"><figure><button type="button" class="image-button" data-zoom aria-label="Early Oedipus concept with a red cloak and manual wheelchair"><img loading="lazy" src="exploration/portrait.webp" alt="Early Oedipus concept with a red cloak and manual wheelchair"></button><figcaption>Early Oedipus concept with a red cloak and manual wheelchair</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="StepLeg · AI-assisted concept"><img loading="lazy" src="exploration/study0.webp" alt="StepLeg · AI-assisted concept"></button><figcaption>StepLeg · AI-assisted concept</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="StepLeg · Project model · Blender render"><img loading="lazy" src="exploration/stepleg.webp" alt="StepLeg · Project model · Blender render"></button><figcaption>StepLeg · Project model · Blender render</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="Sled · AI-assisted concept"><img loading="lazy" src="exploration/study1.webp" alt="Sled · AI-assisted concept"></button><figcaption>Sled · AI-assisted concept</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="Sled · Project model · Blender render"><img loading="lazy" src="exploration/sled.webp" alt="Sled · Project model · Blender render"></button><figcaption>Sled · Project model · Blender render</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="Glide · AI-assisted concept"><img loading="lazy" src="exploration/study2.webp" alt="Glide · AI-assisted concept"></button><figcaption>Glide · AI-assisted concept</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="Glide · Project model · Blender render"><img loading="lazy" src="exploration/glide.webp" alt="Glide · Project model · Blender render"></button><figcaption>Glide · Project model · Blender render</figcaption></figure></div></details>
+  </section>
+
+  <section class="process section-shell" id="process">
+    <div class="section-top"><span class="eyebrow">BUILD, TEST, ITERATE</span><span class="folio">07 / WHAT I LEARNED</span></div>
+    <div class="split-heading"><h2>Make the city readable.<br><em>Make the chair controllable.</em></h2><p>I brought each design intention into the engine: can wall movement remain continuous, and does the rider stay seated after a form switch? These two changes address those questions.</p></div>
+    <article class="iteration"><div><span class="small-label">ITERATION 01</span><h3>Turn the wall into a route</h3><dl class="iteration-steps"><div><dt>ISSUE</dt><dd>The chair stopped after glancing against a wall, so the wall could not function as a path.</dd></div><div><dt>CHANGE</dt><dd>I recalculated remaining movement after collision and added wall contact, release, and landing checks.</dd></div><div><dt>RESULT</dt><dd>In the test scene, the chair can move along the wall and leave it to land. Final keyboard and controller feel still needs playtesting.</dd></div></dl></div><figure><button class="image-button" data-zoom aria-label="Enlarge wall-movement test"><img src="media-5ced2247c094.jpg" alt="Wheelchair moving along a wall in an engine test scene" loading="lazy"></button><figcaption>In-engine test / wall movement</figcaption></figure></article>
+    <article class="iteration iteration-wide"><div><span class="small-label">ITERATION 02</span><h3>Keep the rider in the seat</h3><p>After switching to the sled form, I found the rider hovering above the seat. I changed the model hierarchy and attachment point, then checked the pose in a running scene. The current comparison shows the rider aligned with the seat.</p></div><div class="comparison"><figure><button class="image-button" data-zoom aria-label="Enlarge rider position before fix"><img src="media-589a82c23c56.jpg" alt="Before: the rider hovers above the sled seat" loading="lazy"></button><figcaption><span>BEFORE</span>Rider above seat</figcaption></figure><figure><button class="image-button" data-zoom aria-label="Enlarge rider position after fix"><img src="media-3773cb8ee929.jpg" alt="After: the rider aligns with the sled seat" loading="lazy"></button><figcaption><span>AFTER</span>Rider aligned</figcaption></figure></div></article>
+    <div class="workflow"><div><span class="small-label">MY WORKFLOW</span><h3>Set an experience goal,<br>then judge the running result.</h3></div><div><p>I define the intended experience, use AI-assisted tools to implement and troubleshoot, then keep or revise a solution based on engine footage and runtime tests.</p><dl><div><dt>DESIGN</dt><dd>Creative intent, movement goals, spatial organization, test feedback</dd></div><div><dt>TOOLS</dt><dd>UE5, Blender, Opencode, Codex, RunningHub, Tripo 3D, Hunyuan 3D, Mixamo, Kimodo</dd></div></dl><p class="source-note">The movement system and city entrance form a demonstrable prototype. Levels two and three are plans. Next I need to test the full route's control demands and spatial readability.</p></div></div>
+  </section>
+  <footer class="ending"><span class="eyebrow">THE JOURNEY CONTINUES</span><h2>Let my design choices<br>become the player's choices.</h2><p>I have linked wheelchair movement, character roles, and city routes into one exploration. The next step is to test whether a complete route communicates those ideas clearly.</p><div class="ending-links"><a href="#top">Back to the beginning ↑</a><button type="button" id="print-button">Print portfolio ↗</button></div></footer>
+</main>
+<dialog class="lightbox" aria-label="Enlarged image"><div class="lightbox-bar"><span id="lightbox-title"></span><div><a id="original-image" href="#" target="_blank" rel="noopener">Open image ↗</a><button type="button" id="close-lightbox" aria-label="Close image">Close ×</button></div></div><div class="lightbox-canvas"><img id="lightbox-image" alt=""></div><p class="lightbox-hint">Click image for original size · Esc to close</p></dialog>
+<script>
+const modeImages={"24-en.png":"media-e3382b0d51a4.png","29.jpg":"media-747acac4578e.jpg","31.jpg":"media-d86857b931ca.jpg","30.jpg":"media-c1ce2f5881b2.jpg"};
+(() => {
+  'use strict';
+  const modes = {
+    explore: { image: '24-en', ext: 'png', alt: 'English UI concept: wheelchair approaching the city gate', category: 'CITY GATE / STARTING POINT', title: 'Show the goal, then ask for a route.', description: 'I put the temple in the entrance sightline and used the broken wall to ask players to read the route. This UI concept is based on an in-engine screenshot.', terrain: 'Gate and ground-level paths' },
+    sled: { image: '29', ext: 'jpg', alt: 'English UI concept: sled form crossing the city sand', category: 'SLED / SAND TRAVEL', title: 'Let the terrain justify the form.', description: 'I designed the sled for sand so the transformation answers a specific terrain problem. This UI concept is based on an in-engine screenshot.', terrain: 'Sand and open ground' },
+    wall: { image: '31', ext: 'jpg', alt: 'English UI concept: wheelchair sliding along a city wall', category: 'WALL SLIDE / CONTROLLED DESCENT', title: 'Make a wall into a route.', description: 'I added wall contact, release, and landing checks so vertical surfaces could support movement. This UI concept is based on an in-engine screenshot.', terrain: 'City walls and vertical drops' },
+    glide: { image: '30', ext: 'jpg', alt: 'English UI concept: wheelchair gliding between city structures', category: 'GLIDE / EXTENDED AIRTIME', title: 'Look ahead before taking flight.', description: 'I use gliding to cross gaps between buildings, asking players to judge the space ahead before jumping. This UI concept is based on an in-engine screenshot.', terrain: 'Elevated and airborne routes' }
+  };
+  const source = mode => modeImages[`${mode.image}.${mode.ext}`];
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const panel = document.querySelector('#movement-panel');
+  function selectMode(tab, focus = false) {
+    const mode = modes[tab.dataset.mode];
+    tabs.forEach(item => { const selected = item === tab; item.setAttribute('aria-selected', String(selected)); item.tabIndex = selected ? 0 : -1; });
+    panel.setAttribute('aria-labelledby', tab.id);
+    const img = document.querySelector('#movement-img');
+    img.src = source(mode); img.alt = mode.alt;
+    img.closest('button').setAttribute('aria-label', `Enlarge ${tab.textContent.trim()} concept image`);
+    ['category','title','description','terrain'].forEach(key => { document.querySelector(`#movement-${key}`).textContent = mode[key]; });
+    if (focus) tab.focus();
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectMode(tab));
+    tab.addEventListener('keydown', event => {
+      let next;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+      if (event.key === 'Home') next = 0;
+      if (event.key === 'End') next = tabs.length - 1;
+      if (next !== undefined) { event.preventDefault(); selectMode(tabs[next], true); }
+    });
   });
- });
-});
-</script><script id="gm-script">
-document.querySelectorAll('[data-gm-group]').forEach(group=>{
- const buttons=[...group.querySelectorAll('[data-gm-choice]')];
- const panes=[...group.querySelectorAll('[data-gm-pane]')];
- function select(btn){
-  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-  panes.forEach(p=>p.hidden=p.dataset.gmPane!==btn.dataset.gmChoice);
- }
- buttons.forEach((b,i)=>{
-  b.addEventListener('click',()=>select(b));
-  b.addEventListener('keydown',e=>{
-   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
-   e.preventDefault();
-   const next=buttons[(i+(e.key==='ArrowLeft'?-1:1)+buttons.length)%buttons.length];
-   next.focus();select(next);
+  const dialog = document.querySelector('.lightbox');
+  const canvas = document.querySelector('.lightbox-canvas');
+  const largeImage = document.querySelector('#lightbox-image');
+  let previousFocus;
+  document.querySelectorAll('[data-zoom]').forEach(button => {
+    button.addEventListener('click', () => {
+      const img = button.querySelector('img');
+      previousFocus = button;
+      largeImage.src = img.src; largeImage.alt = img.alt;
+      document.querySelector('#lightbox-title').textContent = img.alt;
+      document.querySelector('#original-image').href = img.src;
+      canvas.classList.remove('is-zoomed');
+      dialog.showModal(); document.body.classList.add('modal-open');
+      document.querySelector('#close-lightbox').focus();
+    });
   });
- });
-});
-</script></body></html>
+  document.querySelector('#close-lightbox').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => { document.body.classList.remove('modal-open'); previousFocus?.focus({preventScroll:true}); });
+  largeImage.addEventListener('click', () => canvas.classList.toggle('is-zoomed'));
+  const navLinks = [...document.querySelectorAll('.site-header nav a')];
+  let navUpdatePending = false;
+  function updateNavigation() {
+    let current = null;
+    const threshold = document.querySelector('.site-header').offsetHeight + 160;
+    navLinks.forEach(link => { if (document.querySelector(link.hash).getBoundingClientRect().top <= threshold) current = link; });
+    navLinks.forEach(link => {
+      const active = link === current;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+    });
+    navUpdatePending = false;
+  }
+  function scheduleNavigation() { if (!navUpdatePending) { navUpdatePending = true; requestAnimationFrame(updateNavigation); } }
+  window.addEventListener('scroll', scheduleNavigation, { passive: true });
+  window.addEventListener('resize', scheduleNavigation);
+  window.addEventListener('load', updateNavigation);
+  updateNavigation();
+  document.querySelector('#print-button').addEventListener('click', () => window.print());
+  let previousDetails = [];
+  window.addEventListener('beforeprint', () => {
+    previousDetails = [...document.querySelectorAll('details')].map(el => [el, el.open]);
+    previousDetails.forEach(([el]) => { el.open = true; });
+    document.querySelector('.print-modes')?.remove();
+    const printModes = document.createElement('div'); printModes.className = 'print-modes';
+    const current = document.querySelector('[role="tab"][aria-selected="true"]').dataset.mode;
+    Object.entries(modes).filter(([key]) => key !== current).forEach(([, mode]) => {
+      const figure = document.createElement('figure');
+      const image = document.createElement('img'); image.src = source(mode); image.alt = mode.alt;
+      const caption = document.createElement('figcaption'); caption.textContent = mode.category;
+      figure.append(image, caption); printModes.append(figure);
+    });
+    panel.after(printModes);
+  });
+  window.addEventListener('afterprint', () => {
+    previousDetails.forEach(([el, open]) => { el.open = open; });
+    document.querySelector('.print-modes')?.remove();
+  });
+})();
+
+</script>
+</body>
+</html>
