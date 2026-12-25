@@ -1,0 +1,68 @@
+/* Shared reading styles. Keep artwork, icons and embedded game interfaces independent. */
+:root {
+  --portfolio-font: Inter, "Segoe UI", Arial, "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --portfolio-leading: 1.65;
+  --portfolio-copy: clamp(16px, 1.5vw, 17px);
+  --portfolio-title: clamp(44px, min(11vw, 6.45vw + 15px), 96px);
+  --portfolio-section: clamp(30px, 4vw, 48px);
+  --portfolio-subhead: clamp(21px, 2vw, 24px);
+}
+:root:lang(zh) {
+  --portfolio-font: Inter, "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --portfolio-leading: 1.8;
+}
+/* Legacy pages include inline styles and ID-specific font shorthands. */
+html body, body :is(h1,h2,h3,h4,p,li,nav,a,button,small,figcaption,blockquote,th,td,dt,dd,
+  .latin,.eyebrow,.tag,.k,.small-label,.movement-caption,.index,.by),
+body :is(h1,h2,h3,p,figcaption,nav) :is(span,em,strong,a) {
+  font-family: var(--portfolio-font) !important;
+}
+html body, body p {
+  font-size: var(--portfolio-copy) !important;
+  line-height: var(--portfolio-leading) !important;
+}
+body :is(h1,h2,h3) {
+  font-weight: 600 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -.025em !important;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+body h1 {
+  font-size: var(--portfolio-title) !important;
+  font-weight: 700 !important;
+  line-height: 1.08 !important;
+}
+body h2 { font-size: var(--portfolio-section) !important; }
+body h3 { font-size: var(--portfolio-subhead) !important; line-height: 1.3 !important; }
+html:lang(zh) body :is(h1,h2,h3) { letter-spacing: .01em !important; line-height: 1.3 !important; }
+body :is(h1,h2,h3) :is(span,em):not(.dot) { font-size: inherit !important; font-weight: inherit !important; }
+body :is(figcaption,.movement-caption,.video-caption,.source-note,.small-note,.buildNote,p.small,.by),
+body figcaption p {
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+}
+body :is(.eyebrow,.kind,.tag,.k,.num,.small-label,.sense-kicker,.mechanic-kicker,.mechanic-label,.panel-label,.plate-kicker,.status-label) {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+  letter-spacing: .09em !important;
+}
+body nav :is(a,button) { font-size: 14px !important; font-weight: 500 !important; line-height: 1.4 !important; }
+body :is(h2,h3) + p { margin-block-start: 12px; }
+body p + p { margin-block-start: 1em; }
+body :is(.lead,.hero-description,.lede,.narrow,.bio p) { text-align: start; }
+@media (max-width: 600px) {
+  :root { --portfolio-title: clamp(36px, 10.8vw, 60px); }
+  body nav :is(a,button) { font-size: 13px !important; }
+}
+
+/* Both languages use the same English game title in this narrow column. */
+#home.cover > div:first-child { container-type: inline-size; min-width: 0; }
+#home.cover h1 {
+  font-size: min(var(--portfolio-title), 19cqi) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.025em !important;
+  white-space: nowrap;
+}
+#home.cover h1 em { white-space: nowrap; }
