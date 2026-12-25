@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf7ee">
-<meta name="description" content="在谷仓旁选择追踪路线，了解四只狗的 Godot 原型如何发展为一只狗追三只兔子的设计方案。">
+<meta name="description" content="一款用 Godot 制作的单人捉迷藏游戏。四只狗，一只追，三只躲，玩家任选一方。">
 <title>Following the Scent — 非对称追逃游戏</title>
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="zh-CN" href="index_zh.html">
@@ -12,57 +12,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="../../site/assets/typography.css?v=20261225a">
-</head>
+<style>
+#home.cover img{aspect-ratio:16/9;object-fit:contain;border-radius:18px}
+#home.cover figcaption{position:static;background:none;padding:0;margin-top:10px}
+#roles,#testing{background:#efede1}
+#map .split img,#concept .split img{height:auto;aspect-ratio:auto}
+#map .split p,#concept .split p{max-width:54ch}
+#map .shot-grid img{aspect-ratio:16/9;object-fit:contain;background:#f8f2d6}
+#testing .test-grid{margin-block:24px}
+#mechanics p.proposal{max-width:72ch;margin:0 0 26px}
+#mechanics #status{background:transparent;margin:26px 0 0;padding:20px 0 0;border-top:1px solid #ffffff40}
+@media(max-width:760px){#map .shot-grid.compact{grid-template-columns:1fr}}
+</style></head>
 <body><a class="skip-link" href="#main">跳至正文</a>
- <header><div class="wrap top"><a href="../../index.html?lang=zh#work">←   Chen Yang</a><nav><a href="#concept">设计目标</a><a href="#development">原型实机</a><a href="#philosophy">感官系统</a><a href="#mechanics">谷仓推演</a><a href="#visual">美术方向</a><a href="#status">试玩计划</a></nav><a class="lang" href="index.html">English ↗</a></div></header>
+ <header><div class="wrap top"><a href="../../index.html?lang=zh#work">←   Chen Yang</a><nav><a href="#development">游戏介绍</a><a href="#roles">角色</a><a href="#map">嗅闻与地图</a><a href="#testing">迭代</a><a href="#concept">反思</a><a href="#mechanics">毕业设计</a></nav><a class="lang" href="index.html">English ↗</a></div></header>
  <main id="main"><div id="home" class="wrap cover"><div><p class="num">03   /   GAME DESIGN   ·   GODOT</p>
  <h1>Following<br><em>the Scent</em></h1>
- <h3>兔子能骗过狗的鼻子吗？</h3>
- <p>我最初用 Godot 做了一个四只狗捉迷藏的原型。在毕业设计方案里，一只狗要追踪三只兔子，兔子还能故意留下气味，把狗引向岔路。</p>
- <a class="go" href="#mechanics">试试谷仓推演　↘</a></div>
- <figure><img src="assets/Farm_Cast.png" alt="农场追逐概念图，一只狗追三只兔子"><figcaption>毕业设计方案 · AI 辅助概念图</figcaption></figure></div>
- <div class="wrap ledger"><span>单人非对称捉迷藏</span><span>AIM3193   /   2026</span><a href="#development">四狗原型实机与下载 ↘</a></div><section class="section" id="concept"><div class="wrap"><p class="num">01　/　设计目标</p><h2>嗅闻什么时候才会<em>改变我的路线</em>？</h2>
- <div class="split"><figure><img src="assets/sniff_burst.png" alt="原型中的嗅闻提示"><figcaption>Godot 原型实机 · 黄色扇区指示躲藏者的方向</figcaption></figure>
- <div><h3>看得见目标时，我只顾着追</h3>
-        <p>课程原型里，一只狗要抓住另外三只。按下空格，罗盘就会亮起一个黄色扇区，指向最近的躲藏者。自己试玩时，我发现只要还看得见前面那只狗，我就很少因为嗅闻而改变方向。</p>
-        <h3>如果眼前只剩两扇门呢？</h3>
-        <p>地图上的棚屋有两扇门。假如我追到墙角，目标刚好消失，左边传来脚步声，右边却留着气味，我会往哪儿走？</p>
-        <p>在毕业设计方案里，我把制造线索的机会也交给了兔子。逃跑时，它可以留下气味诱饵，也可以在别处制造声响，把狗引向另一条路。</p></div></div><details class="fold"><summary>对照两版规则</summary><div class="shift-panel">
-        <div class="shift-head">
-          <p class="panel-label">变化</p>
-          <h3>两版追逃规则对比</h3>
-        </div>
-        <table class="shift-table">
-          <thead>
-            <tr>
-              <th scope="col"><span class="sr-only">维度</span></th>
-              <th scope="col">四狗原型</th>
-              <th scope="col">新版设计</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">角色</th>
-              <td>四只狗，一只追，三只躲。</td>
-              <td>一只狗追，三只兔子躲。</td>
-            </tr>
-            <tr>
-              <th scope="row">核心问题</th>
-              <td>躲藏者在哪里？</td>
-              <td>这条线索还值得追吗？</td>
-            </tr>
-            <tr>
-              <th scope="row">感官</th>
-              <td>观察对方的位置，嗅闻时罗盘短暂提示方向。</td>
-              <td>狗能循着气味追踪。兔子能听出狗在靠近，也能留下诱饵。</td>
-            </tr>
-            <tr>
-              <th scope="row">状态</th>
-              <td>可玩的 Windows 原型</td>
-              <td>已有规则草案、概念图和网页推演，尚无可玩版本。</td>
-            </tr>
-          </tbody>
-        </table></div></details></div></section><section class="section" id="development"><div class="wrap"><p class="num">02　/　AIM3193 · Godot</p><h2>四只狗的追逃原型</h2><div class="build-grid">
+ <h3>四只狗，一只追，三只躲。</h3><p>这是一款单人捉迷藏游戏。你可以靠嗅闻追踪另外三只狗，也可以加入躲藏的一方。追捕时间是 150 秒。时间一到，只要还有一只狗没被抓住，躲藏方就赢了。</p>
+<a class="go" href="#development">看实机演示　↓</a></div>
+<figure><img src="assets/seeker_search.png" alt="追捕者在院子里追赶躲藏的狗"><figcaption>Godot 实机 · 追捕者视角</figcaption></figure></div>
+<div class="wrap ledger"><span>个人课程项目 · Godot 4.7.2</span><span>AIM3193　/　2026</span><a href="#download">下载 Windows 原型 ↓</a></div>
+<section class="section" id="development"><div class="wrap"><p class="num">01　/　游戏介绍</p><h2>你想追，还是躲？</h2>
+<div class="build-grid">
         <div>
           <div class="media-head">
             <span class="plate-kicker">原型实机</span>
@@ -72,22 +43,22 @@
             <div class="video-frame">
               <iframe src="https://www.youtube-nocookie.com/embed/GbdrQJYwgzY?rel=0&amp;hl=zh-CN" title="Following the Scent — 项目展示" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0"></iframe>
             </div>
-            <p class="video-caption">追捕者嗅闻时，罗盘上的黄色扇区会亮两秒。它只提示方向，不显示距离，也不告诉玩家指的是哪只狗。</p>
+            <p class="video-caption">画面下方是嗅闻罗盘。黄色扇区亮起时，看看它指向哪边，再看追捕者往哪边跑。</p>
             <p class="video-download"><a href="https://youtu.be/GbdrQJYwgzY" target="_blank" rel="noopener noreferrer">在 YouTube 上观看 ↗</a></p>
           </div>
         </div>
 
         <aside class="build-facts">
           <p class="panel-label">IMPLEMENTED · WINDOWS BUILD</p>
-          <h3>回合规则与操作</h3>
+          <h3>一局怎么玩</h3>
           <dl>
             <div><dt>回合</dt><dd>准备时间为 12 秒。随后，追捕者有 150 秒抓住全部三只躲藏者。</dd></div>
             <div><dt>角色</dt><dd>玩家可以选择追捕或躲藏，另外三只狗由 AI 控制。</dd></div>
-            <div><dt>感官</dt><dd>嗅闻时，罗盘的八个扇区之一会亮起，指向最近的躲藏者。提示持续 2 秒，冷却 10 秒。</dd></div>
-            <div><dt>移动</dt><dd>双方都能冲刺。躲藏者的隐身最长持续 3 秒，冷却 16 秒。</dd></div>
-            <div><dt>抓捕</dt><dd>两只狗相距不超过 1.1 米，且视线连续 0.15 秒无遮挡，抓捕才算成功。</dd></div>
-            <div><dt>地图</dt><dd>56 × 44 米，11 个藏身点，棚屋和谷仓可穿过。</dd></div>
-            <div><dt>检查</dt><dd>已通过 48 项自动规则检查（2026 年 12 月 7 日）。</dd></div>
+
+
+
+
+
           </dl>
           <details class="build-controls">
             <summary>键鼠操作</summary>
@@ -98,23 +69,53 @@
               <li><code>Esc</code> 暂停；开始界面用 <code>1</code> / <code>2</code> 选择角色</li>
             </ul>
           </details>
-          <p class="build-download"><a class="button" href="https://naoziyichou.xin/artworks/following-the-scent/files/Windows_Game_2026-12-07.zip" download>下载四狗原型 · Windows</a></p>
-          <p class="small-note">Windows 版</p>
+          <p class="build-download" id="download" style="scroll-margin-top:100px"><a class="button" href="https://naoziyichou.xin/artworks/following-the-scent/files/Windows_Game_2026-12-07.zip" download>下载四狗原型 · Windows</a></p>
+
         </aside>
       </div>
 
-      <div class="shot-grid compact">
+
+</div></section>
+
+<section class="section" id="roles"><div class="wrap"><p class="num">02　/　角色</p><h2>同一场追逐，两种判断</h2>
+<p class="section-intro">最早的版本只能扮演追捕者。后来我加入了 AI 追捕者，让玩家也能躲。换到躲藏者的视角后，最要紧的问题变成了什么时候离开藏身处。</p><div class="shot-grid compact">
         <figure>
           <img src="assets/seeker_search.png" width="1280" height="720" loading="lazy" alt="当前四狗原型：追捕者视角，屏幕下方显示八方向嗅闻罗盘。">
-          <figcaption><strong>当前原型，追捕者视角。</strong>罗盘上的黄色扇区只显示方向。玩家仍得自己判断距离。</figcaption>
+          <figcaption><strong>追捕者 · 嗅闻</strong>　按空格能得到两秒的方向提示。嗅闻有十秒冷却时间，按钮按早了，转过下一个墙角时就得自己判断。</figcaption>
         </figure>
         <figure>
           <img src="assets/hider_hud.png" width="1280" height="720" loading="lazy" alt="当前四狗原型：躲藏者视角，显示回合时间、队伍人数和靠近警告。">
-          <figcaption><strong>当前原型，躲藏者视角。</strong>追捕者靠近时，躲藏者会收到距离警告。</figcaption>
+          <figcaption><strong>躲藏者 · 隐身</strong>　接近警告提醒你追捕者就在附近。按 Q 最多能隐身三秒，之后要等十六秒才能再用。</figcaption>
         </figure>
       </div>
 
-      <details class="fold"><summary>开发过程与测试记录</summary><div class="timeline-block">
+      <p class="section-intro">被抓后，玩家会跟随 AI 追捕者的镜头，直到这一局结束。队友还有机会赢，但第一个出局的人可能要等很久。</p>
+</div></section>
+
+<section class="section" id="map"><div class="wrap"><p class="num">03　/　嗅闻与地图</p><h2>知道方向，还得自己找路</h2>
+<div class="split"><figure><img src="assets/courtyard_pass3.png" loading="lazy" alt="庭院俯视图 · 56 × 44 米，11 个藏身点"><figcaption>庭院俯视图 · 56 × 44 米，11 个藏身点</figcaption></figure><div><h3>罗盘只给方向</h3><p>按下嗅闻键的那一刻，系统锁定离你最近、还没被抓住的狗。罗盘分成八个扇区，其中一个随目标移动而亮起。玩家能看出大致方向，却不知道距离，也不知道闻到的是哪只狗。</p><h3>隔着墙抓不到</h3><p>隔着墙也能得到方向提示，抓捕却需要无遮挡的视线。两只狗要在 1.1 米内保持视线畅通至少 0.15 秒。即使知道目标在墙后，追捕者也得找路绕过去。</p></div></div>
+<div class="shot-grid compact"><figure><img src="assets/map_overview.png" loading="lazy" alt="俯视图 · 围墙把直线距离很近的位置隔开。"><figcaption>俯视图 · 围墙把直线距离很近的位置隔开。</figcaption></figure><figure><img src="assets/barn_through_pass3.png" loading="lazy" alt="谷仓有前后两个出口。躲藏者能从另一侧溜走，追捕者也能穿过去抄近路。"><figcaption>谷仓有前后两个出口。躲藏者能从另一侧溜走，追捕者也能穿过去抄近路。</figcaption></figure></div>
+</div></section>
+
+<section class="section" id="testing"><div class="wrap"><p class="num">04　/　迭代</p><h2>从一对一到四只狗同场</h2>
+<p class="section-intro">第一张测试地图只有 38 × 30 米。我自己玩时觉得太空旷，躲藏者很容易暴露。后来我扩大了庭院，加了藏身点，还把棚屋和谷仓打通，让玩家能从建筑里穿过去。</p><div class="test-grid">
+          <article class="test-card">
+            <span class="badge implemented">规则检查</span>
+            <h4>自动规则检查</h4>
+            <p>首版通过了 29 项自动检查。到 12 月 7 日，已有 48 项检查通过，覆盖抓捕、角色选择、出生点和 AI 决策。</p>
+          </article>
+          <article class="test-card">
+            <span class="badge implemented">玩家反馈</span>
+            <h4>一次非下一次试玩</h4>
+            <p>12 月 7 日，一位玩家远程试玩了两种角色，随后发来文字反馈。对方没找到隐身键，也不确定第一次抓捕是否成功。我记下了这两处提示问题。这次试玩没有记录路线。</p>
+          </article>
+          <article class="test-card planned">
+            <span class="badge planned">计划中</span>
+            <h4>下一次试玩</h4>
+            <p>我计划邀请三到四位玩家分别体验两种角色，先不提醒他们使用嗅闻，观察他们什么时候按键，以及按完会不会转向。</p>
+          </article>
+        </div>
+      <details class="fold"><summary>查看五次原型迭代</summary><div class="timeline-block">
         <div class="block-head">
           <p class="panel-label">开发过程</p>
           <h3>原型开发记录</h3>
@@ -155,42 +156,23 @@
               <p>我给棚屋开了前后两扇门，也让谷仓可以穿行。躲藏者能从一边进去，再从另一边溜走。</p>
             </div>
           </li>
-          <li class="t-current">
-            <div class="t-date">DEC 2026</div>
-            <div class="t-body">
-              <span class="badge dev">开发中</span>
-              <h4>从方向提示到气味诱饵</h4>
-              <p>自测时，我很少因为嗅闻而改变方向。于是我开始设计一个气味和声音会指向不同地点的追踪场景。</p>
-            </div>
-          </li>
+
         </ol>
       </div>
 
-      <div class="testing-block">
-        <div class="block-head">
-          <p class="panel-label">测试</p>
-          <h3>测试记录与下一步计划</h3>
-        </div>
-        <div class="test-grid">
-          <article class="test-card">
-            <span class="badge implemented">已实现</span>
-            <h4>自动规则检查</h4>
-            <p>首版通过了 29 项自动检查。到 12 月 7 日，已有 48 项检查通过，覆盖抓捕、角色选择、出生点和 AI 决策。</p>
-          </article>
-          <article class="test-card">
-            <span class="badge implemented">已实现</span>
-            <h4>一次非正式试玩</h4>
-            <p>12 月 7 日，一位玩家远程试玩了两种角色，随后发来文字反馈。对方没找到隐身键，也不确定第一次抓捕是否成功。我记下了这两处提示问题。这次试玩没有记录路线。</p>
-          </article>
-          <article class="test-card planned">
-            <span class="badge planned">计划中</span>
-            <h4>正式试玩</h4>
-            <p>我计划邀请三到四位玩家分别体验两种角色，先不提醒他们使用嗅闻，观察他们什么时候按键，以及按完会不会转向。</p>
-          </article>
-        </div>
-      </div>
+      </details>
+</div></section>
 
-      </details></div></section><section class="section" id="philosophy"><div class="wrap"><p class="num">03　/　毕业设计方案 · 感官规则</p><h2>三种线索分别指向<em>哪个时刻？</em></h2><div class="sense-grid">
+<section class="section" id="concept"><div class="wrap"><p class="num">05　/　反思</p><h2>我按了嗅闻键，却很少改变路线</h2>
+<div class="split"><figure><img src="assets/sniff_burst.png" loading="lazy" alt="黄色扇区指向最近的躲藏者。"><figcaption>黄色扇区指向最近的躲藏者。</figcaption></figure><div><h3>看得见的时候</h3><p>自己试玩时，只要还能看到前面那只狗，我就会跟着它跑。罗盘亮了两秒，我的走法却和没按键时差不多。</p><h3>追到拐角以后</h3><p>有两只狗跑得很近时，罗盘指的又未必是我一直在追的那只。我开始想，如果玩家闻到的是一只狗刚才走过的路，他们会怎样判断这条线索还值不值得追？</p></div></div>
+</div></section>
+
+<section class="section" id="mechanics"><div class="wrap"><p class="num">06　/　毕业设计</p><h2>毕业设计构想：兔子能骗过狗的鼻子吗？</h2>
+<p class="proposal">我的个人毕业设计方案把追逐改成了一只狗追三只兔子。狗能看见眼前的兔子，听见刚才的脚步，也能闻到更早留下的气味。兔子还可以制造假线索。下面是网页推演，狗追兔的版本尚未在 Godot 中实现。</p><div class="split"><figure id="scene"><div class="farm"><img src="assets/Seeker_View.png?v=5bc61e05" alt="狗面前的谷仓南门空无一人。左侧草丛有个青绿色小袋，一溜被压弯的草延伸到门内，右侧是棚屋。"><span class="focus-ring" aria-hidden="true"></span></div><figcaption>AI 辅助概念图 · 选择路线查看一种可能的结果，再次点击可重置。</figcaption></figure>
+ <div class="options"><p>兔子在谷仓南门消失了。左边草丛里的小袋子散发着浓烈的气味，一道被压弯的草痕通向门内。右边的棚屋旁又响起了脚步声。</p><button type="button" aria-pressed="false" data-i="0" aria-controls="outcome">01　低头检查袋子</button><button type="button" aria-pressed="false" data-i="1" aria-controls="outcome">02　绕到谷仓北门</button><button type="button" aria-pressed="false" data-i="2" aria-controls="outcome">03　循着脚步声去棚屋</button><div id="outcome" aria-live="polite" aria-atomic="true" class="answer"><p hidden>你凑近一闻，气味到袋口就断了。你认出了诱饵，可再抬头时，连棚屋那边的脚步声也停了。</p><p hidden>你看着倒伏的草，猜兔子会从另一头出来。沿外墙绕行时，你看不见门里的动静。刚到北门，一对长耳朵就探了出来。</p><p hidden>你在棚屋旁发现了另一只兔子。现在你有了新的追捕目标，却也错过了拦截原来那只兔子的机会。</p></div></div></div><p class="proposal" id="status">下一步，我会先做一段一对一追逐。让玩家沿同一条路线跑两次，只在其中一次放上诱饵，记录他们第一次往哪边转，再问他们依据了哪条线索。</p>
+</div></section>
+<div class="wrap extras" style="padding-block:36px 64px">
+<details class="fold" id="philosophy"><summary>毕业设计草案 · 三种感官如何影响追踪</summary><div class="sense-grid">
         <article class="sense-card vision">
           <span class="sense-icon" aria-hidden="true">
             <svg viewbox="0 0 64 64" focusable="false"><ellipse cx="32" cy="32" rx="25" ry="16" fill="none" stroke="currentColor" stroke-width="3.5"></ellipse><circle cx="32" cy="32" r="9" fill="currentColor"></circle><circle cx="35" cy="29" r="2.5" fill="#fffdf6"></circle></svg>
@@ -310,8 +292,44 @@
         </article>
       </div>
 
-      </details></div></section><section class="section" id="mechanics"><div class="wrap"><p class="num">04　/　网页互动推演</p><h2>到了谷仓门口，<em>你往哪儿追？</em></h2><div class="split"><figure id="scene"><div class="farm"><img src="assets/Seeker_View.png?v=5bc61e05" alt="狗面前的谷仓南门空无一人。左侧草丛有个青绿色小袋，一溜被压弯的草延伸到门内，右侧是棚屋。"><span class="focus-ring" aria-hidden="true"></span></div><figcaption>AI 辅助概念图 · 选择路线查看一种可能的结果，再次点击可重置。</figcaption></figure>
- <div class="options"><p>兔子在谷仓南门消失了。左边草丛里的小袋子散发着浓烈的气味，一道被压弯的草痕通向门内。右边的棚屋旁又响起了脚步声。</p><button type="button" aria-pressed="false" data-i="0" aria-controls="outcome">01　低头检查袋子</button><button type="button" aria-pressed="false" data-i="1" aria-controls="outcome">02　绕到谷仓北门</button><button type="button" aria-pressed="false" data-i="2" aria-controls="outcome">03　循着脚步声去棚屋</button><div id="outcome" aria-live="polite" aria-atomic="true" class="answer"><p hidden>你凑近一闻，气味到袋口就断了。你认出了诱饵，可再抬头时，连棚屋那边的脚步声也停了。</p><p hidden>你看着倒伏的草，猜兔子会从另一头出来。沿外墙绕行时，你看不见门里的动静。刚到北门，一对长耳朵就探了出来。</p><p hidden>你在棚屋旁发现了另一只兔子。现在你有了新的追捕目标，却也错过了拦截原来那只兔子的机会。</p></div></div></div></div></section><section class="section" id="visual"><div class="wrap"><p class="num">05　/　美术方向</p><h2>用黏土表现<em>兔子跑过的痕迹</em></h2><div class="pair"><figure><img src="assets/Barn_Chase.png" alt="谷仓追踪"><figcaption>概念图 · 低机位让脚印进入前景。</figcaption></figure><figure><img src="assets/Scent_Decoy.png" alt="兔子放置诱饵"><figcaption>概念图 · 扎口的小袋让气味诱饵有了可见的来源。</figcaption></figure></div><details class="fold"><summary>角色草案、气味丝带与地图</summary><div class="visual-intro-grid">
+      </details><details class="fold"><summary>对照两版规则</summary><div class="shift-panel">
+        <div class="shift-head">
+          <p class="panel-label">变化</p>
+          <h3>两版追逃规则对比</h3>
+        </div>
+        <table class="shift-table">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">维度</span></th>
+              <th scope="col">四狗原型</th>
+              <th scope="col">新版设计</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">角色</th>
+              <td>四只狗，一只追，三只躲。</td>
+              <td>一只狗追，三只兔子躲。</td>
+            </tr>
+            <tr>
+              <th scope="row">核心问题</th>
+              <td>躲藏者在哪里？</td>
+              <td>这条线索还值得追吗？</td>
+            </tr>
+            <tr>
+              <th scope="row">感官</th>
+              <td>观察对方的位置，嗅闻时罗盘短暂提示方向。</td>
+              <td>狗能循着气味追踪。兔子能听出狗在靠近，也能留下诱饵。</td>
+            </tr>
+            <tr>
+              <th scope="row">状态</th>
+              <td>可玩的 Windows 原型</td>
+              <td>已有规则草案、概念图和网页推演，尚无可玩版本。</td>
+            </tr>
+          </tbody>
+        </table></div></details></details>
+<details class="fold" id="visual"><summary>概念美术 · 黏土农场、角色与气味丝带</summary>
+<figure><img src="assets/Farm_Cast.png" loading="lazy" alt="AI 辅助概念图 · 一只狗与三只兔子"><figcaption>AI 辅助概念图 · 一只狗与三只兔子</figcaption></figure><div class="pair"><figure><img src="assets/Barn_Chase.png" alt="谷仓追踪"><figcaption>概念图 · 低机位让脚印进入前景。</figcaption></figure><figure><img src="assets/Scent_Decoy.png" alt="兔子放置诱饵"><figcaption>概念图 · 扎口的小袋让气味诱饵有了可见的来源。</figcaption></figure></div><details class="fold"><summary>角色草案、气味丝带与地图</summary><div class="visual-intro-grid">
         <div class="why-clay">
           <h3>为什么选黏土</h3>
           <p>手指从黏土上抬起来，指印还留在原地。我想把这种感觉用在谷仓门口的草地上。兔子跑出了画面，草叶上的压痕还能让玩家猜到它往哪里去了。</p>
@@ -355,21 +373,8 @@
           <img src="assets/map_study.svg" width="1600" height="1050" loading="lazy" alt="农场俯视概念地图：一条环路绕着中央有贯通通道的谷仓，左侧有小屋支路，右侧高草、池塘、绿篱和南入口。">
         </a>
         <figcaption><strong>谷仓的两个出口</strong>兔子可以穿过谷仓，也可以绕进棚屋旁的小路。高草挡住视线，东边的池塘又限制了狗能从哪里绕过去。<span class="caption-state">新版农场路线草图</span> <a class="plate-link" href="assets/map_study.svg" target="_blank" rel="noopener">打开原尺寸图 ↗</a></figcaption>
-      </figure></details></div></section><section class="section" id="status"><div class="wrap"><p class="num">06　/　试玩计划</p><h2>气味诱饵会改变玩家的第一次转向吗？</h2><div class="status-board">
-<article class="status-card implemented"><span class="status-label">可玩</span><h3>自测观察</h3><p>我自己试玩时，只要还能看见目标，嗅闻就很少影响选路。其他玩家是否也这样，还有待观察。</p></article>
-<article class="status-card development"><span class="status-label">设计中</span><h3>待实现的追逐片段</h3><p>网页推演的结果是预先写好的。下一步，我打算在 Godot 里先做一段一对一追逐，只保留一只狗、一只兔子和两个出口。</p></article>
-<article class="status-card planned"><span class="status-label">下一步</span><h3>对照试玩</h3><p>同一条路跑两次，其中一次放上诱饵。我会记下玩家第一次往哪边转，再问他们当时跟的是哪条线索。</p></article>
-</div><div class="reflection">
-        <p class="panel-label">设计取舍</p>
-        <p class="reflection-quote">如果玩家还是只靠眼睛追呢？</p>
-        <div class="reflection-copy">
-          <p>我想让玩家在谷仓前犹豫一下，权衡旧气味和刚响起的脚步声。要是一眼就能看到兔子跑到出口，这个选择就消失了。</p>
-          <p>我会先回到转角，看看兔子在哪里离开画面，又过了多久重新出现。</p>
-          <p>如果兔子已经跑出视野，玩家仍然没注意到地上的气味，我再试着把丝带画得更醒目。</p>
-        </div>
-      </div>
-
-      <div class="credits-grid">
+      </figure></details></details>
+<div class="credits-grid" style="margin-top:32px">
         <div class="credit-card">
           <p class="panel-label">工具与流程</p>
           <h3>个人职责与 AI 辅助</h3>
@@ -378,14 +383,14 @@
         </div>
         <aside class="credit-card records">
           <p class="panel-label">游戏试玩</p>
-          <h3>早期的四狗原型</h3>
+          <h3>四狗原型</h3>
           <ul class="record-list">
             <li><a href="https://naoziyichou.xin/artworks/following-the-scent/files/Windows_Game_2026-12-07.zip" download>下载 Windows 试玩版（ZIP）</a></li>
           </ul>
-          <p class="small-note">下载包内为可玩的四狗原型。</p>
+          <p class="small-note">Windows · 单人 · 键盘与鼠标</p>
         </aside>
       </div>
-      </div></section></main><footer class="site-footer">
+      </div></main><footer class="site-footer">
   <div class="wrap footer-inner">
     <span>Following the Scent · 课程原型与本科毕业设计方案</span>
     <span><a href="../../index.html?lang=zh#work">← 个人网站</a> · <a href="#home">返回顶部 ↑</a></span>

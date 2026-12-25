@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf7ee">
-<meta name="description" content="Choose a route at the barn and see how a four-dog Godot prototype led to a new design with one dog and three rabbits.">
+<meta name="description" content="A single-player hide-and-seek game made in Godot. Play as one of four dogs and choose whether to seek or hide.">
 <title>Following the Scent — Asymmetric Pursuit Game</title>
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="zh-CN" href="index_zh.html">
@@ -12,57 +12,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="../../site/assets/typography.css?v=20261225a">
-</head>
+<style>
+#home.cover img{aspect-ratio:16/9;object-fit:contain;border-radius:18px}
+#home.cover figcaption{position:static;background:none;padding:0;margin-top:10px}
+#roles,#testing{background:#efede1}
+#map .split img,#concept .split img{height:auto;aspect-ratio:auto}
+#map .split p,#concept .split p{max-width:54ch}
+#map .shot-grid img{aspect-ratio:16/9;object-fit:contain;background:#f8f2d6}
+#testing .test-grid{margin-block:24px}
+#mechanics p.proposal{max-width:72ch;margin:0 0 26px}
+#mechanics #status{background:transparent;margin:26px 0 0;padding:20px 0 0;border-top:1px solid #ffffff40}
+@media(max-width:760px){#map .shot-grid.compact{grid-template-columns:1fr}}
+</style></head>
 <body><a class="skip-link" href="#main">Skip to content</a>
- <header><div class="wrap top"><a href="../../index.html?lang=en#work">←   Chen Yang</a><nav><a href="#concept">Design goal</a><a href="#development">Prototype</a><a href="#philosophy">Senses</a><a href="#mechanics">Barn chase</a><a href="#visual">Art direction</a><a href="#status">Playtest plan</a></nav><a class="lang" href="index_zh.html">中文 ↗</a></div></header>
+ <header><div class="wrap top"><a href="../../index.html?lang=en#work">←   Chen Yang</a><nav><a href="#development">Game</a><a href="#roles">Roles</a><a href="#map">Scent & map</a><a href="#testing">Testing</a><a href="#concept">Reflection</a><a href="#mechanics">Next steps</a></nav><a class="lang" href="index_zh.html">中文 ↗</a></div></header>
  <main id="main"><div id="home" class="wrap cover"><div><p class="num">03   /   GAME DESIGN   ·   GODOT</p>
  <h1>Following<br><em>the Scent</em></h1>
- <h3>Can a rabbit fool a dog’s nose?</h3>
- <p>I built a hide-and-seek game with four dogs in Godot. My final year proposal puts one dog on the trail of three rabbits that can leave false scents.</p>
- <a class="go" href="#mechanics">Try the barn scenario　↘</a></div>
- <figure><img src="assets/Farm_Cast.png" alt="Farm concept art showing a dog chasing three rabbits"><figcaption>Final year project proposal · AI-assisted concept art</figcaption></figure></div>
- <div class="wrap ledger"><span>Single-player hide-and-seek</span><span>AIM3193   /   2026</span><a href="#development">Four-dog prototype · Video &amp; download ↘</a></div><section class="section" id="concept"><div class="wrap"><p class="num">01　/　Design goal</p><h2>When would sniffing <em>change my route?</em></h2>
- <div class="split"><figure><img src="assets/sniff_burst.png" alt="Sniff cue in the Godot prototype"><figcaption>Godot screenshot · The yellow sector points towards a hider.</figcaption></figure>
- <div><h3>I could already see who to chase</h3>
-        <p>In my course prototype, one dog has to catch three others. When I pressed Space, a yellow sector pointed towards the nearest dog. In my own runs, I usually kept chasing the dog I could see, even after I used the cue.</p>
-        <h3>Two doors, one decision</h3>
-        <p>The sheds on my map have two doors. Once a wall cuts off the view, a sound at one door and a scent at the other could give the seeker a reason to hesitate.</p>
-        <p>I gave the rabbits in my proposal a way to influence that decision. They can plant a scent or make a noise away from their escape route.</p></div></div><details class="fold"><summary>Compare the two designs</summary><div class="shift-panel">
-        <div class="shift-head">
-          <p class="panel-label">THE SHIFT</p>
-          <h3>How the chase changed</h3>
-        </div>
-        <table class="shift-table">
-          <thead>
-            <tr>
-              <th scope="col"><span class="sr-only">Dimension</span></th>
-              <th scope="col">Four-dog prototype</th>
-              <th scope="col">Proposed redesign</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Cast</th>
-              <td>One dog seeks and three dogs hide.</td>
-              <td>One dog seeks and three rabbits hide.</td>
-            </tr>
-            <tr>
-              <th scope="row">Central question</th>
-              <td>Where is the hider?</td>
-              <td>Is this clue still worth following?</td>
-            </tr>
-            <tr>
-              <th scope="row">Senses</th>
-              <td>The seeker can watch the hiders and sniff for a brief directional cue.</td>
-              <td>The dog can follow a trail. Rabbits can hear the dog approach and leave decoys.</td>
-            </tr>
-            <tr>
-              <th scope="row">Status</th>
-              <td>Playable Windows prototype</td>
-              <td>Rules, concept art and a web scenario. No playable build yet.</td>
-            </tr>
-          </tbody>
-        </table></div></details></div></section><section class="section" id="development"><div class="wrap"><p class="num">02　/　AIM3193 · Godot</p><h2>Inside the four-dog prototype</h2><div class="build-grid">
+ <h3>Four dogs. One seeker. Three hiders.</h3><p>In this single-player game of hide-and-seek, you can sniff out three dogs or hide from the seeker. The seeker has 150 seconds to catch all three. If one gets away, the hiders win.</p>
+<a class="go" href="#development">Watch gameplay　↓</a></div>
+<figure><img src="assets/seeker_search.png" alt="The seeker chasing dogs across the courtyard"><figcaption>Godot prototype · Seeker view</figcaption></figure></div>
+<div class="wrap ledger"><span>Solo course project · Godot 4.7.2</span><span>AIM3193　/　2026</span><a href="#download">Download for Windows ↓</a></div>
+<section class="section" id="development"><div class="wrap"><p class="num">01　/　Game</p><h2>Would you rather seek or hide?</h2>
+<div class="build-grid">
         <div>
           <div class="media-head">
             <span class="plate-kicker">GAMEPLAY FOOTAGE</span>
@@ -72,22 +43,22 @@
             <div class="video-frame">
               <iframe src="https://www.youtube-nocookie.com/embed/GbdrQJYwgzY?rel=0&amp;hl=en" title="Following the Scent — Project showcase" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0"></iframe>
             </div>
-            <p class="video-caption">Watch the yellow sector when the seeker sniffs. It shows a direction for two seconds, but gives no distance or target identity.</p>
+            <p class="video-caption">Watch the compass at the bottom of the screen. When a yellow sector lights up, compare its direction with the path the seeker takes.</p>
             <p class="video-download"><a href="https://youtu.be/GbdrQJYwgzY" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p>
           </div>
         </div>
 
         <aside class="build-facts">
           <p class="panel-label">IMPLEMENTED · WINDOWS BUILD</p>
-          <h3>Round rules and controls</h3>
+          <h3>Playing a round</h3>
           <dl>
             <div><dt>Round</dt><dd>After 12 seconds of preparation, the seeker has 150 seconds to catch all three hiders.</dd></div>
             <div><dt>Roles</dt><dd>You choose to seek or hide. AI controls the other three dogs.</dd></div>
-            <div><dt>Senses</dt><dd>One of eight compass sectors lights up for 2 seconds to show the nearest hider’s direction. The sniff has a 10-second cooldown.</dd></div>
-            <div><dt>Movement</dt><dd>Both roles can sprint. Hiders can turn invisible for up to 3 seconds, with a 16-second cooldown.</dd></div>
-            <div><dt>Capture</dt><dd>The seeker must stay within 1.1 m of the hider with a clear line of sight for 0.15 seconds.</dd></div>
-            <div><dt>Map</dt><dd>56 × 44 m, 11 hiding spots, passable sheds and a hollow barn.</dd></div>
-            <div><dt>Checks</dt><dd>48 automated rule checks passed (7 December 2026).</dd></div>
+
+
+
+
+
           </dl>
           <details class="build-controls">
             <summary>Keyboard and mouse</summary>
@@ -98,23 +69,53 @@
               <li><code>Esc</code> pause; <code>1</code> / <code>2</code> choose a role on the start screen</li>
             </ul>
           </details>
-          <p class="build-download"><a class="button" href="https://naoziyichou.xin/artworks/following-the-scent/files/Windows_Game_2026-12-07.zip" download>Download the four-dog build · Windows</a></p>
-          <p class="small-note">Windows build</p>
+          <p class="build-download" id="download" style="scroll-margin-top:100px"><a class="button" href="https://naoziyichou.xin/artworks/following-the-scent/files/Windows_Game_2026-12-07.zip" download>Download the four-dog build · Windows</a></p>
+
         </aside>
       </div>
 
-      <div class="shot-grid compact">
+
+</div></section>
+
+<section class="section" id="roles"><div class="wrap"><p class="num">02　/　Roles</p><h2>What each dog knows</h2>
+<p class="section-intro">My first build only let you seek. Adding an AI seeker meant I could put players on the other side of the chase. A hider has to decide when to leave cover, often before the seeker comes into view.</p><div class="shot-grid compact">
         <figure>
           <img src="assets/seeker_search.png" width="1280" height="720" loading="lazy" alt="Current four-dog build: the seeker dog with an eight-direction sniff compass.">
-          <figcaption><strong>Current build, seeker view.</strong>The yellow sector shows direction. The player still has to judge distance.</figcaption>
+          <figcaption><strong>Seeker · Sniff</strong>　Space gives you a direction for two seconds. With a ten-second cooldown, using it now can leave you guessing at the next corner.</figcaption>
         </figure>
         <figure>
           <img src="assets/hider_hud.png" width="1280" height="720" loading="lazy" alt="Current four-dog build: the hider view with round timer, team count and proximity warning.">
-          <figcaption><strong>Current build, hider view.</strong> A proximity warning tells the hider when the seeker is close.</figcaption>
+          <figcaption><strong>Hider · Invisibility</strong>　A warning tells you when the seeker is close. Press Q to disappear for up to three seconds, then wait sixteen seconds before using it again.</figcaption>
         </figure>
       </div>
 
-      <details class="fold"><summary>Development log and testing</summary><div class="timeline-block">
+      <p class="section-intro">Once caught, you watch the AI seeker until the round ends. Your teammates can still win, but the first player caught may spend a long time waiting.</p>
+</div></section>
+
+<section class="section" id="map"><div class="wrap"><p class="num">03　/　Scent & map</p><h2>Which way around the wall?</h2>
+<div class="split"><figure><img src="assets/courtyard_pass3.png" loading="lazy" alt="Courtyard layout · 56 × 44 m, 11 hiding spots"><figcaption>Courtyard layout · 56 × 44 m, 11 hiding spots</figcaption></figure><div><h3>An eight-way compass</h3><p>A sniff locks onto the nearest dog still in hiding. One of eight sectors lights up and tracks that dog as it moves. You know the direction, but you still have to work out which dog you’re tracking and how far away it is.</p><h3>A wall blocks a catch</h3><p>A sniff can point through a wall. A catch requires a clear line of sight within 1.1 metres for 0.15 seconds. Even with a bearing, the seeker still has to find a way around the wall.</p></div></div>
+<div class="shot-grid compact"><figure><img src="assets/map_overview.png" loading="lazy" alt="From above, you can see how walls separate dogs that are only a few steps apart."><figcaption>From above, you can see how walls separate dogs that are only a few steps apart.</figcaption></figure><figure><img src="assets/barn_through_pass3.png" loading="lazy" alt="Two doors let a hider slip out the back of the barn or a seeker cut straight through it."><figcaption>Two doors let a hider slip out the back of the barn or a seeker cut straight through it.</figcaption></figure></div>
+</div></section>
+
+<section class="section" id="testing"><div class="wrap"><p class="num">04　/　Testing</p><h2>From two dogs to four</h2>
+<p class="section-intro">My first 38 × 30 metre map felt too exposed when I played it. I enlarged the courtyard, added hiding spots and opened up the sheds and barn so players could run through them.</p><div class="test-grid">
+          <article class="test-card">
+            <span class="badge implemented">Tested</span>
+            <h4>Automated rule checks</h4>
+            <p>The first build passed 29 automated checks. By 7 December, 48 checks covered capture, role selection, spawn clearance and AI decisions.</p>
+          </article>
+          <article class="test-card">
+            <span class="badge implemented">Feedback</span>
+            <h4>One informal playtest</h4>
+            <p>On 7 December, one remote player tried both roles. They wrote that they missed the cloak key and couldn’t tell whether their first catch counted. I flagged both cues for revision. This session gave me no route data.</p>
+          </article>
+          <article class="test-card planned">
+            <span class="badge planned">Planned</span>
+            <h4>Next playtest</h4>
+            <p>I plan to ask three or four players to try both roles without prompting them to sniff. I’ll note when they use the cue and whether they turn afterwards.</p>
+          </article>
+        </div>
+      <details class="fold"><summary>View the five prototype milestones</summary><div class="timeline-block">
         <div class="block-head">
           <p class="panel-label">DEVELOPMENT PROCESS</p>
           <h3>Prototype timeline</h3>
@@ -155,42 +156,23 @@
               <p>I added two-door sheds and a hollow barn so a hider could enter on one side and leave on the other.</p>
             </div>
           </li>
-          <li class="t-current">
-            <div class="t-date">DEC 2026</div>
-            <div class="t-body">
-              <span class="badge dev">In development</span>
-              <h4>From compass cues to scent decoys</h4>
-              <p>I rarely changed direction after sniffing in my own tests. I began sketching a chase where scent and sound point to different places.</p>
-            </div>
-          </li>
+
         </ol>
       </div>
 
-      <div class="testing-block">
-        <div class="block-head">
-          <p class="panel-label">TESTING</p>
-          <h3>Tests and next steps</h3>
-        </div>
-        <div class="test-grid">
-          <article class="test-card">
-            <span class="badge implemented">Implemented</span>
-            <h4>Automated rule checks</h4>
-            <p>The first build passed 29 automated checks. By 7 December, 48 checks covered capture, role selection, spawn clearance and AI decisions.</p>
-          </article>
-          <article class="test-card">
-            <span class="badge implemented">Implemented</span>
-            <h4>One informal playtest</h4>
-            <p>On 7 December, one remote player tried both roles. They wrote that they missed the cloak key and couldn’t tell whether their first catch counted. I flagged both cues for revision. This session gave me no route data.</p>
-          </article>
-          <article class="test-card planned">
-            <span class="badge planned">Planned</span>
-            <h4>Formal playtests</h4>
-            <p>I plan to ask three or four players to try both roles without prompting them to sniff. I’ll note when they use the cue and whether they turn afterwards.</p>
-          </article>
-        </div>
-      </div>
+      </details>
+</div></section>
 
-      </details></div></section><section class="section" id="philosophy"><div class="wrap"><p class="num">03　/　Proposed sensory rules</p><h2>How old is <em>each clue?</em></h2><div class="sense-grid">
+<section class="section" id="concept"><div class="wrap"><p class="num">05　/　Reflection</p><h2>I sniffed, but rarely changed course</h2>
+<div class="split"><figure><img src="assets/sniff_burst.png" loading="lazy" alt="The yellow sector points to the closest hider."><figcaption>The yellow sector points to the closest hider.</figcaption></figure><div><h3>While the dog was in sight</h3><p>In my own runs, I kept following the dog in front of me for as long as I could see it. The compass lit up for two seconds, but I took much the same route as before.</p><h3>At a blind corner</h3><p>When two dogs ran close together, the compass could pick a different dog from the one I was chasing. What if I could smell the path a dog had taken? How would I decide whether the trail was still worth following?</p></div></div>
+</div></section>
+
+<section class="section" id="mechanics"><div class="wrap"><p class="num">06　/　Next steps</p><h2>Final year proposal · Can a rabbit fool a dog’s nose?</h2>
+<p class="proposal">For my final year project, I’m proposing a chase between one dog and three rabbits. Sight shows where a rabbit is now, footsteps suggest where it was a moment ago, and scent can linger or be planted. The choices below are scripted for this page. The rabbit chase is not yet playable in Godot.</p><div class="split"><figure id="scene"><div class="farm"><img src="assets/Seeker_View.png?v=5bc61e05" alt="The dog faces an empty barn doorway. A teal pouch lies on the left, flattened grass leads inside and a shed stands on the right."><span class="focus-ring" aria-hidden="true"></span></div><figcaption>AI-assisted concept art · Select a route to reveal one possible outcome. Select it again to reset.</figcaption></figure>
+ <div class="options"><p>You lose sight of the rabbit at the south door. A strong scent comes from a pouch on your left. Flattened grass leads inside. To your right, you hear footsteps by the shed.</p><button type="button" aria-pressed="false" data-i="0" aria-controls="outcome">01　Check the pouch</button><button type="button" aria-pressed="false" data-i="1" aria-controls="outcome">02　Circle round to the north door</button><button type="button" aria-pressed="false" data-i="2" aria-controls="outcome">03　Follow the footsteps to the shed</button><div id="outcome" aria-live="polite" aria-atomic="true" class="answer"><p hidden>The scent stops at the mouth of the pouch. You’ve spotted the decoy, but by the time you look up, the footsteps have fallen silent.</p><p hidden>The flattened grass makes you think the rabbit ran through the barn. You lose sight of the entrance as you run along the outer wall. At the north door, a pair of long ears peeks out.</p><p hidden>You find a different rabbit by the shed. You have a new target, but you’ve missed the chance to intercept the first rabbit.</p></div></div></div><p class="proposal" id="status">I plan to build a short chase with one dog and one rabbit, then compare the same route with and without a decoy. I’ll record the first turn and ask which clue the player followed.</p>
+</div></section>
+<div class="wrap extras" style="padding-block:36px 64px">
+<details class="fold" id="philosophy"><summary>Proposal · Sight, sound and scent</summary><div class="sense-grid">
         <article class="sense-card vision">
           <span class="sense-icon" aria-hidden="true">
             <svg viewbox="0 0 64 64" focusable="false"><ellipse cx="32" cy="32" rx="25" ry="16" fill="none" stroke="currentColor" stroke-width="3.5"></ellipse><circle cx="32" cy="32" r="9" fill="currentColor"></circle><circle cx="35" cy="29" r="2.5" fill="#fffdf6"></circle></svg>
@@ -310,8 +292,44 @@
         </article>
       </div>
 
-      </details></div></section><section class="section" id="mechanics"><div class="wrap"><p class="num">04　/　Interactive design sketch</p><h2>Which way would you turn <em>at the barn?</em></h2><div class="split"><figure id="scene"><div class="farm"><img src="assets/Seeker_View.png?v=5bc61e05" alt="The dog faces an empty barn doorway. A teal pouch lies on the left, flattened grass leads inside and a shed stands on the right."><span class="focus-ring" aria-hidden="true"></span></div><figcaption>AI-assisted concept art · Select a route to reveal one possible outcome. Select it again to reset.</figcaption></figure>
- <div class="options"><p>You lose sight of the rabbit at the south door. A strong scent comes from a pouch on your left. Flattened grass leads inside. To your right, you hear footsteps by the shed.</p><button type="button" aria-pressed="false" data-i="0" aria-controls="outcome">01　Check the pouch</button><button type="button" aria-pressed="false" data-i="1" aria-controls="outcome">02　Circle round to the north door</button><button type="button" aria-pressed="false" data-i="2" aria-controls="outcome">03　Follow the footsteps to the shed</button><div id="outcome" aria-live="polite" aria-atomic="true" class="answer"><p hidden>The scent stops at the mouth of the pouch. You’ve spotted the decoy, but by the time you look up, the footsteps have fallen silent.</p><p hidden>The flattened grass makes you think the rabbit ran through the barn. You lose sight of the entrance as you run along the outer wall. At the north door, a pair of long ears peeks out.</p><p hidden>You find a different rabbit by the shed. You have a new target, but you’ve missed the chance to intercept the first rabbit.</p></div></div></div></div></section><section class="section" id="visual"><div class="wrap"><p class="num">05　/　Art direction</p><h2>How clay can show <em>where a rabbit ran</em></h2><div class="pair"><figure><img src="assets/Barn_Chase.png" alt="Tracking across the farm"><figcaption>Concept art · A low camera puts tracks in the foreground.</figcaption></figure><figure><img src="assets/Scent_Decoy.png" alt="Rabbit placing a decoy"><figcaption>Concept art · A tied pouch gives the decoy a visible source.</figcaption></figure></div><details class="fold"><summary>Character studies, scent ribbons and map</summary><div class="visual-intro-grid">
+      </details><details class="fold"><summary>Compare the two designs</summary><div class="shift-panel">
+        <div class="shift-head">
+          <p class="panel-label">THE SHIFT</p>
+          <h3>How the chase changed</h3>
+        </div>
+        <table class="shift-table">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Dimension</span></th>
+              <th scope="col">Four-dog prototype</th>
+              <th scope="col">Proposed redesign</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Cast</th>
+              <td>One dog seeks and three dogs hide.</td>
+              <td>One dog seeks and three rabbits hide.</td>
+            </tr>
+            <tr>
+              <th scope="row">Central question</th>
+              <td>Where is the hider?</td>
+              <td>Is this clue still worth following?</td>
+            </tr>
+            <tr>
+              <th scope="row">Senses</th>
+              <td>The seeker can watch the hiders and sniff for a brief directional cue.</td>
+              <td>The dog can follow a trail. Rabbits can hear the dog approach and leave decoys.</td>
+            </tr>
+            <tr>
+              <th scope="row">Status</th>
+              <td>Playable Windows prototype</td>
+              <td>Rules, concept art and a web scenario. No playable build yet.</td>
+            </tr>
+          </tbody>
+        </table></div></details></details>
+<details class="fold" id="visual"><summary>Concept art · The clay farm, characters and scent trails</summary>
+<figure><img src="assets/Farm_Cast.png" loading="lazy" alt="AI-assisted concept art · One dog and three rabbits"><figcaption>AI-assisted concept art · One dog and three rabbits</figcaption></figure><div class="pair"><figure><img src="assets/Barn_Chase.png" alt="Tracking across the farm"><figcaption>Concept art · A low camera puts tracks in the foreground.</figcaption></figure><figure><img src="assets/Scent_Decoy.png" alt="Rabbit placing a decoy"><figcaption>Concept art · A tied pouch gives the decoy a visible source.</figcaption></figure></div><details class="fold"><summary>Character studies, scent ribbons and map</summary><div class="visual-intro-grid">
         <div class="why-clay">
           <h3>Why clay?</h3>
           <p>A fingerprint stays in clay after you lift your hand. I wanted the flattened grass at the barn to work the same way, giving the dog a clue even after the rabbit disappears.</p>
@@ -355,21 +373,8 @@
           <img src="assets/map_study.svg" width="1600" height="1050" loading="lazy" alt="Top-down farm map study. A loop of path runs around a barn with a central through-route, with a shed spur, a tall grass patch, a pond, a hedge lane and a south gate.">
         </a>
         <figcaption><strong>Two ways out of the barn</strong>The rabbit can cut through the barn or take a path by the shed. Tall grass blocks the dog’s view, and the pond limits the detour to the east.<span class="caption-state">Proposed farm layout</span> <a class="plate-link" href="assets/map_study.svg" target="_blank" rel="noopener">Open full-size study ↗</a></figcaption>
-      </figure></details></div></section><section class="section" id="status"><div class="wrap"><p class="num">06　/　Playtest plan</p><h2>Would a decoy change the first turn?</h2><div class="status-board">
-<article class="status-card implemented"><span class="status-label">PLAYABLE</span><h3>What I observed</h3><p>When I could still see a dog, I rarely changed course after sniffing. I want to find out whether other players do the same.</p></article>
-<article class="status-card development"><span class="status-label">IN DESIGN</span><h3>What I still need to build</h3><p>The barn choices on this page have scripted outcomes. I plan to build a short chase in Godot with one dog, one rabbit and two exits.</p></article>
-<article class="status-card planned"><span class="status-label">NEXT</span><h3>The comparison</h3><p>I’ll keep the route fixed and add a decoy to one run. I’ll record the first turn and ask which clue the player followed.</p></article>
-</div><div class="reflection">
-        <p class="panel-label">DESIGN QUESTION</p>
-        <p class="reflection-quote">What if players still rely on sight alone?</p>
-        <div class="reflection-copy">
-          <p>At the barn, I want players to weigh an old trail against a recent sound. That choice disappears if they can see the rabbit all the way to the exit.</p>
-          <p>I’ll first check the sightline from the corner. Where does the rabbit leave the frame, and how soon does it reappear?</p>
-          <p>If the rabbit is already out of sight and players still miss the trail, I’ll try making the ribbon easier to see.</p>
-        </div>
-      </div>
-
-      <div class="credits-grid">
+      </figure></details></details>
+<div class="credits-grid" style="margin-top:32px">
         <div class="credit-card">
           <p class="panel-label">TOOLS &amp; PROCESS</p>
           <h3>My role and use of AI</h3>
@@ -378,14 +383,14 @@
         </div>
         <aside class="credit-card records">
           <p class="panel-label">PLAY THE PROTOTYPE</p>
-          <h3>Earlier four-dog prototype</h3>
+          <h3>Four-dog prototype</h3>
           <ul class="record-list">
             <li><a href="https://naoziyichou.xin/artworks/following-the-scent/files/Windows_Game_2026-12-07.zip" download>Download for Windows (ZIP)</a></li>
           </ul>
-          <p class="small-note">This download contains the original four-dog game.</p>
+          <p class="small-note">Windows · Single player · Keyboard and mouse</p>
         </aside>
       </div>
-      </div></section></main><footer class="site-footer">
+      </div></main><footer class="site-footer">
   <div class="wrap footer-inner">
     <span>Following the Scent · Course prototype and final year project proposal</span>
     <span><a href="../../index.html?lang=en#work">← Personal site</a> · <a href="#home">Back to top ↑</a></span>
