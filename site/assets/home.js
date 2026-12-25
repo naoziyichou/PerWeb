@@ -8,7 +8,6 @@
 
   /* ------------------------------------------------------------ 语言切换 */
   var langBtn = document.getElementById('langBtn');
-  var STORE_KEY = 'site-lang';
 
   function applyLang(lang) {
     root.setAttribute('data-lang', lang);
@@ -23,23 +22,12 @@
     }
   }
 
-  var saved = null;
-  try { saved = localStorage.getItem(STORE_KEY); } catch (e) { /* 隐私模式忽略 */ }
-
-  /* ?lang=en 可以直接分享英文版，不写入本地偏好 */
-  var queryLang = null;
-  try {
-    queryLang = new URLSearchParams(window.location.search).get('lang');
-  } catch (e) { /* 老浏览器忽略 */ }
-  if (queryLang === 'en' || queryLang === 'zh') { saved = queryLang; }
-
-  applyLang(saved === 'zh' ? 'zh' : 'en');
+  applyLang(new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en');
 
   if (langBtn) {
     langBtn.addEventListener('click', function () {
       var next = root.getAttribute('data-lang') === 'en' ? 'zh' : 'en';
       applyLang(next);
-      try { localStorage.setItem(STORE_KEY, next); } catch (e) { /* ignore */ }
 
       /* 手动切换后同步 ?lang=，否则刷新会又被参数拉回英文 */
       if (window.history && window.history.replaceState) {

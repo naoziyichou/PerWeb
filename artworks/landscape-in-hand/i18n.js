@@ -1,13 +1,8 @@
 /* Bilingual interface for Landscape in Hand.
-   An explicit ?lang= wins; otherwise use the stored choice, then English. */
+   Use English unless the URL explicitly requests Chinese. */
 (function () {
   'use strict';
-  var STORE = 'landscape-lang';
-  var query = null;
-  try { query = new URLSearchParams(location.search).get('lang'); } catch (e) { /* ignore */ }
-  var saved = null;
-  try { saved = localStorage.getItem(STORE); } catch (e) { /* ignore */ }
-  var lang = query === 'zh' || query === 'en' ? query : (saved === 'zh' ? 'zh' : 'en');
+  var lang = new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en';
 
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   document.documentElement.setAttribute('data-lang', lang);
@@ -60,7 +55,6 @@
     set: function (next) {
       if (next !== 'zh' && next !== 'en') return;
       lang = next;
-      try { localStorage.setItem(STORE, lang); } catch (e) { /* ignore */ }
       try {
         var url = new URL(location.href);
         url.searchParams.set('lang', lang);

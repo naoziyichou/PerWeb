@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#faf4db" />
 <title>CHEN Yang · Games &amp; Interactive Media</title>
 <meta name="description" content="Game design and interactive media portfolio of CHEN Yang, an undergraduate at BNBU.">
-<script>try{var q=new URLSearchParams(location.search).get('lang');var l=q==='zh'||q==='en'?q:localStorage.getItem('site-lang');if(l==='zh'){document.documentElement.dataset.lang='zh';document.documentElement.lang='zh-CN';}}catch(e){}</script>
+<script>if(new URLSearchParams(location.search).get('lang')==='zh'){document.documentElement.dataset.lang='zh';document.documentElement.lang='zh-CN';}</script>
   <link rel="stylesheet" href="site/assets/style.css?v=20261213d" />
 <style>.hero-grid>.portrait{display:block;width:min(100%,410px);margin:0 auto;padding:0;background:none;border:0;cursor:pointer;touch-action:manipulation}
 .portrait svg{display:block;width:100%;overflow:visible}
@@ -187,7 +187,7 @@ figure{margin:0}figure img{width:100%;border-radius:14px}figcaption{margin-top:1
 <p><span class="zh">想了解作品或交流游戏设计，欢迎给我写信。</span><span class="en" lang="en">If you’d like to discuss a project or ask how I made it, feel free to email me.</span></p>
 <a href="mailto:ChenYang20050724@gmail.com">ChenYang20050724@gmail.com</a>　<a href="https://github.com/naoziyichou">GitHub ↗</a></div></section>
 </main><footer class="site-footer"><div class="wrap footer-inner"><span class="zh">陈阳</span><span class="en" lang="en">CHEN Yang</span><a href="#home"><span class="zh">回到顶部 ↑</span><span class="en" lang="en">Back to top ↑</span></a></div></footer>
-<script src="site/assets/home.js" defer></script>
+<script src="site/assets/home.js?v=en-default" defer></script>
 <script>(()=>{
  const avatar=document.querySelector('.portrait'), eyes=avatar.querySelectorAll('.pupil');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
