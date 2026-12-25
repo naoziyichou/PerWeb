@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="zh-CN" data-lang="zh">
+<html lang="en" data-lang="en">
 <head>
+<link rel="icon" href="site/assets/favicon.svg" type="image/svg+xml">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#faf4db" />
-<title>陈阳 · 游戏与交互媒体设计 / Chen Yang — Game &amp; Interactive Media Designer</title>
-<meta name="description" content="陈阳（Laurentia）的游戏与交互媒体作品集。通过《刺桐旧梦》《Following the Scent》《风轮之旅》和《8号诊所》，探索互动叙事、感官线索与关卡设计。另收录《掌中山水》和《星火燎原》实习经历。" />
+<title>CHEN Yang · Games &amp; Interactive Media</title>
+<meta name="description" content="Game design and interactive media portfolio of CHEN Yang, an undergraduate at BNBU.">
+<script>try{var q=new URLSearchParams(location.search).get('lang');var l=q==='zh'||q==='en'?q:localStorage.getItem('site-lang');if(l==='zh'){document.documentElement.dataset.lang='zh';document.documentElement.lang='zh-CN';}}catch(e){}</script>
   <link rel="stylesheet" href="site/assets/style.css?v=20261213d" />
 <style>.hero-grid>.portrait{display:block;width:min(100%,410px);margin:0 auto;padding:0;background:none;border:0;cursor:pointer;touch-action:manipulation}
 .portrait svg{display:block;width:100%;overflow:visible}
@@ -41,12 +43,32 @@
 .piece:hover:after,.piece:focus-within:after{background:var(--straw)}
 .piece:focus-within{outline:3px solid var(--grass);outline-offset:3px}
 .piece .hook,#spark-ignites p{color:var(--ink-soft);font-size:16px;line-height:1.5;margin:0}
-#spark-ignites{display:flex;align-items:center;gap:24px;border-block:1px solid var(--line-strong);padding:24px 0;margin-top:36px}
-#spark-ignites img{width:24%;border-radius:10px}
-#spark-ignites h3{font-size:22px;margin:4px 0}
-#spark-ignites small{color:var(--muted)}
-@media(max-width:950px){.pieces{gap:14px}.piece-info{padding:15px}.piece>img{aspect-ratio:2.12}.piece .hook{font-size:15px}}
-@media(max-width:700px){.pieces{grid-template-columns:1fr}#spark-ignites{display:block}#spark-ignites img{width:100%;margin-bottom:14px}.piece h3{font-size:24px}}
+:root{--body:"Segoe UI",Arial,Helvetica,sans-serif;--display:var(--body);--leading:1.62;--space:clamp(48px,6vw,92px)}
+:root[data-lang=zh]{--body:"Microsoft YaHei","PingFang SC",sans-serif;--leading:1.8}
+body,.piece .hook,#spark-ignites p,.hero .intro,.bio p,#contact p{font:400 17px/var(--leading) var(--body)}
+.section{padding-block:var(--space);scroll-margin-top:84px}
+.wrap{width:min(90%,1140px)}
+.hero h1{font:750 clamp(44px,6vw,84px)/1.1 var(--display);letter-spacing:-.045em;margin:18px 0}
+.hero .lede{font:600 clamp(20px,2vw,26px)/1.4 var(--body)}
+.section h2{font:700 clamp(30px,4vw,48px)/1.15 var(--display);margin:0 0 26px;max-width:none}
+.section .more{margin-top:var(--space)}
+.piece>img{aspect-ratio:16/9}
+.piece .kind,figcaption{font:600 14px/1.5 var(--body);color:#52643b}
+.bio{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:5vw}
+figure{margin:0}figure img{width:100%;border-radius:14px}figcaption{margin-top:10px}
+:focus-visible{outline:3px solid var(--pond);outline-offset:3px}
+#method{scroll-margin-top:140px}
+.bio p + p{margin-top:1em}
+@media(max-width:900px){
+.hero-grid{grid-template-columns:1fr;gap:24px}.hero-grid>.portrait{width:min(54%,245px)}
+.bio{grid-template-columns:1fr}.pieces{gap:16px}.piece-info{padding:16px}}
+@media(max-width:700px){
+.pieces{grid-template-columns:1fr}.header-inner{display:grid;grid-template-columns:1fr auto;gap:4px}
+.site-nav{grid-area:2/1/3/3;width:100%;justify-content:space-between}
+.site-nav a{font-size:14px}.lang-switch{position:static;grid-area:1/2}
+.section{scroll-margin-top:106px}.hero{padding:34px 0;min-height:0}
+.piece .hook,#spark-ignites p,.hero .intro,.bio p,#contact p{font-size:16px}
+.hero-actions{gap:8px}.hero-actions .button{padding-inline:14px}}
 </style>
 </head>
 <body>
@@ -54,16 +76,15 @@
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#home" aria-label="陈阳 · 回到顶部">
+    <a class="brand" href="#home" aria-label="CHEN Yang">
       <span class="brand-mark" aria-hidden="true"></span>
       <span>
-        <span class="brand-name">陈阳 <span class="brand-sub">Chen Yang</span></span>
+        <span class="brand-name"><span class="zh">陈阳</span><span class="en" lang="en">CHEN Yang</span></span>
       </span>
     </a>
-    <nav class="site-nav" aria-label="主要章节">
+    <nav class="site-nav" aria-label="Navigation">
       <a href="#home"><span class="zh">首页</span><span class="en" lang="en">Home</span></a>
       <a href="#work"><span class="zh">作品</span><span class="en" lang="en">Work</span></a>
-      <a href="#method"><span class="zh">方法</span><span class="en" lang="en">Method</span></a>
       <a href="#about"><span class="zh">关于</span><span class="en" lang="en">About</span></a>
       <a href="#contact"><span class="zh">联系</span><span class="en" lang="en">Contact</span></a>
     </nav>
@@ -77,33 +98,12 @@
   <section id="home" class="section hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">
-          <span class="zh">探索记录 · 2026 年 12 月</span>
-          <span class="en" lang="en">A working notebook · December 2026</span>
-        </p>
-        <h1>
-          <span class="zh">陈阳<span class="dot">.</span></span>
-          <span class="en" lang="en">Chen Yang<span class="dot">.</span></span>
-        </h1>
-        <p class="lede">
-          <span class="zh">游戏与交互媒体设计师</span>
-          <span class="en" lang="en">Game &amp; Interactive Media Designer</span>
-        </p>
-        <p class="intro">
-          <span class="zh">我设计互动叙事、感官线索和关卡。玩家会在哪儿停下，注意到什么，又为什么回头？我用 AI 辅助制作可玩的原型，把这些问题放进游戏里试一试。</span>
-          <span class="en" lang="en">I design stories, sensory cues and levels for games. Where will players pause? What will they notice? What might make them turn back? I use AI to help build playable prototypes so I can test those questions.</span>
-        </p>
-        <div class="status-row" role="list">
-          <span role="listitem"><span class="zh">BNBU · 动画与互动媒体</span><span class="en" lang="en">BNBU · Animation &amp; Interactive Media</span></span>
-            <span role="listitem"><span class="zh">4 件主作品 · 1 段实习</span><span class="en" lang="en">4 main pieces · 1 internship</span></span>
-        </div>
-        <div class="hero-actions">
-          <a class="button" href="#work"><span class="zh">看作品</span><span class="en" lang="en">See the work</span></a>
-          <a class="button ghost" href="#method"><span class="zh">我怎么做</span><span class="en" lang="en">How I work</span></a>
-          <a class="button ghost" href="#about"><span class="zh">关于我</span><span class="en" lang="en">About me</span></a>
-        </div>
-      </div>
-      <button type="button" class="portrait" aria-label="和陈阳打个招呼 / Say hi to Chen Yang">
+<p class="eyebrow"><span class="zh">游戏设计与交互媒体</span><span class="en" lang="en">Game design &amp; interactive media</span></p>
+<h1><span class="zh">陈阳</span><span class="en" lang="en">CHEN Yang</span><span class="dot">.</span></h1>
+<p class="lede"><span class="zh">我是 BNBU 动画与互动媒体专业的本科生，预计 2027 年毕业。</span><span class="en" lang="en">I’m an Animation and Interactive Media undergraduate at BNBU, class of 2027.</span></p>
+<p class="intro"><span class="zh">我喜欢设计让玩家自己找路的游戏。一段坡道能通往城市的另一层，一道气味却可能把人引向歧途。</span><span class="en" lang="en">I design games about finding your way. A ramp can open a new route through a city. A scent trail can lead you in the wrong direction.</span></p>
+<div class="hero-actions"><a class="button" href="#work"><span class="zh">查看作品 ↓</span><span class="en" lang="en">View games ↓</span></a><a class="button ghost" href="#about"><span class="zh">关于我</span><span class="en" lang="en">About me</span></a></div></div>
+<button type="button" class="portrait" aria-label="和陈阳打个招呼 / Say hi to Chen Yang">
 <svg viewBox="80 40 920 910" aria-hidden="true">
 <defs>
 <linearGradient id="cy-hair" x2=".25" y2="1">
@@ -154,243 +154,41 @@
 <g class="zzz" fill="#4e8aa8" font-family="Georgia" font-weight="bold" font-size="74" transform="rotate(-12 883 166)"><text x="834" y="218">z</text><text x="880" y="164" font-size="98">Z</text></g>
 </svg></button>
     </div>
-    <div class="wrap hero-foot">
-      <span>
-        <span class="zh">更新于 2026-12-17</span>
-        <span class="en" lang="en">Updated 17 Dec 2026</span>
-      </span>
-      <span>
-        <span class="zh">向下滚动 ↓</span>
-        <span class="en" lang="en">Scroll ↓</span>
-      </span>
-    </div>
-  </section>
-
-  <!-- 02 作品 ------------------------------------------------------------- -->
-  <section id="work" class="section">
-    <div class="wrap">
-      <p class="kicker">01 / <span class="zh">作品</span><span class="en" lang="en">Work</span></p>
-      <h2 class="work-heading"><span class="zh">四件作品</span><span class="en" lang="en">Four games</span></h2>
-      <p class="section-intro"><span class="zh">追查家史、循味追踪、穿越灰烬，或是在诊所里找出异常。</span><span class="en" lang="en">Trace a family history, follow a scent, cross an ash-covered city or spot an anomaly.</span></p>
-      <div class="pieces"><article class="piece" id="citong">
-<img loading="lazy" src="site/assets/img/citong-2003-street.webp" alt="">
-<div class="piece-info"><p class="kind">01　<span class="zh">纸雕叙事探索</span><span class="en" lang="en">Paper-cut narrative adventure</span></p>
-<h3><a class="zh" href="artworks/echoes-of-quanzhou/index.html?lang=zh">刺桐旧梦</a><a class="en" lang="en" href="artworks/echoes-of-quanzhou/index.html?lang=en">Echoes of Quanzhou</a></h3>
-<p class="hook"><span class="zh">跟着念安走过三个年代的泉州，从一只香火袋追查家人的往事。</span><span class="en" lang="en">Follow a cloth amulet through three eras of Quanzhou to uncover Nian’an’s family history.</span></p></div></article>
-<article class="piece" id="following-the-scent">
-<img loading="lazy" src="artworks/following-the-scent/assets/Farm_Cast.png" alt="">
-<div class="piece-info"><p class="kind">02　<span class="zh">非对称追逃 · 毕业设计方案</span><span class="en" lang="en">Asymmetric chase · Final year concept</span></p>
-<h3><a class="zh" href="artworks/following-the-scent/index_zh.html">Following the Scent</a><a class="en" lang="en" href="artworks/following-the-scent/index.html">Following the Scent</a></h3>
-<p class="hook"><span class="zh">一只狗追三只兔子。气味和脚步声指向不同的方向，你先跟哪条线索？</span><span class="en" lang="en">One dog, three rabbits. When scent and footsteps lead in different directions, which do you follow?</span></p></div></article>
-<article class="piece" id="wheel-of-the-wind">
-<img loading="lazy" src="site/assets/img/wind-gliding.webp" alt="">
-<div class="piece-info"><p class="kind">03　<span class="zh">第三人称动作冒险</span><span class="en" lang="en">Third-person traversal</span></p>
+    </section>
+<section id="work" class="section"><div class="wrap">
+<h2><span class="zh">游戏作品</span><span class="en" lang="en">Selected games</span></h2>
+<div class="pieces"><article class="piece" id="wheel-of-the-wind">
+<img loading="lazy" src="site/assets/img/wind-gliding.webp" alt="A wheelchair glider crossing a sunlit, ash-covered stone city" data-alt-en="A wheelchair glider crossing a sunlit, ash-covered stone city" data-alt-zh="轮椅切换为滑翔形态，飞越阳光下的灰烬城邦">
+<div class="piece-info"><p class="kind">01 · <span class="zh">动作冒险 · 个人项目</span><span class="en" lang="en">Action adventure · Solo</span></p>
 <h3><a class="zh" href="artworks/wheel-of-the-wind/index_zh.html">风轮之旅</a><a class="en" lang="en" href="artworks/wheel-of-the-wind/index.html">Windwheel Journey</a></h3>
-<p class="hook"><span class="zh">把轮椅切换成滑翔或雪橇形态，在灰烬城邦里开辟路线。</span><span class="en" lang="en">Switch between glider and sled modes to steer a wheelchair through an ash-covered city.</span></p></div></article>
+<p class="hook"><span class="zh">驾驶轮椅穿过灰烬城邦。利用坡道加速，切换滑翔形态越过断路。</span><span class="en" lang="en">Build speed on ramps and switch your wheelchair into glider mode to cross gaps in an ash-covered city.</span></p></div></article>
+<article class="piece" id="citong">
+<img loading="lazy" src="site/assets/img/citong-2003-street.webp" alt="A street in 2003 Quanzhou from Echoes of Quanzhou" data-alt-en="A street in 2003 Quanzhou from Echoes of Quanzhou" data-alt-zh="《刺桐旧梦》中的泉州街道，2003 年">
+<div class="piece-info"><p class="kind">02 · <span class="zh">叙事冒险 · 个人项目</span><span class="en" lang="en">Narrative adventure · Solo</span></p>
+<h3><a class="zh" href="artworks/echoes-of-quanzhou/index.html?lang=zh">刺桐旧梦</a><a class="en" lang="en" href="artworks/echoes-of-quanzhou/index.html?lang=en">Echoes of Quanzhou</a></h3>
+<p class="hook"><span class="zh">跟随念安走过三个年代的泉州，循着一只香火袋寻找家族往事。</span><span class="en" lang="en">Follow Nian’an through three eras of Quanzhou, a port city in China. A cloth amulet holds clues to her family’s past.</span></p></div></article>
+<article class="piece" id="following-the-scent">
+<img loading="lazy" src="artworks/following-the-scent/assets/Farm_Cast.png" alt="A clay dog following a rabbit through a farm scene" data-alt-en="A clay dog following a rabbit through a farm scene" data-alt-zh="黏土风农场中追踪兔子的小狗">
+<div class="piece-info"><p class="kind">03 · <span class="zh">捉迷藏 · 个人原型与毕业设计方案</span><span class="en" lang="en">Hide-and-seek · Solo prototype and redesign</span></p>
+<h3><a class="zh" href="artworks/following-the-scent/index_zh.html">Following the Scent</a><a class="en" lang="en" href="artworks/following-the-scent/index.html">Following the Scent</a></h3>
+<p class="hook"><span class="zh">在原型中，循着气味寻找三只狗。毕业设计方案里，追踪兔子时还要分辨旧气味和刚响起的脚步声。</span><span class="en" lang="en">In the prototype, sniff out three hidden dogs. In my proposed redesign, you track rabbits and decide whether to trust an old scent or fresh footsteps.</span></p></div></article>
 <article class="piece" id="clinic-no-8">
-<img loading="lazy" src="site/assets/img/bhd-clinic-normal.webp" alt="">
-<div class="piece-info"><p class="kind">04　<span class="zh">第一人称循环解谜</span><span class="en" lang="en">First-person observation puzzle</span></p>
+<img loading="lazy" src="site/assets/img/bhd-clinic-normal.webp" alt="The waiting room of Clinic No. 8" data-alt-en="The waiting room of Clinic No. 8" data-alt-zh="8号诊所的候诊室">
+<div class="piece-info"><p class="kind">04 · <span class="zh">第一人称解谜 · 三人团队</span><span class="en" lang="en">First-person puzzle · Team of three</span></p>
 <h3><a class="zh" href="artworks/before-heat-death/index.html?lang=zh">8号诊所</a><a class="en" lang="en" href="artworks/before-heat-death/index.html?lang=en">Clinic No. 8</a></h3>
-<p class="hook"><span class="zh">每次走进同一间诊所，留意候诊区的变化，决定继续走还是回头。</span><span class="en" lang="en">Look for changes in the clinic. Turn back if something’s off, or walk on if all is well.</span></p></div></article></div>
-      <article id="spark-ignites"><img src="site/assets/img/spark-ignites-01.jpg" loading="lazy" alt="">
-      <div><small><span class="zh">游戏动画导演实习生 · 2025 年 5–8 月</span><span class="en" lang="en">Cutscene &amp; Animation Intern · May–Aug 2025</span></small>
-      <h3><a href="https://store.steampowered.com/app/3864890/" target="_blank" rel="noopener"><span class="zh">星火燎原</span><span class="en" lang="en">SPARK IGNITES</span> ↗</a></h3>
-      <p><span class="zh">为这款 2.5D 像素 RPG 设计剧情镜头、安排道具和任务触发点。</span><span class="en" lang="en">I staged story scenes, framed camera shots and placed quest triggers for this 2.5D pixel RPG.</span></p></div></article>
-
-      <div class="mini-shelf" id="small-pieces">
-        <h3>
-          <span class="zh">交互实验</span>
-          <span class="en" lang="en">Interactive experiments</span>
-        </h3>
-        
-        <ul class="mini-grid">
-          <li>
-            <a class="mini-item" href="artworks/landscape-in-hand/index.html" target="_blank" rel="noopener">
-              <img src="site/assets/img/landscape-in-hand.webp" width="1200" height="833" loading="lazy" alt="《掌中山水》画面：深色背景上由粒子等高线构成的山水，右侧是手势控制面板。" />
-              <div class="mini-text">
-                <h4>掌中山水 · Landscape in Hand</h4>
-                <p>
-                  <span class="zh">浏览器里可塑形的粒子山水。捏合抓取，上移造山、下移成谷；没有摄像头就用鼠标塑形。</span>
-                  <span class="en" lang="en">A particle landscape you sculpt in the browser: pinch to grab, up to raise a ridge, down to press a valley; mouse fallback without a camera.</span>
-                </p>
-                <span class="mini-tag">
-                  <span class="zh">p5.js + MediaPipe · 可在线玩 ↗</span>
-                  <span class="en" lang="en">p5.js + MediaPipe · play online ↗</span>
-                </span>
-              </div>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 方法 ------------------------------------------------------------- -->
-  <section id="method" class="section alt">
-    <div class="wrap">
-      <p class="kicker">02 / <span class="zh">方法</span><span class="en" lang="en">Method</span></p>
-      <h2>
-        <span class="zh">限制 → 工具 → 过程 → 结果 → <em>反思</em>。</span>
-        <span class="en" lang="en">Limits → tools → process → result → <em>reflection</em>.</span>
-      </h2>
-      <p class="section-intro">
-        <span class="zh">这是我把想法推到「能跑」的五步。每一步都要留下能检查的东西：一条命令、一张截图、一次报错，或者一句「这里我判断错了」。</span>
-        <span class="en" lang="en">Five steps for pushing an idea until it runs. Each one leaves behind something checkable: a command, a screenshot, an error, or a sentence admitting where I judged wrong.</span>
-      </p>
-
-      <ol class="loop">
-        <li>
-          <span class="n">01</span>
-          <h3><span class="zh">限制</span><span class="en" lang="en">Limits</span></h3>
-          <p><span class="zh">我缺什么？时间、性能、建模能力，还是一个说不清的东西。</span><span class="en" lang="en">What am I missing — time, performance, modelling skill, or something I cannot name yet?</span></p>
-        </li>
-        <li>
-          <span class="n">02</span>
-          <h3><span class="zh">工具</span><span class="en" lang="en">Tools</span></h3>
-          <p><span class="zh">哪个工具能补上这块短板？补不上，就换一条路。</span><span class="en" lang="en">Which tool covers the gap? If none does, take another route.</span></p>
-        </li>
-        <li>
-          <span class="n">03</span>
-          <h3><span class="zh">过程</span><span class="en" lang="en">Process</span></h3>
-          <p><span class="zh">只记能复现的步骤和真实的报错，不写「顺利完成」。</span><span class="en" lang="en">Record reproducible steps and real errors — never “it went smoothly”.</span></p>
-        </li>
-        <li>
-          <span class="n">04</span>
-          <h3><span class="zh">结果</span><span class="en" lang="en">Result</span></h3>
-          <p><span class="zh">写「现在能跑什么」，不写「完成了什么作品」。</span><span class="en" lang="en">Write what runs now, not which work is “finished”.</span></p>
-        </li>
-        <li>
-          <span class="n">05</span>
-          <h3><span class="zh">反思</span><span class="en" lang="en">Reflection</span></h3>
-          <p><span class="zh">哪一步是判断，哪一步只是运气。</span><span class="en" lang="en">Which step was a judgement, and which was just luck.</span></p>
-        </li>
-      </ol>
-
-      <div class="roles">
-        <div class="role-card">
-          <h3><span class="zh">AI 做了什么</span><span class="en" lang="en">What the AI did</span></h3>
-          <ul>
-            <li><span class="zh">写与重构代码，搭无头测试与演示脚本。</span><span class="en" lang="en">Wrote and refactored code; built the headless tests and demo scripts.</span></li>
-            <li><span class="zh">排查引擎与工具链问题，把原型跑起来。</span><span class="en" lang="en">Tracked down engine and toolchain problems, and got prototypes running.</span></li>
-            <li><span class="zh">起草文档与这段网站文案的初稿。</span><span class="en" lang="en">Drafted documentation, and the first draft of this site’s copy.</span></li>
-          </ul>
-        </div>
-        <div class="role-card mine">
-          <h3><span class="zh">我决定了什么</span><span class="en" lang="en">What I decided</span></h3>
-          <ul>
-            <li><span class="zh">规则与信息边界：只给方向、不给距离、不给拖尾。</span><span class="en" lang="en">The rules and the information boundary: direction only, no distance, no trail.</span></li>
-            <li><span class="zh">每一件作品的美术方向与范围取舍。</span><span class="en" lang="en">Each piece’s art direction, and what was cut from scope.</span></li>
-            <li><span class="zh">每一条验收标准；AI 的产出都对着构建和测试日志核过，而不是照着描述相信。</span><span class="en" lang="en">Every acceptance check. AI output was verified against builds and test logs, not taken on description.</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <p class="note">
-        <span class="zh">这套顺序不是效率最高的做法，但它让我在被性能、被 DDL、被自己的短板卡住的时候，还能留下一条别人能照着走的路。</span>
-        <span class="en" lang="en">This order is not the most efficient way to work, but when performance, deadlines or my own weak spots block me, it still leaves a path someone else can follow.</span>
-      </p>
-    </div>
-  </section>
-
-  <!-- 04 关于 ------------------------------------------------------------- -->
-  <section id="about" class="section">
-    <div class="wrap about-grid">
-      <div>
-        <p class="kicker">03 / <span class="zh">关于</span><span class="en" lang="en">About</span></p>
-        <h2>
-          <span class="zh">从动画镜头到玩家的选择</span>
-          <span class="en" lang="en">From camera shots to player choices</span>
-        </h2>
-        <p>
-          <span class="zh">我是陈阳（Laurentia），就读于北师香港浸会大学动画与互动媒体专业（2023–2027）。学动画时，我可以用特写让观众注意到一处细节。做游戏时，玩家可能径直走过去。</span>
-          <span class="en" lang="en">I’m Chen Yang (Laurentia), an Animation and Interactive Media student at BNBU (2023–2027). In animation, I can cut to a close-up to draw attention to a detail. In a game, a player might walk right past it.</span>
-        </p>
-        <p>
-          <span class="zh">我开始琢磨，玩家在什么时候得到一条线索，才会想再看一眼？在《刺桐旧梦》里，念安买香火袋时，摊主随口提了一句缝歪的针脚。等玩家在另一只布袋上认出它，才有理由把两段往事联系起来。</span>
-          <span class="en" lang="en">When will a clue make someone look twice? In <em>Echoes of Quanzhou</em>, a vendor casually mentions a crooked stitch on the pouch Nian’an buys. Spotting that stitch on a second pouch gives players a reason to connect two moments in her family’s past.</span>
-        </p>
-        <p>
-          <span class="zh">在《Following the Scent》的新版设计里，我把同一个问题放进了追逐。兔子刚刚消失，脚步声和气味却指向两个方向。玩家要在岔路口决定，哪条线索还值得追。</span>
-          <span class="en" lang="en">In my redesign of <em>Following the Scent</em>, I explore the same question in a chase. A rabbit disappears, and the sound of footsteps leads away from its scent. At a fork, players have to decide which clue they can still trust.</span>
-        </p>
-        <p>
-          <span class="zh">我也在尝试把 AI 工具接入游戏引擎，缩短从规则草图到可玩原型的时间。</span>
-          <span class="en" lang="en">I also experiment with AI tools in game engines to turn early ideas for a rule into playable prototypes.</span>
-        </p>
-        <div class="tags" aria-label="关键词">
-          <span class="tag"><span class="zh">AI 工作流</span><span class="en" lang="en">AI workflows</span></span>
-          <span class="tag"><span class="zh">互动叙事</span><span class="en" lang="en">Interactive narrative</span></span>
-          <span class="tag"><span class="zh">感官交互</span><span class="en" lang="en">Sensory interaction</span></span>
-          <span class="tag"><span class="zh">空间与关卡设计</span><span class="en" lang="en">Spatial and level design</span></span>
-          <span class="tag"><span class="zh">团队协作</span><span class="en" lang="en">Teamwork</span></span>
-          <span class="tag"><span class="zh">跨学科</span><span class="en" lang="en">Interdisciplinary</span></span>
-        </div>
-      </div>
-      <aside class="facts">
-        <h3><span class="zh">一眼看完</span><span class="en" lang="en">At a glance</span></h3>
-        <dl>
-          <div><dt><span class="zh">学校</span><span class="en" lang="en">School</span></dt><dd>BNBU</dd></div>
-          <div><dt><span class="zh">专业</span><span class="en" lang="en">Major</span></dt><dd><span class="zh">动画与互动媒体</span><span class="en" lang="en">Animation &amp; Interactive Media</span></dd></div>
-          <div><dt><span class="zh">在读</span><span class="en" lang="en">Years</span></dt><dd>2023 – 2027</dd></div>
-          <div><dt><span class="zh">工具</span><span class="en" lang="en">Tools</span></dt><dd>Godot · UE · Blender · Unity</dd></div>
-          <div><dt><span class="zh">语言</span><span class="en" lang="en">Languages</span></dt><dd><span class="zh">中文 · 英语</span><span class="en" lang="en">Chinese · English</span></dd></div>
-          <div><dt><span class="zh">实习</span><span class="en" lang="en">Internship</span></dt><dd><span class="zh">游戏动画导演实习生 · 2025</span><span class="en" lang="en">Cutscene &amp; Animation Intern · 2025</span></dd></div>
-            <div><dt><span class="zh">作品</span><span class="en" lang="en">Projects</span></dt><dd><span class="zh">主作品 4 件 · 小东西 1 件 · 1 段实习</span><span class="en" lang="en">4 main · 1 small · 1 internship</span></dd></div>
-        </dl>
-        <p class="sig">
-          <span class="zh">陈阳<br />动画与互动媒体 · BNBU</span>
-          <span class="en" lang="en">Chen Yang<br />Animation &amp; Interactive Media · BNBU</span>
-        </p>
-      </aside>
-    </div>
-  </section>
-
-  <!-- 05 联系 ------------------------------------------------------------- -->
-  <section id="contact" class="section alt">
-    <div class="wrap">
-      <p class="kicker">04 / <span class="zh">联系</span><span class="en" lang="en">Contact</span></p>
-      <h2>
-        <span class="zh">如果你也在做类似的事，<em>欢迎写信</em>。</span>
-        <span class="en" lang="en">If you are working on something similar, <em>write to me</em>.</span>
-      </h2>
-      <p class="section-intro">
-        <span class="zh">想认识能一起做原型、聊工具与工作流的人，也想被直接指出哪里想错了。合作、交流，或者只是交换一份踩坑清单，都可以。</span>
-        <span class="en" lang="en">I would like to meet people who build prototypes together, argue about tools and workflows, and tell me plainly where I am wrong. Collaboration, a conversation, or just a list of pitfalls — all welcome.</span>
-      </p>
-
-      <div class="contact-grid">
-        <a class="contact-card" href="mailto:naoziyichou@gmail.com">
-          <span class="k"><span class="zh">邮箱</span><span class="en" lang="en">Email</span></span>
-          <span class="v">naoziyichou@gmail.com</span>
-          <p><span class="zh">最稳的渠道。</span><span class="en" lang="en">The reliable one.</span></p>
-        </a>
-        <a class="contact-card" href="https://github.com/naoziyichou" target="_blank" rel="noopener">
-          <span class="k">GitHub</span>
-          <span class="v">github.com/naoziyichou</span>
-          <p><span class="zh">原型、脚本与这个站点的源码。</span><span class="en" lang="en">Prototypes, scripts and this site’s source.</span></p>
-        </a>
-        <a class="contact-card" href="https://naoziyichou.xin">
-          <span class="k"><span class="zh">本站</span><span class="en" lang="en">This site</span></span>
-          <span class="v">naoziyichou.xin</span>
-          <p><span class="zh">纯静态页面，无跟踪脚本。</span><span class="en" lang="en">Plain static pages; no tracking scripts.</span></p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <span>
-      <span class="zh">陈阳 · 2026 · 探索记录</span>
-      <span class="en" lang="en">Chen Yang · 2026 · a working notebook</span>
-    </span>
-    <span><a href="#home"><span class="zh">回到顶部 ↑</span><span class="en" lang="en">Back to top ↑</span></a></span>
-  </div>
-</footer>
-
-  <script src="site/assets/site.js?v=20261213d" defer></script>
+<p class="hook"><span class="zh">每次回到诊所，留意哪里变了，再决定前进还是回头。我负责循环规则和线索判定。</span><span class="en" lang="en">Return to the same clinic and spot changes before deciding whether to turn back. I designed the loop and coded how clues affect progress.</span></p></div></article>
+</div><h2 class="more"><span class="zh">实习与交互实验</span><span class="en" lang="en">Internship &amp; interactive experiments</span></h2><div class="pieces"><article class="piece" id="spark-ignites"><img loading="lazy" alt="A pink forest scene from Spark Ignites" data-alt-en="A pink forest scene from Spark Ignites" data-alt-zh="《星火燎原》中的粉色森林" src="site/assets/img/spark-ignites-01.jpg"><div class="piece-info"><p class="kind"><span class="zh">游戏动画导演实习生 · 2025</span><span class="en" lang="en">Game Cinematic Design Intern · 2025</span></p><h3><a href="https://store.steampowered.com/app/3864890/" target="_blank" rel="noopener"><span class="zh">星火燎原</span><span class="en" lang="en">Spark Ignites</span></a></h3><p class="hook"><span class="zh">我参与了这款像素角色扮演游戏的剧情演出，安排镜头、道具和任务触发点。</span><span class="en" lang="en">I helped stage story scenes for this pixel art RPG, framing shots and placing props and quest triggers.</span></p></div></article><article class="piece" id="small-pieces"><img loading="lazy" alt="A blue-green particle landscape shaped by hand" data-alt-en="A blue-green particle landscape shaped by hand" data-alt-zh="用手势塑造的青色粒子山水" src="site/assets/img/landscape-in-hand.webp"><div class="piece-info"><p class="kind"><span class="zh">手势交互 · 浏览器实验</span><span class="en" lang="en">Gesture control · Browser experiment</span></p><h3><a class="zh" href="artworks/landscape-in-hand/index.html?lang=zh" target="_blank" rel="noopener">掌中山水</a><a class="en" lang="en" href="artworks/landscape-in-hand/index.html?lang=en" target="_blank" rel="noopener">Landscape in Hand</a></h3><p class="hook"><span class="zh">捏合手指，上拉造山，下移成谷。我用 p5.js 绘制地形，用 MediaPipe 追踪手势，并用 Codex 辅助编程。</span><span class="en" lang="en">Pinch and lift to raise mountains, or lower your hand to carve valleys. I used p5.js for terrain, MediaPipe for hand tracking and Codex for coding assistance.</span></p></div></article></div></div></section>
+<section class="section alt" id="about"><div class="wrap bio">
+<div><h2><span class="zh">关于我</span><span class="en" lang="en">About me</span></h2>
+<p><span class="zh">学动画时，我可以用特写让观众注意到一件道具。做游戏时，玩家可能径直走过去。这个念头让我开始关注关卡设计。我在 Unity 和 Godot 里搭场景，试着用转角、光线和声音引导视线，把选择留给玩家。我也会用 AI 辅助编写和调试代码，再对照构建结果和测试检查产出。</span><span class="en" lang="en">In animation, I could cut to a close-up to draw attention to a prop. In a game, a player might walk right past it. That’s what drew me to level design. In Unity and Godot, I try different ways to draw players closer, like placing a light just around a corner. I use AI to help write and debug code, then test the changes in playable builds.</span></p>
+<p><span class="zh">在《刺桐旧梦》里，摊主随口提起香火袋上歪了一针。当玩家在 21 年前的另一只布袋上认出同样的针脚，这句闲话就成了追查念安家族往事的线索。</span><span class="en" lang="en">In Echoes of Quanzhou, a vendor mentions a crooked stitch on a cloth pouch. When the same stitch turns up on another pouch 21 years earlier, that passing remark becomes a clue to Nian’an’s family history.</span></p>
+<p id="method"><span class="zh">自己试玩《Following the Scent》时，我发现即使按下嗅闻键，我也很少因此改变方向。于是在毕业设计构想里，我画出一个脚步声来自拐角、旧气味却通向别处的情境。接下来我想测试，玩家会在什么时候决定改变方向。</span><span class="en" lang="en">When I played my own prototype of Following the Scent, I rarely changed direction after sniffing. For my graduation project, I sketched a new scenario. Footsteps come from around a corner, but an older scent leads elsewhere. I want to test what makes players change course.</span></p></div>
+<figure><img loading="lazy" src="site/assets/img/citong-1982-street.webp" alt="A street in 1982 Quanzhou from Echoes of Quanzhou" data-alt-en="A street in 1982 Quanzhou from Echoes of Quanzhou" data-alt-zh="《刺桐旧梦》中的泉州街道，1982 年"><figcaption><span class="zh">《刺桐旧梦》中的泉州街道，1982 年</span><span class="en" lang="en">A street in 1982 Quanzhou · Echoes of Quanzhou</span></figcaption></figure></div></section>
+<section class="section" id="contact"><div class="wrap"><h2><span class="zh">联系我</span><span class="en" lang="en">Contact</span></h2>
+<p><span class="zh">想了解作品或交流游戏设计，欢迎给我写信。</span><span class="en" lang="en">If you’d like to discuss a project or ask how I made it, feel free to email me.</span></p>
+<a href="mailto:ChenYang20050724@gmail.com">ChenYang20050724@gmail.com</a>　<a href="https://github.com/naoziyichou">GitHub ↗</a></div></section>
+</main><footer class="site-footer"><div class="wrap footer-inner"><span class="zh">陈阳</span><span class="en" lang="en">CHEN Yang</span><a href="#home"><span class="zh">回到顶部 ↑</span><span class="en" lang="en">Back to top ↑</span></a></div></footer>
+<script src="site/assets/home.js" defer></script>
 <script>(()=>{
  const avatar=document.querySelector('.portrait'), eyes=avatar.querySelectorAll('.pupil');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');

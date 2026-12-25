@@ -43,7 +43,10 @@ function setup() {
   } catch (error) {
     const box = document.getElementById('boot-error');
     box.hidden = false;
-    box.textContent = '山水暂时无法绘制。请使用支持 WebGL 的新版 Edge 或 Chrome，并开启浏览器图形加速。' + error.message;
+    box.textContent = LandscapeLang.t(
+      '山水暂时无法绘制。请使用支持 WebGL 的新版 Edge 或 Chrome，并开启浏览器图形加速。',
+      'The landscape could not be drawn. Use a recent version of Edge or Chrome with WebGL and hardware acceleration enabled.'
+    ) + ' ' + error.message;
     throw error;
   }
 }
@@ -118,16 +121,19 @@ function moveStroke(inputY) {
   if (Math.abs(offset)<.007) offset=0;
   strokeInput.offset=offset;
   terrain.updateStroke(offset);
-  updateGesture(offset>.008?'正在拉起山峰':offset<-.008?'正在压低山谷':'已抓住 · 上下移动塑形',`${offset>=0?'+':''}${Math.round(offset*H_SCALE)}`);
+  if (offset > .008) updateGesture('正在拉起山峰', 'Raising a peak', `${offset>=0?'+':''}${Math.round(offset*H_SCALE)}`);
+  else if (offset < -.008) updateGesture('正在压低山谷', 'Carving a valley', `${offset>=0?'+':''}${Math.round(offset*H_SCALE)}`);
+  else updateGesture('已抓住 · 上下移动塑形', 'Grabbed · move up or down to shape', `${offset>=0?'+':''}${Math.round(offset*H_SCALE)}`);
 }
 function finishStroke() {
   if (!strokeInput) return;
   const changed=terrain.endStroke();
   strokeInput=null;
-  updateGesture(changed?'已留下 · 可以继续塑形':'已松开 · 移动到下一个位置','READY');
+  if (changed) updateGesture('已留下 · 可以继续塑形', 'Shape set · keep sculpting', 'READY');
+  else updateGesture('已松开 · 移动到下一个位置', 'Released · move to a new spot', 'READY');
   if (changed) {
     restartFlows();
-    announce('这一次塑形已留下');
+    announce('这一次塑形已留下', 'This sculpt is set');
   }
   updateStats();
 }
@@ -138,22 +144,26 @@ function handleHand({x,y,pinching,dragY=y}) {
   } else {
     hover=pickTerrain(x*width,y*height);
     if (pinching && !window.handInput?.needsRelease) {
-      if (beginStroke('hand',hover,dragY)) updateGesture('已抓住 · 上下移动塑形','PINCH');
-      else updateGesture('把光点移到山水上，再捏合','—');
-    } else if (!pinching) updateGesture(hover?'捏合拇指与食指，抓住这里':'移动手掌，让光点落在山水上','READY');
+      if (beginStroke('hand',hover,dragY)) updateGesture('已抓住 · 上下移动塑形', 'Grabbed · move up or down to shape', 'PINCH');
+      else updateGesture('把光点移到山水上，再捏合', 'Move the cursor onto the landscape, then pinch', '—');
+    } else if (!pinching) updateGesture(
+      hover ? '捏合拇指与食指，抓住这里' : '移动手掌，让光点落在山水上',
+      hover ? 'Pinch thumb and index finger to grab here' : 'Move your hand so the cursor lands on the landscape',
+      'READY'
+    );
   }
 }
-function updateGesture(text,meter='—') {
-  document.getElementById('gesture-label').textContent=text;
+function updateGesture(zh,en,meter='—') {
+  LandscapeLang.text(document.getElementById('gesture-label'),zh,en);
   document.getElementById('gesture-meter').textContent=meter;
 }
 function updateStats() {
   document.getElementById('undo-button').disabled=terrain.history.length===0;
   document.getElementById('edit-count').textContent=String(terrain.interventions).padStart(2,'0')+' INTERVENTIONS';
 }
-function announce(text) {
+function announce(zh,en) {
   const toast=document.getElementById('toast');
-  toast.textContent=text; toast.classList.add('visible');
+  LandscapeLang.text(toast,zh,en); toast.classList.add('visible');
   clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.remove('visible'),2100);
 }
 function restartFlows() { for (const flow of rivers) flow.reset(); }
@@ -163,17 +173,21 @@ function interruptGesture() {
 }
 function undoSculpt() {
   interruptGesture();
-  if (terrain.undo()) { restartFlows(); updateStats(); announce('已撤销上一次变化'); }
+  if (terrain.undo()) { restartFlows(); updateStats(); announce('已撤销上一次变化', 'Undid the last change'); }
 }
 function resetSculpt() {
   interruptGesture();
-  if (terrain.reset()) { restartFlows(); updateStats(); announce('山水已归初 · 可以撤销'); }
+  if (terrain.reset()) { restartFlows(); updateStats(); announce('山水已归初 · 可以撤销', 'Landscape reset · you can undo this'); }
 }
 function wireControls() {
   const brush=document.getElementById('brush'),water=document.getElementById('water');
   brush.addEventListener('input',()=>{
     brushRadius=Number(brush.value);
-    document.getElementById('brush-value').textContent=brushRadius<10?'细腻':brushRadius>17?'宽阔':'适中';
+    LandscapeLang.text(
+      document.getElementById('brush-value'),
+      brushRadius<10?'细腻':brushRadius>17?'宽阔':'适中',
+      brushRadius<10?'Fine':brushRadius>17?'Wide':'Medium'
+    );
   });
   water.addEventListener('input',()=>{
     waterLevel=Number(water.value)/100;
@@ -183,12 +197,12 @@ function wireControls() {
   document.getElementById('undo-button').addEventListener('click',undoSculpt);
   document.getElementById('reset-button').addEventListener('click',resetSculpt);
   document.getElementById('view-button').addEventListener('click',()=>{
-    interruptGesture(); view={...INITIAL_VIEW}; announce('已回到初始视角');
+    interruptGesture(); view={...INITIAL_VIEW}; announce('已回到初始视角', 'Back to the starting view');
   });
   document.getElementById('capture-button').addEventListener('click',()=>{
     // Render once before export so WebGL canvases also export reliably after compositing.
     redraw(); saveCanvas('Landscape-in-Hand-'+new Date().toISOString().slice(0,10),'png');
-    announce('已保存山水图片');
+    announce('已保存山水图片', 'Landscape image saved');
   });
   document.getElementById('camera-opacity').addEventListener('input',event=>{
     const value=Number(event.target.value);
@@ -197,7 +211,7 @@ function wireControls() {
   });
   window.addEventListener('keydown',event=>{
     if ((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='z') { event.preventDefault(); undoSculpt(); }
-    if (event.key==='Escape') { interruptGesture(); updateGesture('已松开 · 修改已保留'); }
+    if (event.key==='Escape') { interruptGesture(); updateGesture('已松开 · 修改已保留', 'Released · changes kept'); }
   });
   window.addEventListener('blur',interruptGesture);
   document.addEventListener('visibilitychange',()=>{ if (document.hidden) interruptGesture(); });
@@ -215,7 +229,7 @@ function wirePointer() {
     if (event.button===2) { orbit={x:p.x,y:p.y}; hover=null; }
     else {
       hover=pickTerrain(p.x,p.y);
-      if (!beginStroke('mouse',hover,p.y/height)) announce('先在山水上选择一个位置');
+      if (!beginStroke('mouse',hover,p.y/height)) announce('先在山水上选择一个位置', 'Pick a point on the landscape first');
     }
   });
   canvas.addEventListener('pointermove',event=>{
