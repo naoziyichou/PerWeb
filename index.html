@@ -59,11 +59,12 @@ figure{margin:0}figure img{width:100%;border-radius:14px}figcaption{margin-top:1
 :focus-visible{outline:3px solid var(--pond);outline-offset:3px}
 #method{scroll-margin-top:140px}
 .bio p + p{margin-top:1em}
-.bio .pups{width:min(100%,530px);justify-self:center;display:grid;grid-template-columns:1.65fr 1fr 1fr;gap:clamp(6px,.8vw,12px);margin:0}
+.bio .pups{width:min(100%,530px);justify-self:center;display:grid;grid-template-columns:1.65fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(6px,.8vw,12px);margin:0}
 .pups button{display:block;position:relative;min-width:0;padding:0;background:transparent;border:0;cursor:zoom-in;aspect-ratio:4/5}
 .pups button:first-child{grid-row:span 2;aspect-ratio:auto}
 .pups button img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;border-radius:11px}
-.pups button:nth-child(4) img{object-position:center top}
+.pups button:last-child{grid-column:span 2;aspect-ratio:auto}
+.pups button:last-child img{object-position:center 48%}
 #pup-view{background:transparent;border:none;padding:0;margin:auto;color:white;max-width:94vw;overflow:visible}
 #pup-view::backdrop{background:rgba(14,24,19,.9)}
 #pup-view img{display:block;margin:auto;max-width:94vw;width:auto;max-height:76vh;max-height:76dvh;border-radius:12px}
@@ -198,13 +199,12 @@ body:has(#pup-view[open]){overflow:hidden}
 <div><h2><span class="zh">关于我</span><span class="en" lang="en">About me</span></h2>
 <p id="method"><span class="zh">我从小就喜欢玩游戏。高中时玩了《原神》，我第一次有了自己做游戏的念头。上大学后，我又开始在 Steam 上玩各种单机游戏，比如《极乐迪斯科》和《女神异闻录5》。</span><span class="en" lang="en">I’ve loved playing games since I was a kid. I first wanted to make my own games after playing <em>Genshin Impact</em> in high school. At university, I started exploring single-player games on Steam, including <em>Disco Elysium</em> and <em>Persona 5</em>.</span></p>
 <p><span class="zh">我也算是个二次元。高中时看了不少日本动画，现在看得少了些。平时我还喜欢看音乐剧和电影。</span><span class="en" lang="en">I’m still an anime fan, though I watched a lot more in high school than I do now. I also love musicals and movies.</span></p>
-<p><span class="zh">这几张照片里都是我家的小狗。我经常让爸妈给我发它的照片和视频。我也爱在社交媒体上看狗狗视频，刷到别人家的小狗，总忍不住多看几眼。</span><span class="en" lang="en">That’s my dog in all five photos. I’m always asking my parents for more pictures and videos. And whenever another dog pops up in my feed, I have to stop and watch.</span></p></div>
+<p><span class="zh">这几张照片里都是我家的小狗。我经常让爸妈给我发它的照片和视频。我也爱在社交媒体上看狗狗视频，刷到别人家的小狗，总忍不住多看几眼。</span><span class="en" lang="en">That’s my dog in all four photos. I’m always asking my parents for more pictures and videos. And whenever another dog pops up in my feed, I have to stop and watch.</span></p></div>
 <figure class="pups">
 <button type="button" aria-haspopup="dialog"><img src="site/assets/img/dog-outdoors.webp" loading="lazy" alt="My dog in a yellow sweater and blue harness on the steps" data-alt-zh="我家小狗穿着黄衣服，戴着蓝色胸背带趴在台阶上" data-alt-en="My dog in a yellow sweater and blue harness on the steps"></button>
 <button type="button" aria-haspopup="dialog"><img src="site/assets/img/dog-hello.webp" loading="lazy" alt="My dog looking up with a nose close to the camera" data-alt-zh="小狗凑近镜头，仰头看着我" data-alt-en="My dog looking up with a nose close to the camera"></button>
 <button type="button" aria-haspopup="dialog"><img src="site/assets/img/camping-dog.jpg" loading="lazy" alt="My dog in a striped sweater beside a tent" data-alt-zh="小狗穿着条纹毛衣趴在帐篷旁" data-alt-en="My dog in a striped sweater beside a tent"></button>
-<button type="button" aria-haspopup="dialog"><img src="site/assets/img/dog-rest.webp" loading="lazy" alt="My dog looking back at me from the floor" data-alt-zh="小狗躺在地板上回头看我" data-alt-en="My dog looking back at me from the floor"></button>
-<button type="button" aria-haspopup="dialog"><img src="site/assets/img/dog-close.webp" loading="lazy" alt="My dog resting against a knee" data-alt-zh="小狗把脑袋靠在腿上" data-alt-en="My dog resting against a knee"></button>
+<button type="button" aria-haspopup="dialog"><img src="site/assets/img/dog-desk.webp" loading="lazy" alt="My dog looking up at me from under the desk" data-alt-zh="我家小狗从桌子底下抬头看我" data-alt-en="My dog looking up at me from under the desk"></button>
 </figure></div></section>
 <section class="section" id="contact"><div class="wrap"><h2><span class="zh">联系我</span><span class="en" lang="en">Contact</span></h2>
 <p><span class="zh">想了解作品或交流游戏设计，欢迎给我写信。</span><span class="en" lang="en">If you’d like to discuss a project or ask how I made it, feel free to email me.</span></p>
