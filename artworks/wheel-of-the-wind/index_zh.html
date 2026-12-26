@@ -45,25 +45,49 @@
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="../../site/assets/typography.css?v=20261225a">
+<style>
+#top.poster{background:#211e19;color:#fbf5e7;padding:0;max-width:none;width:100%}
+.poster .key-art{display:block;margin:auto;width:100%;max-width:1672px;padding:0;background:none;cursor:zoom-in}
+.poster .key-art img{display:block;width:100%;height:auto}
+.poster .title-band{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 6%;max-width:1672px;margin:auto}
+.poster #hero-title{font-size:clamp(26px,3.1vw,54px)!important;line-height:1.15!important;letter-spacing:.01em;margin:0;color:inherit}
+.poster .title-band p{margin:0;color:#ebd5b0}
+.poster .title-band a{border-bottom:1px solid #c9ad77;padding:8px 0;white-space:nowrap}
+#intent .route-pair{display:grid;grid-template-columns:minmax(0,39fr) 44px minmax(0,61fr);gap:16px;margin:36px 0 0;align-items:start}
+.route-pair figure{margin:0;min-width:0}
+.route-pair .image-button,.route-pair img{display:block;width:100%;height:auto}
+.route-pair .image-button{background:#ede7db;cursor:zoom-in;padding:0}
+.route-pair .image-button img{height:clamp(240px,29vw,445px);object-fit:cover}
+.route-pair figure:first-child img{object-position:center 78%}
+.route-pair figcaption{margin-top:12px;color:var(--ink);line-height:1.6}
+.route-pair a{display:block;text-decoration:underline;text-underline-offset:3px;color:var(--muted)}
+.route-pair .between{height:clamp(240px,29vw,445px);display:grid;place-content:center;font-size:36px;color:var(--gold)}
+#movement h3,#intent h2,.title-band p{text-wrap:balance}
+@media(max-width:960px){.poster .title-band{flex-wrap:wrap}.poster .title-band p{order:3;flex-basis:100%}}
+@media(max-width:720px){
+.poster .title-band{padding:18px 6%;gap:10px}.poster .title-band a{font-size:13px}
+#intent .route-pair{grid-template-columns:1fr;gap:12px;margin-top:22px}
+.route-pair .image-button img{height:auto;object-fit:contain}
+.route-pair .between{height:36px;transform:rotate(90deg);justify-self:center;width:36px}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#overview">跳至作品内容</a>
 <header class="site-header">
   <a class="brand" href="#top" aria-label="风轮之旅，返回顶部"><span class="brand-mark" aria-hidden="true">✳</span><span>风轮之旅<small>GAME DESIGN PORTFOLIO</small></span></a>
-  <nav aria-label="章节导航"><a href="#overview">项目</a><a href="#movement">玩法</a><a href="#world">场景</a><a href="#levels">关卡</a><a href="#process">迭代</a></nav>
+  <nav aria-label="章节导航"><a href="#overview">项目</a><a href="#world">场景</a><a href="#levels">关卡</a><a href="#movement">玩法</a><a href="#process">迭代</a></nav>
   <div class="site-links"><a href="../../index.html?lang=zh#work">← 首页</a><a class="case-lang" href="index.html" lang="en" hreflang="en">English</a></div>
 </header>
 <main>
-  <section class="hero" id="top" aria-labelledby="hero-title">
-    <img class="hero-image" src="media-81b18ced207b.jpg" alt="沙丘与海岸之间，古典城邦层层向高处的神庙延伸" fetchpriority="high" width="2000" height="1039">
-    <div class="hero-shade"></div>
-    <div class="hero-content"><span class="eyebrow light">A JOURNEY OF CHOICE</span><h1 id="hero-title">风轮之旅</h1><p class="hero-line">我想把“选择道路”，<br>做成能亲手完成的动作。</p><p class="hero-description">可变形轮椅 × 立体城邦 × 动作冒险</p><a class="hero-link" href="#overview">探索这个项目 <span>↓</span></a></div>
-    <div class="hero-bottom"><span>第三人称动作冒险游戏</span><span>UNREAL ENGINE 5 / SOLO PROJECT</span><span>01 — 城邦初见</span></div>
+  <section id="top" class="poster" aria-labelledby="hero-title">
+    <button type="button" class="image-button key-art" data-zoom aria-label="《风轮之旅》概念海报，轮椅上的主角与三位角色正穿过城邦废墟"><img src="wind-key-art.webp" alt="《风轮之旅》概念海报，轮椅上的主角与三位角色正穿过城邦废墟" width="1672" height="941" fetchpriority="high"></button>
+    <div class="title-band"><h1 id="hero-title">风轮之旅</h1><p>第三人称动作冒险 · 个人项目 · Unreal&nbsp;Engine&nbsp;5</p><a href="#overview">项目介绍 ↓</a></div>
   </section>
 
   <section class="overview section-shell" id="overview">
     <div class="section-top"><span class="eyebrow">PROJECT OVERVIEW</span><span class="folio">01 / 项目概览</span></div>
-    <div class="overview-grid"><h2>让选择道路，<br><em>成为冒险本身。</em></h2><div class="intro-copy"><p class="lead">我想让轮椅上的移动，拥有轻盈、自由、由自己决定方向的感觉。</p><p>为此，我以轮椅为核心制作第三人称动作冒险原型：让玩家先看地形，再选择形态，最后用行动穿过断墙与高差。轮椅、人物与城邦路径共同服务于这一种体验。</p><p>这份作品集展示我如何从现实中的路径观察出发，做出移动和关卡决定，并在引擎里检查它们是否成立。</p></div></div>
+    <div class="overview-grid"><h2>让选择道路，<br><em>成为冒险本身。</em></h2><div class="intro-copy"><p>在城邦入口，玩家一眼就能看见山顶的神庙。通往神庙的路断了，玩家要操控一辆能变形的轮椅，沿沙坡滑行、贴墙绕过断路，或从高处滑翔到对面的平台。</p></div></div>
     <dl class="project-facts"><div><dt>项目形式</dt><dd>独立开发</dd></div><div><dt>项目阶段</dt><dd>可演示原型 <small>／ 持续开发中</small></dd></div><div><dt>核心引擎</dt><dd>Unreal Engine 5</dd></div><div><dt>设计重点</dt><dd>移动机制 · 关卡 · 场景</dd></div></dl>
     <div class="reading-note"><a href="#levels">直接查看关卡设计 ↗</a></div>
   <figure class="demo"><iframe src="https://www.youtube-nocookie.com/embed/DJGUFtPr_eE?rel=0&amp;hl=zh-CN" title="风轮之旅 — 项目视频" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><figcaption><a href="https://youtu.be/DJGUFtPr_eE" target="_blank" rel="noopener noreferrer">在 YouTube 上观看 ↗</a></figcaption></figure>
@@ -71,22 +95,15 @@
 
   <section class="origin section-shell" id="intent">
     <div class="section-top"><span class="eyebrow">DESIGN INTENT</span><span class="folio">02 / 创作动机</span></div>
-    <div class="split-heading"><h2>让选择，<br>真正变成行动。</h2><p>我关注的起点是出行路径能否连续。一次香港走访中，我注意到天桥电梯和二层连廊怎样把不同高度接起来；于是我开始思考，在一座连接受损的城里，玩家能怎样主动寻找道路。</p></div>
-    <div class="intent-grid"><article><span class="index">01</span><h3>从现实观察出发</h3><p>我观察到电梯、天桥与连廊的衔接会影响整段路的可达性，于是把“路径是否连续”作为城邦设计的问题。</p></article><article><span class="index">02</span><h3>赋予移动更多可能</h3><p>我保留轮椅的坐姿和座椅结构，再把雪橇、贴墙和滑翔设计成回应不同地形的动作，让变形有明确用途。</p></article><article><span class="index">03</span><h3>把主动权交给玩家</h3><p>我把障碍放在可见目标与玩家之间：先让人看懂要去哪里，再让“怎么过去”成为需要亲手作出的决定。</p></article></div>
+    <div class="split-heading"><h2>从香港的天桥，<br>到山顶的神庙</h2><p>在香港，我发现一段路能不能坐轮椅走完，往往取决于天桥的另一端有没有电梯。这让我想到，如果玩家看得见目的地，连接两端的路却断了，他们会怎么过去？</p></div>
+    <div class="route-pair"><figure class="reference"><button type="button" class="image-button" data-zoom aria-label="香港的有盖连廊、天桥与楼梯"><img src="hk-walkways.png" alt="香港的有盖连廊、天桥与楼梯" loading="lazy"></button><figcaption>香港 · 天桥与连廊把不同高度的街道连起来。<a href="https://www.xiaohongshu.com/discovery/item/696ce11b000000000e00e848" target="_blank" rel="noopener noreferrer">参考照片 · Violaノ行走日記 / 小红书 ↗</a></figcaption></figure><span class="between" aria-hidden="true">→</span><figure><button type="button" class="image-button" data-zoom aria-label="城邦全景，神庙位于层层抬高的街区上方"><img src="media-81b18ced207b.jpg" alt="城邦全景，神庙位于层层抬高的街区上方" loading="lazy"></button><figcaption>游戏城邦 · 我把神庙放在最高处，沿途留下需要绕行或跨越的缺口。</figcaption></figure></div>
     <blockquote>我想让玩家在轮椅上，<br><span>拥有选择路线的主动权。</span></blockquote>
   </section>
 
-  <section class="movement section-shell" id="movement">
-    <div class="section-top"><span class="eyebrow">MOVEMENT SYSTEM</span><span class="folio">03 / 核心玩法</span></div>
-    <div class="split-heading"><h2>同一段路，<br><em>不止一种走法。</em></h2><div><p>我把形态与地形一一对应，因为如果一种动作能解决所有障碍，观察路线就失去了意义。这里展示的是我的用途设计与相应的画面证据。</p><div class="loop"><span>观察地形</span><b>→</b><span>选择动作</span><b>→</b><span>继续前进</span></div></div></div>
-    <div class="strip-title">UI 概念图</div>
-    <div class="movement-tabs" role="tablist" aria-label="轮椅移动形态"><button role="tab" id="tab-explore" aria-controls="movement-panel" aria-selected="true" data-mode="explore"><span>01</span>基础探索<small>EXPLORE</small></button><button role="tab" id="tab-sled" aria-controls="movement-panel" aria-selected="false" tabindex="-1" data-mode="sled"><span>02</span>雪橇形态<small>SLED</small></button><button role="tab" id="tab-wall" aria-controls="movement-panel" aria-selected="false" tabindex="-1" data-mode="wall"><span>03</span>贴墙滑行<small>WALL SLIDE</small></button><button role="tab" id="tab-glide" aria-controls="movement-panel" aria-selected="false" tabindex="-1" data-mode="glide"><span>04</span>滑翔形态<small>GLIDING</small></button></div>
-    <div class="movement-panel" id="movement-panel" role="tabpanel" aria-labelledby="tab-explore" tabindex="0"><button class="image-button movement-image" data-zoom aria-label="放大基础探索画面"><img id="movement-img" src="media-502eb0f678b7.jpg" alt="玩家驾驶轮椅来到城邦入口" loading="lazy" width="1212" height="682"><span class="zoom-label">查看大图 ↗</span></button><div class="movement-caption" aria-live="polite"><span class="small-label" id="movement-category">城邦入口 / 探索起点</span><h3 id="movement-title">先看见目标，再寻找道路。</h3><p id="movement-description">我先把神庙放在视线终点，再用入口与断墙提出第一道路线问题：玩家能看见目的地，但需要自己判断怎么抵达。</p><div class="terrain"><span>对应场景</span><strong id="movement-terrain">入口与地面道路</strong></div></div></div>
-  <div class="strip-title">UE5 实机画面</div><div class="shot-grid"><figure><button type="button" class="image-button" data-zoom aria-label="UE5 城邦场景中的俄狄浦斯与轮足轮椅"><img loading="lazy" src="mechanics/stepleg.webp" alt="UE5 城邦场景中的俄狄浦斯与轮足轮椅"></button><figcaption>轮足行进</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="雪橇形态在沙地上移动的 UE5 实机画面"><img loading="lazy" src="mechanics/sled.webp" alt="雪橇形态在沙地上移动的 UE5 实机画面"></button><figcaption>雪橇滑行</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="轮足形态贴墙滑行"><img loading="lazy" src="mechanics/wallslide.webp" alt="轮足形态贴墙滑行"></button><figcaption>贴墙滑行</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="滑翔形态在城邦上空缓降的 UE5 实机画面"><img loading="lazy" src="mechanics/glide.webp" alt="滑翔形态在城邦上空缓降的 UE5 实机画面"></button><figcaption>空中滑翔</figcaption></figure></div>
-  </section>
+
 
   <section class="world section-shell" id="world">
-    <div class="section-top"><span class="eyebrow">WORLD & SPATIAL DESIGN</span><span class="folio">04 / 场景设计</span></div>
+    <div class="section-top"><span class="eyebrow">WORLD & SPATIAL DESIGN</span><span class="folio">03 / 场景设计</span></div>
     <div class="split-heading"><h2>让高差成为<br><em>可探索的道路。</em></h2><p>我借鉴雅典卫城的层级，让神庙成为远处可见的目标；再把走访中观察到的电梯与连廊连接方式，转化为城邦的垂直路线。</p></div>
     <figure class="world-main"><button class="image-button" data-zoom aria-label="放大城邦外部布局"><img src="media-8f6955bfe38a.jpg" alt="城邦外部布局：入口大厅、街区与高处的神庙主殿" width="1822" height="1025" loading="lazy"><span class="zoom-label">查看布局 ↗</span></button><figcaption><span>01 / 城邦外部布局</span><span>入口大厅 → 街区 → 神庙主殿</span></figcaption></figure>
     <div class="spatial-notes"><article><span class="index">I.</span><h3>可见的目的地</h3><p>我把神庙放到入口视线内，让玩家先有方向，再开始寻找可走的路。</p></article><article><span class="index">II.</span><h3>连续的通行路径</h3><p>我用连廊和升降节点连接高处；部分连接受损后，轮椅动作才有介入空间的理由。</p></article><article><span class="index">III.</span><h3>向地下延伸</h3><p>我把灰烬覆盖的下层作为后续关卡概念，让“向下探索”与前面不断登高的体验形成转折。</p></article></div>
@@ -94,7 +111,7 @@
   </section>
 
   <section class="levels section-shell" id="levels">
-    <div class="section-top"><span class="eyebrow light">LEVEL DESIGN</span><span class="folio">05 / 关卡设计</span></div>
+    <div class="section-top"><span class="eyebrow light">LEVEL DESIGN</span><span class="folio">04 / 关卡设计</span></div>
     <div class="split-heading"><h2>从城邦入口，<br>走向地下的秘密。</h2><p>我先用高处神庙建立可见目标，再用入口障碍检验移动方式。第二、三关仍是路线方案，用人物线索与地下装置规划后续探索。</p></div>
     <div class="chapter-rail" aria-label="关卡进程"><a href="#level-one"><span>01</span>抵达神庙</a><a href="#level-two"><span>02</span>寻找三把钥匙</a><a href="#level-three"><span>03</span>炸毁“日辇”</a></div>
     <article class="level-feature" id="level-one"><div class="level-copy"><span class="small-label gold">LEVEL 01 / 画面与路线</span><h3>通向神庙的一段路</h3><p>我把关卡起点放在城缘，让玩家先看到神庙；再用断墙、倒塌石柱和高差，逐步提出“从哪里通过、何时切换形态”的问题。</p><dl class="level-facts"><div><dt>目标</dt><dd>让玩家在入口看见高处神庙。</dd></div><div><dt>安排</dt><dd>我用断墙和石柱引出路线判断与形态选择。</dd></div><div><dt>检验</dt><dd>用入口、障碍与庭院画面检查这段路径是否清楚。</dd></div></dl></div><figure><button class="image-button" data-zoom aria-label="放大城邦入口游戏画面"><img src="media-bd075eb5721b.jpg" alt="主角在城邦入口望向高处神庙" width="1654" height="934" loading="lazy"><span class="zoom-label">查看场景 ↗</span></button><figcaption>我的关卡决定：先给方向，再让路线成为问题。</figcaption></figure></article>
@@ -102,11 +119,19 @@
     <div class="level-maps"><article id="level-two"><div class="map-heading"><span class="small-label gold">LEVEL 02 / 路线规划</span><span class="status-tag">关卡方案</span></div><h3>寻找三把钥匙</h3><p>我计划用珀耳塞福涅的提示把探索引向剧场、居民区与塔，让三个地点承担钥匙线索，再让玩家返回神庙开启电梯。</p><button class="image-button map-image" data-zoom aria-label="放大地面层钥匙收集路线"><img src="media-47f2a507d592.jpg" alt="地面层地图，标注第二关与第三关的探索路线及神庙电梯" loading="lazy"><span class="zoom-label">放大阅读路线 ↗</span></button></article><article id="level-three"><div class="map-heading"><span class="small-label gold">LEVEL 03 / 路线规划</span><span class="status-tag">关卡方案</span></div><h3>炸毁“日辇”</h3><p>我把第三关规划为从神庙向地下深入：地图和钥匙提示路径，控制室收束路线，最终把“日辇”作为故事与空间的终点。</p><button class="image-button map-image" data-zoom aria-label="放大地下一层探索路线"><img src="media-80d15682a218.jpg" alt="地下一层地图，标注电梯、控制室、研究所与装置内部路线" loading="lazy"><span class="zoom-label">放大阅读路线 ↗</span></button></article></div>
   </section>
 
+  <section class="movement section-shell" id="movement">
+    <div class="section-top"><span class="eyebrow">MOVEMENT SYSTEM</span><span class="folio">05 / 核心玩法</span></div>
+    <div class="split-heading"><h2>同一段路，<br><em>不止一种走法。</em></h2><div><p>沙坡、断墙和平台之间的落差，分别给了我设计雪橇、贴墙滑行和滑翔的理由。我希望玩家先看清前面的路，再决定怎样移动。</p><div class="loop"><span>观察地形</span><b>→</b><span>选择动作</span><b>→</b><span>继续前进</span></div></div></div>
+    <div class="strip-title">UI 概念图</div>
+    <div class="movement-tabs" role="tablist" aria-label="轮椅移动形态"><button role="tab" id="tab-explore" aria-controls="movement-panel" aria-selected="true" data-mode="explore"><span>01</span>基础探索<small>EXPLORE</small></button><button role="tab" id="tab-sled" aria-controls="movement-panel" aria-selected="false" tabindex="-1" data-mode="sled"><span>02</span>雪橇形态<small>SLED</small></button><button role="tab" id="tab-wall" aria-controls="movement-panel" aria-selected="false" tabindex="-1" data-mode="wall"><span>03</span>贴墙滑行<small>WALL SLIDE</small></button><button role="tab" id="tab-glide" aria-controls="movement-panel" aria-selected="false" tabindex="-1" data-mode="glide"><span>04</span>滑翔形态<small>GLIDING</small></button></div>
+    <div class="movement-panel" id="movement-panel" role="tabpanel" aria-labelledby="tab-explore" tabindex="0"><button class="image-button movement-image" data-zoom aria-label="放大基础探索画面"><img id="movement-img" src="media-502eb0f678b7.jpg" alt="玩家驾驶轮椅来到城邦入口" loading="lazy" width="1212" height="682"><span class="zoom-label">查看大图 ↗</span></button><div class="movement-caption" aria-live="polite"><span class="small-label" id="movement-category">城邦入口 / 探索起点</span><h3 id="movement-title">先看见目标，再寻找道路。</h3><p id="movement-description">我先把神庙放在视线终点，再用入口与断墙提出第一道路线问题：玩家能看见目的地，但需要自己判断怎么抵达。</p><div class="terrain"><span>对应场景</span><strong id="movement-terrain">入口与地面道路</strong></div></div></div>
+  <div class="strip-title">UE5 实机画面</div><div class="shot-grid"><figure><button type="button" class="image-button" data-zoom aria-label="UE5 城邦场景中的俄狄浦斯与轮足轮椅"><img loading="lazy" src="mechanics/stepleg.webp" alt="UE5 城邦场景中的俄狄浦斯与轮足轮椅"></button><figcaption>轮足行进</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="雪橇形态在沙地上移动的 UE5 实机画面"><img loading="lazy" src="mechanics/sled.webp" alt="雪橇形态在沙地上移动的 UE5 实机画面"></button><figcaption>雪橇滑行</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="轮足形态贴墙滑行"><img loading="lazy" src="mechanics/wallslide.webp" alt="轮足形态贴墙滑行"></button><figcaption>贴墙滑行</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="滑翔形态在城邦上空缓降的 UE5 实机画面"><img loading="lazy" src="mechanics/glide.webp" alt="滑翔形态在城邦上空缓降的 UE5 实机画面"></button><figcaption>空中滑翔</figcaption></figure></div>
+  </section>
   <section class="characters section-shell" id="characters">
     <div class="section-top"><span class="eyebrow">CHARACTERS & NARRATIVE</span><span class="folio">06 / 人物与叙事</span></div>
     <div class="split-heading"><h2>这座城邦里，<br><em>还有谁在生活？</em></h2><p>我从希腊神话人物中挑选能回应主题的身份，分别赋予他们制造工具、提示道路和保存地图的作用。以下画面是角色与对话的概念展示。</p></div>
     <div class="character-list"><article><button class="image-button" data-zoom aria-label="放大赫菲斯托斯对话画面"><img src="media-5d228bab2ebc.jpg" alt="赫菲斯托斯与主角对话，说明轮椅与道路选择" loading="lazy"></button><div><span class="small-label">01 / THE CRAFTSMAN</span><h3>赫菲斯托斯</h3><span class="character-role">制造轮椅</span><p>我把神话中的工匠改编为主角的养父和轮椅制造者，让轮椅有情感来历，也让“道路由主角决定”有一个人物关系上的起点。</p><blockquote>“轮椅由我打造，道路由你选择。”<small>画面对话意译</small></blockquote></div></article><article><button class="image-button" data-zoom aria-label="放大提瑞西阿斯对话画面"><img src="media-f8a84b3fe7ef.jpg" alt="提瑞西阿斯在神庙中为主角提供道路指引" loading="lazy"></button><div><span class="small-label">02 / THE GUIDE</span><h3>提瑞西阿斯</h3><span class="character-role">提供指引</span><p>我借用先知身份，把他设计为提示路线的人；他给出线索，仍把判断哪条通道可走的任务留给玩家。</p></div></article><article><button class="image-button" data-zoom aria-label="放大珀耳塞福涅对话画面"><img src="media-cf4278405b35.jpg" alt="珀耳塞福涅站在城邦中的花园，与主角对话" loading="lazy"></button><div><span class="small-label">03 / THE KEEPER</span><h3>珀耳塞福涅</h3><span class="character-role">交出城底地图</span><p>我用园丁与入殓师的双重身份连接绿洲、生命和地下空间，并把城底地图交给她，让人物线索自然引向下一层。</p></div></article></div>
-    
+
   <details class="research studies"><summary><span><b>俄狄浦斯与轮椅</b><small>角色装配 · 三种底盘 · 概念与模型对照</small></span><span class="details-symbol">＋</span></summary><p>概念图和基础模型使用了 AI 辅助工具。我在 Blender 中调整坐姿和比例，组装模型，再在 UE5 里测试骑手的位置和底盘切换。</p><div class="shot-grid"><figure><button type="button" class="image-button" data-zoom aria-label="俄狄浦斯与轮足轮椅的组合模型"><img loading="lazy" src="exploration/assembly.webp" alt="俄狄浦斯与轮足轮椅的组合模型"></button><figcaption>俄狄浦斯与轮足轮椅的组合模型</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="去掉底盘后，俄狄浦斯的坐姿与手臂位置"><img loading="lazy" src="exploration/rider.webp" alt="去掉底盘后，俄狄浦斯的坐姿与手臂位置"></button><figcaption>去掉底盘后，俄狄浦斯的坐姿与手臂位置</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="轮足模型的靠背、扶手、摇杆与四条轮腿"><img loading="lazy" src="exploration/chassis.webp" alt="轮足模型的靠背、扶手、摇杆与四条轮腿"></button><figcaption>轮足模型的靠背、扶手、摇杆与四条轮腿</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="UE5 城邦场景中的俄狄浦斯和轮足轮椅"><img loading="lazy" src="exploration/engine.webp" alt="UE5 城邦场景中的俄狄浦斯和轮足轮椅"></button><figcaption>UE5 城邦场景中的俄狄浦斯和轮足轮椅</figcaption></figure></div><div class="study-grid"><figure><button type="button" class="image-button" data-zoom aria-label="早期概念中的俄狄浦斯身披红色披风，坐在手动轮椅上"><img loading="lazy" src="exploration/portrait.webp" alt="早期概念中的俄狄浦斯身披红色披风，坐在手动轮椅上"></button><figcaption>早期概念中的俄狄浦斯身披红色披风，坐在手动轮椅上</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="轮足 · AI 辅助概念图"><img loading="lazy" src="exploration/study0.webp" alt="轮足 · AI 辅助概念图"></button><figcaption>轮足 · AI 辅助概念图</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="轮足 · 项目模型 · Blender 渲染"><img loading="lazy" src="exploration/stepleg.webp" alt="轮足 · 项目模型 · Blender 渲染"></button><figcaption>轮足 · 项目模型 · Blender 渲染</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="雪橇 · AI 辅助概念图"><img loading="lazy" src="exploration/study1.webp" alt="雪橇 · AI 辅助概念图"></button><figcaption>雪橇 · AI 辅助概念图</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="雪橇 · 项目模型 · Blender 渲染"><img loading="lazy" src="exploration/sled.webp" alt="雪橇 · 项目模型 · Blender 渲染"></button><figcaption>雪橇 · 项目模型 · Blender 渲染</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="滑翔 · AI 辅助概念图"><img loading="lazy" src="exploration/study2.webp" alt="滑翔 · AI 辅助概念图"></button><figcaption>滑翔 · AI 辅助概念图</figcaption></figure><figure><button type="button" class="image-button" data-zoom aria-label="滑翔 · 项目模型 · Blender 渲染"><img loading="lazy" src="exploration/glide.webp" alt="滑翔 · 项目模型 · Blender 渲染"></button><figcaption>滑翔 · 项目模型 · Blender 渲染</figcaption></figure></div></details>
   </section>
 
