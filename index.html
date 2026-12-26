@@ -52,7 +52,10 @@ body,.piece .hook,#spark-ignites p,.hero .intro,.bio p,#contact p{font:400 17px/
 .hero .lede{font:600 clamp(20px,2vw,26px)/1.4 var(--body)}
 .section h2{font:700 clamp(30px,4vw,48px)/1.15 var(--display);margin:0 0 26px;max-width:none}
 .section .more{margin-top:var(--space)}
-.piece>img{aspect-ratio:16/9}
+.piece>img{aspect-ratio:16/9;height:auto;width:100%}
+#work .pieces:first-of-type .piece:after{display:none}
+#work .pieces:first-of-type .piece-info{padding-right:50px}
+#work .pieces:first-of-type .piece-info:before{content:"↗";float:right;margin-right:-34px;color:var(--grass);font:20px/1 Arial}
 .piece .kind,figcaption{font:600 14px/1.5 var(--body);color:#52643b}
 .bio{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:5vw}
 figure{margin:0}figure img{width:100%;border-radius:14px}figcaption{margin-top:10px}
@@ -175,22 +178,22 @@ body:has(#pup-view[open]){overflow:hidden}
 <section id="work" class="section"><div class="wrap">
 <h2><span class="zh">游戏作品</span><span class="en" lang="en">Selected games</span></h2>
 <div class="pieces"><article class="piece" id="wheel-of-the-wind">
-<img loading="lazy" src="site/assets/img/wind-gliding.webp" alt="A wheelchair glider crossing a sunlit, ash-covered stone city" data-alt-en="A wheelchair glider crossing a sunlit, ash-covered stone city" data-alt-zh="轮椅切换为滑翔形态，飞越阳光下的灰烬城邦">
+<img loading="lazy" width="1280" height="720" src="site/assets/img/cover-windwheel.webp" alt="Windwheel Journey concept art featuring the wheelchair rider and three characters" data-alt-en="Windwheel Journey concept art featuring the wheelchair rider and three characters" data-alt-zh="风轮之旅 · 轮椅少年与城邦中的三位角色">
 <div class="piece-info"><p class="kind">01 · <span class="zh">动作冒险 · 个人项目</span><span class="en" lang="en">Action adventure · Solo</span></p>
 <h3><a class="zh" href="artworks/wheel-of-the-wind/index_zh.html">风轮之旅</a><a class="en" lang="en" href="artworks/wheel-of-the-wind/index.html">Windwheel Journey</a></h3>
 <p class="hook"><span class="zh">把轮椅变成雪橇滑过沙地，或切换到滑翔形态飞越楼间的空隙。</span><span class="en" lang="en">Switch your wheelchair to sled mode to slide across the sand, or glide between buildings.</span></p></div></article>
 <article class="piece" id="citong">
-<img loading="lazy" src="site/assets/img/citong-2003-street.webp" alt="A street in 2003 Quanzhou from Echoes of Quanzhou" data-alt-en="A street in 2003 Quanzhou from Echoes of Quanzhou" data-alt-zh="《刺桐旧梦》中的泉州街道，2003 年">
+<img loading="lazy" width="1280" height="720" src="site/assets/img/cover-quanzhou.webp" alt="Echoes of Quanzhou title screen with Nian’an and the arcades" data-alt-en="Echoes of Quanzhou title screen with Nian’an and the arcades" data-alt-zh="刺桐旧梦 · 念安与骑楼的游戏标题界面">
 <div class="piece-info"><p class="kind">02 · <span class="zh">叙事冒险 · 个人项目</span><span class="en" lang="en">Narrative adventure · Solo</span></p>
 <h3><a class="zh" href="artworks/echoes-of-quanzhou/index.html?lang=zh">刺桐旧梦</a><a class="en" lang="en" href="artworks/echoes-of-quanzhou/index.html?lang=en">Echoes of Quanzhou</a></h3>
 <p class="hook"><span class="zh">跟着念安走过泉州的三个年代，从两只香火袋上同样歪的一针，追查家人的往事。</span><span class="en" lang="en">Explore three eras of Quanzhou, a port city in China. A crooked stitch on two incense pouches gives Nian’an a clue to her family’s past.</span></p></div></article>
 <article class="piece" id="following-the-scent">
-<img loading="lazy" src="artworks/following-the-scent/assets/seeker_search.png" alt="The seeker chasing dogs in the Godot prototype" data-alt-en="The seeker chasing dogs in the Godot prototype" data-alt-zh="四狗原型中的追捕者视角">
+<img loading="lazy" width="1280" height="720" src="site/assets/img/cover-scent.webp" alt="Following the Scent graduation project concept art showing a dog tracking rabbits" data-alt-en="Following the Scent graduation project concept art showing a dog tracking rabbits" data-alt-zh="Following the Scent 毕业设计概念图 · 小狗循着气味寻找兔子">
 <div class="piece-info"><p class="kind">03 · <span class="zh">单人捉迷藏 · Godot 个人原型</span><span class="en" lang="en">Hide-and-seek · Solo Godot prototype</span></p>
 <h3><a class="zh" href="artworks/following-the-scent/index_zh.html">Following the Scent</a><a class="en" lang="en" href="artworks/following-the-scent/index.html">Following the Scent</a></h3>
 <p class="hook"><span class="zh">四只狗，一只追，三只躲。你会靠嗅闻追踪对手，还是趁追捕者靠近时隐身溜走？</span><span class="en" lang="en">Four dogs, one game of hide-and-seek. Sniff out the other three dogs or turn invisible to slip past the seeker.</span></p></div></article>
 <article class="piece" id="clinic-no-8">
-<img loading="lazy" src="site/assets/img/bhd-clinic-normal.webp" alt="The waiting room of Clinic No. 8" data-alt-en="The waiting room of Clinic No. 8" data-alt-zh="8号诊所的候诊室">
+<img loading="lazy" width="1280" height="720" src="site/assets/img/cover-clinic.webp" alt="Clinic No. 8 concept art showing the registration terminal" data-alt-en="Clinic No. 8 concept art showing the registration terminal" data-alt-zh="8号诊所 · 自助挂号终端概念图">
 <div class="piece-info"><p class="kind">04 · <span class="zh">第一人称解谜 · 三人团队</span><span class="en" lang="en">First-person puzzle · Team of three</span></p>
 <h3><a class="zh" href="artworks/before-heat-death/index.html?lang=zh">8号诊所</a><a class="en" lang="en" href="artworks/before-heat-death/index.html?lang=en">Clinic No. 8</a></h3>
 <p class="hook"><span class="zh">发现诊所里有异常就回头，否则继续往前走。我设计了循环规则，让玩家在特定轮次还得读完剧情线索才能前进。</span><span class="en" lang="en">Turn back if the clinic has changed. Otherwise, keep going. I designed certain loops so you also have to read a story clue to advance.</span></p></div></article>
