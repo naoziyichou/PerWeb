@@ -125,13 +125,6 @@ h3{line-height:1.3}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="../../site/assets/typography.css?v=20261225a">
 <style>
-#top.poster{background:#211e19;color:#fbf5e7;padding:0;max-width:none;width:100%}
-.poster .key-art{display:block;margin:auto;width:100%;max-width:1672px;padding:0;background:none;cursor:zoom-in}
-.poster .key-art img{display:block;width:100%;height:auto}
-.poster .title-band{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 6%;max-width:1672px;margin:auto}
-.poster #hero-title{font-size:clamp(26px,3.1vw,54px)!important;line-height:1.15!important;letter-spacing:.01em;margin:0;color:inherit}
-.poster .title-band p{margin:0;color:#ebd5b0}
-.poster .title-band a{border-bottom:1px solid #c9ad77;padding:8px 0;white-space:nowrap}
 #intent .route-pair{display:grid;grid-template-columns:minmax(0,39fr) 44px minmax(0,61fr);gap:16px;margin:36px 0 0;align-items:start}
 .route-pair figure{margin:0;min-width:0}
 .route-pair .image-button,.route-pair img{display:block;width:100%;height:auto}
@@ -141,10 +134,8 @@ h3{line-height:1.3}
 .route-pair figcaption{margin-top:12px;color:var(--ink);line-height:1.6}
 .route-pair a{display:block;text-decoration:underline;text-underline-offset:3px;color:var(--muted)}
 .route-pair .between{height:clamp(240px,29vw,445px);display:grid;place-content:center;font-size:36px;color:var(--gold)}
-#movement h3,#intent h2,.title-band p{text-wrap:balance}
-@media(max-width:960px){.poster .title-band{flex-wrap:wrap}.poster .title-band p{order:3;flex-basis:100%}}
+#movement h3,#intent h2{text-wrap:balance}
 @media(max-width:720px){
-.poster .title-band{padding:18px 6%;gap:10px}.poster .title-band a{font-size:13px}
 #intent .route-pair{grid-template-columns:1fr;gap:12px;margin-top:22px}
 .route-pair .image-button img{height:auto;object-fit:contain}
 .route-pair .between{height:36px;transform:rotate(90deg);justify-self:center;width:36px}
@@ -159,9 +150,11 @@ h3{line-height:1.3}
   <div class="site-links"><a href="../../index.html?lang=en#work">← Home</a><a class="case-lang" href="index_zh.html" lang="zh-CN" hreflang="zh-CN">中文</a></div>
 </header>
 <main>
-  <section id="top" class="poster" aria-labelledby="hero-title">
-    <button type="button" class="image-button key-art" data-zoom aria-label="Key art showing the wheelchair rider and three characters among the ruins of the city"><img src="wind-key-art.webp" alt="Key art showing the wheelchair rider and three characters among the ruins of the city" width="1672" height="941" fetchpriority="high"></button>
-    <div class="title-band"><h1 id="hero-title">Windwheel Journey</h1><p>Third-person action adventure · Solo project · Unreal&nbsp;Engine&nbsp;5</p><a href="#overview">Overview ↓</a></div>
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <img class="hero-image" src="media-81b18ced207b.jpg" alt="A classical city rises between desert dunes and the coast, with a temple above it" fetchpriority="high" width="2000" height="1039">
+    <div class="hero-shade"></div>
+    <div class="hero-content"><span class="eyebrow light">A JOURNEY OF CHOICE</span><h1 id="hero-title">Windwheel<br>Journey</h1><p class="hero-line">I wanted choosing a path<br>to become something you do.</p><p class="hero-description">Transformable wheelchair · layered city · action adventure</p><a class="hero-link" href="#overview">Explore the project <span>↓</span></a></div>
+    <div class="hero-bottom"><span>THIRD-PERSON ACTION ADVENTURE</span><span>UNREAL ENGINE 5 / SOLO PROJECT</span><span>01 — FIRST SIGHT OF THE CITY</span></div>
   </section>
 
   <section class="overview section-shell" id="overview">
