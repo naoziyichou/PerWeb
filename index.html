@@ -91,6 +91,15 @@ body:has(#pup-view[open]){overflow:hidden}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="site/assets/typography.css?v=20261225a">
+<style>
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #work .piece{transition:transform .24s ease-out,box-shadow .24s,border-color .24s}
+  #work .piece:hover{transform:translateY(-4px);box-shadow:0 12px 26px #29392d20}
+  /* Keep the magnified artwork inside the original image area. */
+  #work .piece>img{transform-origin:center;clip-path:inset(0);transition:transform .38s ease-out,clip-path .38s ease-out}
+  #work .piece:hover>img{transform:scale(1.025);clip-path:inset(1.22%)}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main"><span class="zh">跳到正文</span><span class="en" lang="en">Skip to content</span></a>
@@ -294,5 +303,6 @@ body:has(#pup-view[open]){overflow:hidden}
  box.onclick=e=>{if(e.target===box)box.close()};
 })();
 </script>
+<script defer src="site/assets/motion.js"></script>
 </body>
 </html>
